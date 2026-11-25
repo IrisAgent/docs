@@ -30,6 +30,33 @@ The IrisAgent chatbot answers support questions on any website. You can match it
 
 4. Conversations appear under **Activity → Conversations**.
 
+## Open the chatbot from a link or a mobile app
+
+IrisAgent hosts a full-screen chat page, so you can open the chatbot from a plain link without hosting a page yourself. Use your `data-token` from the snippet above:
+
+```text
+https://chatbot.irisagent.com/chat.html#token=UNIQUE_IDENTIFIER
+```
+
+Use this link to:
+
+- Add a **Chat with us** button to your iOS or Android app that opens the link in a WebView (works with native, Flutter, and React Native apps).
+- Link to the chatbot from a help center, email, or QR code.
+
+The page uses the same configuration, knowledge, and handoff settings as your website widget, and conversations appear under **Activity → Conversations**.
+
+<Tip>
+Keep the token after `#`. Browsers do not send that part of the link to any server.
+</Tip>
+
+### Tips for mobile app WebViews
+
+- **Android file uploads**: to let visitors attach images, your app must handle file chooser requests (`WebChromeClient.onShowFileChooser`).
+- **Voice input**: grant the app microphone permission and allow it in the WebView.
+- **Keyboard**: let the WebView resize when the keyboard opens so the message box stays visible.
+- **Links**: open links from bot answers in the system browser instead of inside the WebView.
+- **Conversation history**: enable DOM storage (localStorage) so a visitor's conversation is kept between app sessions.
+
 ## Configuration options
 
 Configure the chatbot in two ways:

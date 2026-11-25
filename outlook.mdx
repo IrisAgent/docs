@@ -46,6 +46,26 @@ Draft replies need **Full Access**. Automatic replies also need **Send As**. Iri
 
 An admin who only grants consent doesn't get mailbox access. If that admin can't open the mailbox, someone who can should run the connect flow again after consent.
 
+### Save replies sent from Outlook in the shared mailbox
+
+By default, when someone replies as a shared mailbox from Outlook, Microsoft 365 saves the sent copy in that person's own **Sent Items**, not in the shared mailbox. IrisAgent reads the shared mailbox, so it never sees those replies. Conversations your team already answered then look unanswered, and the AI can't learn from those replies.
+
+Before you connect a shared mailbox, ask an Exchange admin to keep a copy of sent mail in the shared mailbox:
+
+1. In the [Microsoft 365 admin center](https://admin.microsoft.com), go to **Teams & groups → Shared mailboxes** and select the mailbox.
+2. Under **Sent items**, click **Edit**.
+3. Turn on **Copy items sent as this mailbox** and **Copy items sent on behalf of this mailbox**, then save.
+
+Admins who prefer PowerShell can run this in Exchange Online PowerShell instead:
+
+```powershell
+Set-Mailbox -Identity support@yourcompany.com -MessageCopyForSentAsEnabled $true -MessageCopyForSendOnBehalfEnabled $true
+```
+
+The setting only applies to mail sent after it's turned on. Replies sent earlier stay in each person's own **Sent Items**. It isn't supported when the shared mailbox and the user's mailbox are in different environments (one in Exchange Online, one on-premises). For details, see [Microsoft's article on sent mail from shared mailboxes](https://learn.microsoft.com/en-us/troubleshoot/exchange/user-and-shared-mailboxes/sent-mail-is-not-saved).
+
+A regular mailbox doesn't need this setting, because replies are sent from the mailbox itself.
+
 <Note>
 Use a dedicated service account rather than a personal account, so access continues if that person leaves.
 </Note>
@@ -73,6 +93,10 @@ Microsoft approved the connection, but the signed-in account can't read the mail
 1. Check the spelling of the **Mailbox Email**.
 2. Click **Connect** again and sign in as that mailbox, or, for a shared mailbox, with an account that has **Full Access** and **Send As**. See [Which Microsoft account to sign in with](#which-microsoft-account-to-sign-in-with).
 3. If you just granted mailbox permission in Exchange, wait up to an hour before retrying.
+
+### Replies your team sent from Outlook are missing
+
+If customer emails show up in IrisAgent but your team's replies sent from Outlook don't, the shared mailbox isn't keeping a copy of sent mail. Turn on the setting in [Save replies sent from Outlook in the shared mailbox](#save-replies-sent-from-outlook-in-the-shared-mailbox). Replies sent after that appear within a few minutes.
 
 ## Connect more data sources (optional)
 
