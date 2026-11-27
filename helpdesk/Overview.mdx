@@ -1,10 +1,10 @@
 ---
 title: "IrisAgent Helpdesk"
 sidebarTitle: "Overview"
-description: "Run customer support from IrisAgent: one Conversations inbox where your AI agent answers first and your team takes over live chats, replies by email, and tracks every conversation to resolution"
+description: "Run customer support from IrisAgent: one Conversations inbox where your AI agent answers first and your team works email, chat, WhatsApp, and voice tickets to resolution"
 ---
 
-Work customer conversations in the IrisAgent dashboard, with no separate ticketing tool. Your AI agent answers first on every channel. When a customer needs a person, the conversation lands in the **Conversations** inbox, where your team can join the chat, email the customer, add internal notes and mark it resolved.
+Work customer conversations in the IrisAgent dashboard, with no separate ticketing tool. Every conversation is a ticket in one **Conversations** inbox: emails from your Outlook support mailbox, website chats, WhatsApp, and voice calls. Your AI agent answers first. Your team assigns, tags, and replies to tickets, adds internal notes and ticket fields, and marks them resolved.
 
 <Note>
 Already use Zendesk, Salesforce, Intercom, Freshchat or another helpdesk? You do not need IrisAgent Helpdesk. IrisAgent can hand conversations to your existing tool. See [Connect your helpdesk](/guides/Connecting-Your-Helpdesk).
@@ -14,13 +14,19 @@ Already use Zendesk, Salesforce, Intercom, Freshchat or another helpdesk? You do
 
 <CardGroup cols={2}>
   <Card title="Conversations inbox" icon="inbox" href="/helpdesk/Conversations-Inbox">
-    Every chat and voice conversation in one place, with queues, owners, statuses, priorities, and internal notes.
+    One ticket list for email, chat, WhatsApp, and voice, with queues, owners, statuses, priorities, tags, and internal notes.
+  </Card>
+  <Card title="Email tickets (Outlook)" icon="envelope-open-text" href="/helpdesk/Email-Tickets">
+    Your Outlook support mailbox as tickets: reply from the mailbox, attach files, and start new tickets by email.
+  </Card>
+  <Card title="Ticket fields" icon="list-check" href="/helpdesk/Ticket-Fields">
+    Your own fields on every ticket, such as category or product, with filters and required-to-resolve rules.
   </Card>
   <Card title="Live chat" icon="comments" href="/helpdesk/Live-Chat">
     Your team takes over website chats from the bot and replies in real time inside the chat widget.
   </Card>
   <Card title="Email replies" icon="envelope" href="/helpdesk/Email">
-    Email a customer from any conversation, sent from a verified address on your own domain.
+    Email a chat or voice customer, sent from a verified address on your own domain.
   </Card>
   <Card title="WhatsApp" icon="whatsapp" href="/helpdesk/WhatsApp">
     Connect your WhatsApp Business number so your AI agent answers customers on WhatsApp.
@@ -32,14 +38,15 @@ Already use Zendesk, Salesforce, Intercom, Freshchat or another helpdesk? You do
 | Channel | AI agent answers | Your team can reply from Conversations | Set up in |
 | --- | --- | --- | --- |
 | Website chat widget | Yes | Yes, through [live chat](/helpdesk/Live-Chat) | **Deploy → Chat channels** |
-| Email | Not applicable | Yes, outbound [email replies](/helpdesk/Email) to a conversation's contact | **Deploy → Email channels** |
+| Email (Outlook mailbox) | Drafts or automatic replies, through [Outlook AI replies](/deploying-irisagent/Outlook) | Yes, every email conversation is a ticket. See [Email tickets](/helpdesk/Email-Tickets) | **Data Sources → Ticketing System → Outlook** (see [Connect Outlook](/outlook)) |
+| Email (follow-ups to chats) | Not applicable | Yes, outbound [email replies](/helpdesk/Email) to a conversation's contact | **Deploy → Email channels** |
 | WhatsApp | Yes | Yes, through [live chat](/helpdesk/Live-Chat), within 24 hours of the customer's last message | **Deploy → Text channels** |
 | Voice | Yes | Leave internal notes or send an email | **Deploy → Voice channels** |
 | SMS | Outbound campaigns only | No | **Deploy → Text channels** (see [Outbound SMS](/deploying-irisagent/Outbound-SMS)) |
 
 ## Set up your helpdesk
 
-Steps 2 to 5 need an IrisAgent **admin**.
+Steps 2 to 7 need an IrisAgent **admin**. Connecting Outlook also needs a Microsoft 365 admin.
 
 <Steps>
   <Step title="Connect your knowledge">
@@ -50,6 +57,12 @@ Steps 2 to 5 need an IrisAgent **admin**.
   </Step>
   <Step title="Turn on live chat">
     In the chatbot's **Handoff** tab, choose **Start a live chat** and set the destination to the **IrisAgent inbox**. See [Live chat](/helpdesk/Live-Chat#turn-on-live-chat).
+  </Step>
+  <Step title="Connect your Outlook support mailbox (optional)">
+    Turn your support mailbox into email tickets. A Microsoft 365 admin connects it once under **Data Sources → Ticketing System → Outlook**. See [Connect Outlook](/outlook) and [Email tickets](/helpdesk/Email-Tickets).
+  </Step>
+  <Step title="Add ticket fields (optional)">
+    Add fields such as category or product to every ticket. See [Ticket fields](/helpdesk/Ticket-Fields).
   </Step>
   <Step title="Set up email replies (optional)">
     Verify a sender address on your company's domain under **Deploy → Email channels**. See [Email replies](/helpdesk/Email).
@@ -77,8 +90,10 @@ Change a teammate's role or remove them from the same panel.
 | --- | --- | --- |
 | View and search Conversations | Yes | Yes |
 | Take over, reply to, and end live chats | Yes | Yes |
-| Add internal notes, set status, owner, and priority, mark resolved | Yes | Yes |
+| Add internal notes, set status, owner, priority, tags, and ticket field values, mark resolved | Yes | Yes |
+| Reply to email tickets and start new tickets | Yes | Yes |
 | Send email replies from a conversation | Yes | Yes |
+| Add, edit, reorder, and archive ticket fields | No | Yes |
 | Configure chatbot handoff and live chat | No | Yes |
 | Configure the email sender, SMS, and WhatsApp | No | Yes |
 | Edit or merge contacts | No | Yes |

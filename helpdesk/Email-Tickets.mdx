@@ -1,0 +1,98 @@
+---
+title: "Email tickets (Outlook)"
+sidebarTitle: "Email tickets"
+description: "Work your Outlook support mailbox in IrisAgent: every email conversation becomes a ticket you can assign, tag, reply to from the mailbox, and resolve"
+---
+
+If your support runs on an Outlook mailbox, IrisAgent turns it into a helpdesk. Every email conversation in the mailbox becomes a ticket in the [Conversations inbox](/helpdesk/Conversations-Inbox), next to your chats. Your team reads, assigns, tags, and answers emails in IrisAgent, and replies go out from the mailbox itself, on the same email thread the customer sees.
+
+<Note>
+Email tickets need an Outlook mailbox connected as your ticketing system. See [Connect Outlook](/outlook). To email a chat customer from a verified domain instead, see [Email replies](/helpdesk/Email).
+</Note>
+
+## How emails become tickets
+
+- A **new email** in the mailbox starts a ticket. Its subject is the ticket's subject, and the sender is the customer.
+- **Replies** in the same email conversation, from the customer or from your team in Outlook, are added to that ticket.
+- New emails appear in IrisAgent within a minute or two of reaching the mailbox.
+
+New tickets start like this:
+
+| | New ticket from a customer email |
+| --- | --- |
+| **Status** | **Open** (if your team started the email thread from Outlook, **Pending**) |
+| **Owner** | Unassigned |
+| **Priority** | The email's importance in Outlook (Low, Normal, or High) |
+| **Tags** | The email's Outlook categories, saved as tags |
+
+After that, IrisAgent keeps the status current:
+
+- A customer email sets the ticket to **Open**, even if it was resolved.
+- A reply from your team moves an open ticket to **Pending**. A resolved ticket stays resolved.
+
+Status, owner, priority, tags, and ticket fields belong to IrisAgent. Changing an email in Outlook (for example its categories) does not change them on an existing ticket.
+
+## Read an email ticket
+
+The thread shows each email, oldest first, with a separator for each day:
+
+- Customer emails and your team's replies are labelled **Email**.
+- A reply sent from IrisAgent shows **Email · Sent from IrisAgent** until IrisAgent reads its copy back from the mailbox's **Sent Items**.
+- Internal notes show who added them and when. Customers never see notes.
+
+### Attachments
+
+Files attached to an email are listed under it, with their size. Images embedded in the email body, such as a logo in a signature, show as **Inline image**. Click a file to download it.
+
+- Files over 35 MB can't be opened in IrisAgent. Open the email in Outlook to download them.
+- An attached Outlook item (such as a forwarded email) isn't a file. Open the email in Outlook to view it.
+- A file your team just sent shows **Available once it has been delivered** until IrisAgent reads the sent email back.
+
+Every email ticket has an **Open in Outlook** link under **Conversation info** in the Details panel.
+
+## Reply to an email
+
+1. Open the ticket and select the **Email** tab in the composer.
+2. **To** is the customer, and **Subject** is the original subject with "Re:".
+3. If IrisAgent wrote an **AI draft** for this email, it is already in the editor. Review and edit it before sending. If your team replied after the draft was written, IrisAgent warns you to check it is still relevant.
+4. To attach files, click the paperclip. You can attach up to 5 files of 3 MB each.
+5. Click **Send email**.
+
+The reply is sent from your Outlook mailbox as a reply on the customer's email thread, and saved in the mailbox's **Sent Items**. Sending moves an open ticket to **Pending**.
+
+To write a note your team can see but the customer can't, use the **Note** tab.
+
+## Start a new email ticket
+
+Click **New ticket** in the top bar, choose **Email**, and fill in **To**, **CC** (optional), **Subject**, and the message. IrisAgent sends the email from your Outlook mailbox and opens a ticket for it, assigned to you and set to **Pending**. When the customer replies, the reply joins that ticket. See [Start a new ticket](/helpdesk/Conversations-Inbox#start-a-new-ticket).
+
+If IrisAgent sent the email but could not save the ticket yet, you see "Email sent. The conversation appears here after the next mailbox sync."
+
+## AI drafts and automatic replies
+
+IrisAgent can write a reply for each new customer email using your knowledge base and past tickets. Drafts appear in the composer (and in the Outlook **Drafts** folder if you choose that delivery), or replies can be sent automatically. Set this up with case triggers. See [Outlook AI email replies](/deploying-irisagent/Outlook).
+
+## Troubleshooting
+
+**"Outlook is not connected."** No Outlook mailbox is connected. Ask a Microsoft 365 admin to [connect Outlook](/outlook).
+
+**"The Outlook sign-in is being refreshed."** The mailbox was connected with a person's Microsoft sign-in, which IrisAgent is renewing. Try again in a minute. If it keeps happening, ask a Microsoft 365 admin to [switch the connection to app access](/outlook#switch-an-existing-connection-to-app-access).
+
+**"IrisAgent can't send from this mailbox with the current Outlook connection."** Older connections send as the person who connected the mailbox, who needs **Send As** on it. Ask a Microsoft 365 admin to [switch the connection to app access](/outlook#switch-an-existing-connection-to-app-access), which needs no **Send As**.
+
+**"IrisAgent's access to your Microsoft 365 organization was removed or has not been granted."** Admin consent is missing or was revoked in Microsoft Entra. Ask a Microsoft 365 admin to reconnect Outlook.
+
+**"IrisAgent doesn't have access to this mailbox."** If your admin [restricted IrisAgent to the support mailbox](/outlook#restrict-irisagent-to-the-support-mailbox), check the mailbox is inside that policy or scope, then reconnect Outlook.
+
+**"The email you are replying to was deleted in Outlook."** The customer's email is no longer in the mailbox. Start a [new ticket](#start-a-new-email-ticket) to reach the customer.
+
+**"Outlook is limiting requests."** Microsoft is throttling the mailbox. Try again shortly.
+
+**Replies your team sends from Outlook don't appear.** The shared mailbox isn't keeping a copy of sent mail. See [Save replies sent from Outlook in the shared mailbox](/outlook#save-replies-sent-from-outlook-in-the-shared-mailbox).
+
+## Related pages
+
+- [Conversations inbox](/helpdesk/Conversations-Inbox)
+- [Ticket fields](/helpdesk/Ticket-Fields)
+- [Connect Outlook](/outlook)
+- [Outlook AI email replies](/deploying-irisagent/Outlook)

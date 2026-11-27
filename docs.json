@@ -144,6 +144,8 @@
             "pages": [
               "helpdesk/Overview",
               "helpdesk/Conversations-Inbox",
+              "helpdesk/Email-Tickets",
+              "helpdesk/Ticket-Fields",
               "helpdesk/Live-Chat",
               "helpdesk/Email",
               "helpdesk/WhatsApp"

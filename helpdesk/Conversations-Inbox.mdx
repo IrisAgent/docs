@@ -1,85 +1,141 @@
 ---
 title: "Conversations inbox"
 sidebarTitle: "Conversations inbox"
-description: "Find, triage, and resolve customer conversations in IrisAgent"
+description: "One ticket list for email, chat, voice, and WhatsApp: find, triage, assign, and resolve customer conversations in IrisAgent"
 ---
 
-The **Conversations** inbox shows every chat and voice conversation your AI agent has had. Use it to see who is waiting for a person, join live chats, email customers, and resolve conversations.
+The **Conversations** inbox is your helpdesk. Every customer conversation is a ticket in one list, whichever channel it came from: emails from your [Outlook mailbox](/helpdesk/Email-Tickets), website chats, WhatsApp, and voice calls. Each ticket has the same status, owner, priority, tags, and [ticket fields](/helpdesk/Ticket-Fields), so your team works every channel the same way.
 
 Open it from **Activity** > **Conversations** in the left navigation.
 
-## Find a conversation
+<Note>
+The single ticket list is rolling out account by account. If your inbox still has an **All / Chat / Voice / Email** switch at the top, you have the earlier layout: each channel has its own list, but tickets have the same statuses, owners, tags, and ticket fields. See [Earlier layout](#earlier-layout).
+</Note>
+
+## Find a ticket
+
+The top bar has:
+
+- **Search**: matches the subject and message text of emails and chats.
+- **New ticket**: start a conversation yourself. See [Start a new ticket](#start-a-new-ticket).
+- **Filters**: narrow the list. A badge shows how many filters are on.
+- **Refresh conversations**: reload the list now.
 
 **Queues** (tabs above the list):
 
 | Queue | Shows |
 | --- | --- |
-| **All** | Everything that matches your filters |
-| **Waiting** | Visitors waiting for a teammate to join |
-| **Live** | Live chats a teammate is handling |
-| **Mine** | Conversations assigned to you |
+| **All** | Every ticket that matches your filters |
+| **Waiting** | Tickets where the customer is waiting on your team: open emails, and chats waiting for a teammate |
+| **Mine** | Tickets assigned to you |
+| **Unassigned** | Tickets with no owner |
+| **Live** | Live chats a teammate is handling. Shown when the channel filter is **Any channel** or **Chat** |
 
-Waiting conversations are pinned to the top, then live ones. Their counts are highlighted when above zero.
+Large counts show as **1,000+**.
+
+Each row shows the channel (Email, Chat, Voice call, or WhatsApp), the customer, the time of the last activity, and the subject. For a chat, the subject is the visitor's first message. Chips show **Waiting on us** (email) or **Waiting for agent** (chat), **Live**, the status, **High priority**, and the first tag.
+
+The newest activity is at the top. The list loads 50 tickets at a time (click **Load more** for the next 50) and refreshes about every 15 seconds. The first ticket opens when the list loads.
 
 <Note>
-  The inbox refreshes about every 15 seconds. There are no browser notifications or sounds yet, so keep it open during your shift.
+  There are no browser notifications or sounds yet, so keep the inbox open during your shift.
 </Note>
 
-- **All / Chat / Voice** switches channels.
-- **Search** matches a visitor's name, message text, or chat ID.
-- **Filters**: chatbot or source (**Customer channels**, **Agent Chat**, **Dashboard preview**), status, assignee, date (up to **Last 90 days**), and **Agent requested**. Click **Clear all** to reset.
-- **Export to CSV** downloads the filtered list.
+### Filters
 
-The inbox loads recent conversations plus every waiting or live chat. Open older conversations with a direct link.
+| Filter | Options |
+| --- | --- |
+| **Status** | Any status, Open, Pending, Resolved |
+| **Owner** | Any assignee, Unassigned, or a teammate |
+| **Channel** | Any channel, Email (Outlook accounts), Chat, Voice, WhatsApp |
+| **Tags** | One or more tags. A ticket matches when it has any of the selected tags |
+| **Ticket fields** | One filter per **Dropdown** or **Checkbox** [ticket field](/helpdesk/Ticket-Fields) |
 
-Each row shows the contact, channel, and last message. Anonymous visitors get a generated name (for example "Calm Falcon"). Chips show status: **Waiting for agent**, **Live · \<teammate\>**, **Agent requested**, or **Resolved**.
+Click **Clear all** to reset.
 
-## Work a conversation
+## Work a ticket
 
-Click a conversation to see the full timeline: AI answers (**Bot**), teammate replies (**Agent**), internal notes, and emails.
+Click a ticket to see its thread. Chats show AI answers (**Bot**), teammate replies (**Agent**), notes, and emails. Email tickets show each email in the conversation. See [Email tickets](/helpdesk/Email-Tickets).
 
-The composer has three tabs:
+The composer has these tabs:
 
-- **Chat**: message the customer's chat window. Website chats only, with [live chat](/helpdesk/Live-Chat) on. **Enter** sends, **Shift+Enter** adds a line.
-- **Email**: email the contact. See [Email replies](/helpdesk/Email).
-- **Note**: internal note, visible only to your team.
+- **Chat**: message the customer's chat window. Website and WhatsApp chats only, with [live chat](/helpdesk/Live-Chat) on. Sending pauses the bot. **Enter** sends, **Shift+Enter** adds a line.
+- **Email**: on an email ticket, reply from your Outlook mailbox. On a chat, email the contact (see [Email replies](/helpdesk/Email)).
+- **Note**: an internal note, visible only to your team (up to 2,000 characters).
 
 Voice calls can't get chat replies. Use email or a note.
 
-To step into a website chat that is still with the bot, click **Take over from bot** or just send a message from **Chat**. See [Live chat](/helpdesk/Live-Chat).
+To step into a website chat that is still with the bot, click **Take over from bot**, or send a message from **Chat**. See [Live chat](/helpdesk/Live-Chat).
 
-### Status, owner, and priority
+Click **Mark resolved** when you are done. On a live chat, this also ends the chat and hands the customer back to the bot. **Reopen** sets the ticket back to **Open**.
 
-Set these in the right-hand panel:
+### Status, owner, priority, and tags
+
+Set these in the **Details** panel on the right:
 
 | Field | Options |
 | --- | --- |
-| **Status** | New, In progress, Resolved |
+| **Status** | **Open**: the customer is waiting on your team. **Pending**: your team replied and is waiting on the customer. **Resolved** |
 | **Owner** | Unassigned or any teammate |
-| **Priority** | Normal, High |
+| **Priority** | Normal or High. Email tickets also have Low |
+| **Tags** | Free-form labels. See [Tags](#tags) |
 
-IrisAgent updates them automatically:
+Below them are your [ticket fields](/helpdesk/Ticket-Fields). A field marked with **\*** is required: you can't resolve the ticket until it is filled in.
 
-- Customer asks for a person: **New**, **High** priority.
-- Teammate takes over: **In progress**, assigned to them.
-- AI fully handled it: starts as **Resolved**.
+IrisAgent also updates tickets for you:
 
-Click **Mark resolved** when done. If a live chat is open, this ends it and hands the customer back to the bot. **Reopen** moves it back to **In progress**.
+- A chat customer asks for a person: **Open**, **High** priority.
+- A teammate joins a live chat: assigned to them.
+- The AI fully handled a chat: it starts as **Resolved**.
+- A customer emails: the email ticket is set to **Open**, even if it was resolved.
+- Your team replies by email: an open email ticket moves to **Pending**. A resolved one stays resolved.
+
+### Tags
+
+Type a tag in **Add a tag** and press **Enter** or a comma. Suggestions come from tags your team already uses. Click the **x** on a tag to remove it.
+
+Tags are saved in lowercase with words joined by underscores, so "Billing Issue" and `billing_issue` are the same tag. A ticket can have up to 20 tags of up to 50 characters each.
+
+Tags work the same on chat and email tickets. On email tickets, the email's Outlook categories become the first tags when the ticket is created.
 
 ### Details panel
 
-- **Contact**: name, email, phone. Click **View and edit contact** to update. **Possible duplicate** means another contact may be the same person.
-- **Captured details**: data a procedure collected, such as an order number.
-- **Conversation info**: start time, channel, source, chatbot, and conversation ID.
+- **Contact** (chats): name, email, phone. Click **View and edit contact** to update. **Possible duplicate** means another contact may be the same person.
+- **Captured details** (chats): data a procedure collected, such as an order number.
+- **Conversation info**: when it started, the channel, and the source. Email tickets show the sender, the subject, and an **Open in Outlook** link.
 
-You can collapse the panel to give the thread more room.
+Click **Hide details** to give the thread more room.
+
+## Start a new ticket
+
+Click **New ticket** in the top bar to start a conversation with a customer, such as a follow-up or an outbound notice.
+
+1. Under **How does this ticket start?**, choose **Email**. **Phone call** and **Internal** are coming soon.
+2. Enter the customer's address in **To** (separate several addresses with commas), and optionally **CC**.
+3. Enter a **Subject**, write the email, and attach files if needed (up to 5 files of 3 MB each).
+4. Click **Send email**.
+
+IrisAgent sends the email from your Outlook mailbox and opens the new ticket, assigned to you and set to **Pending**. Customer replies come back to the same ticket.
+
+New tickets need a connected Outlook mailbox. If your account has none, **New ticket** explains how to connect one and links to **Data Sources → Ticketing System**. See [Connect Outlook](/outlook).
 
 ## Improve AI answers
 
-Hover over an AI answer and click **Revise** to correct how the AI answers that kind of question. See [Revise chatbot answers](/configuring-ai-and-automation/Revise-Chatbot-Answers).
+Hover over an AI answer in a chat and click **Revise** to correct how the AI answers that kind of question. See [Revise chatbot answers](/configuring-ai-and-automation/Revise-Chatbot-Answers).
+
+## Earlier layout
+
+Accounts without the single ticket list have a channel switch at the top: **All** (chat and voice), **Chat**, **Voice**, and **Email** (Outlook accounts only).
+
+- **Chat and voice** have the queues All, Waiting, Live, and Mine. Their filters add chatbot or source, date (up to **Last 90 days**), and **Agent requested**, and **Export to CSV** downloads the filtered list. Search matches a visitor's name, message text, or chat ID.
+- **Email** has the queues All, Waiting, and Mine, and filters for status, owner, tags, and ticket fields. It has no search.
+
+Everything else on this page works the same in both layouts.
 
 ## Related pages
 
+- [Email tickets](/helpdesk/Email-Tickets)
+- [Ticket fields](/helpdesk/Ticket-Fields)
 - [Live chat](/helpdesk/Live-Chat)
 - [Email replies](/helpdesk/Email)
 - [IrisAgent Helpdesk overview](/helpdesk/Overview)

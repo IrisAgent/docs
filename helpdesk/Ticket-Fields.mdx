@@ -1,0 +1,64 @@
+---
+title: "Ticket fields"
+sidebarTitle: "Ticket fields"
+description: "Add your own fields to every ticket, such as category, product, or account number, and make them required before a ticket can be resolved"
+---
+
+Ticket fields are your own fields on every ticket in the [Conversations inbox](/helpdesk/Conversations-Inbox): for example **Category**, **Product**, **Account number**, or **Follow up**. Agents fill them in the **Details** panel, and you can filter the inbox by them. The same fields apply to chat, voice, WhatsApp, and [email tickets](/helpdesk/Email-Tickets).
+
+Any teammate can view the fields. Only an IrisAgent **admin** can add, change, reorder, or archive them.
+
+## Open ticket fields
+
+1. Open the user menu and choose **Settings**.
+2. In the **Helpdesk** section, find the **Ticket fields** card and click **Manage**.
+
+## Add a field
+
+1. Click **Add field**.
+2. Enter a **Name** (up to 80 characters).
+3. Choose a **Type**:
+
+   | Type | Agents enter |
+   | --- | --- |
+   | **Dropdown** | One option from a list |
+   | **Multi-select** | Any number of options from a list |
+   | **Text** | Free text |
+   | **Number** | A number |
+   | **Date** | A date |
+   | **Checkbox** | Yes or No |
+   | **Person** | A teammate |
+
+4. For **Dropdown** and **Multi-select**, enter the **Options, one per line** (up to 200 options of 120 characters each).
+5. Select **Required to resolve a conversation** if agents must fill it in before resolving.
+6. Click **Add field**.
+
+You can't change a field's type after you create it. To use a different type, archive the field and add a new one.
+
+## Manage fields
+
+- **Reorder**: move a field up or down. The Details panel shows fields in this order.
+- **Edit**: change the name, options, or the required setting. Removing an option keeps it on tickets that already have it.
+- **Archive**: hide the field from tickets and filters. An archived field no longer blocks resolving. Values already set on tickets are kept, so **Restore** (under **Archived**) brings the field back with them. Fields are never deleted.
+
+An account can have up to 100 fields.
+
+## Use fields on tickets
+
+Fields appear in the **Details** panel of every ticket, below status, owner, priority, and tags. A required field has a **\*** after its name, and an empty one shows **Not set**.
+
+Each field saves on its own. Dropdowns, checkboxes, dates, and people save as soon as you pick a value. Text and numbers save when you press **Enter** or leave the field.
+
+**Dropdown** and **Checkbox** fields are also filters in the inbox's **Filters** panel, for example **Any Category** or **Follow up: Yes**.
+
+### Required fields
+
+A ticket with an empty required field can't be resolved. **Mark resolved** shows which fields to fill in first, for example "Fill in Category before resolving this ticket".
+
+On a resolved ticket, you can't clear a required field. Reopen the ticket first.
+
+## Related pages
+
+- [Conversations inbox](/helpdesk/Conversations-Inbox)
+- [Email tickets](/helpdesk/Email-Tickets)
+- [IrisAgent Helpdesk overview](/helpdesk/Overview)

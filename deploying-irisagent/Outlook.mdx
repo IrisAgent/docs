@@ -11,11 +11,11 @@ Outlook uses the same **Case Triggers** engine as tickets. See [Tickets](/deploy
 ## Prerequisites
 
 1. Your mailbox is connected. See the [Outlook connection guide](/outlook).
-2. The connection includes `Mail.ReadWrite` (drafts) and `Mail.Send` (automatic replies), plus their `.Shared` variants for a shared mailbox. New connections request all of these.
+2. An admin granted IrisAgent the `Mail.ReadWrite` (drafts) and `Mail.Send` (automatic replies) application permissions when connecting. New connections include both.
 3. You are an IrisAgent admin.
 
 <Note>
-If **Save as Outlook draft** is unavailable, [reconnect the mailbox once](/outlook#reconnect-an-existing-outlook-mailbox-to-enable-drafts) to approve `Mail.ReadWrite`.
+If **Save as Outlook draft** is unavailable, [reconnect the mailbox once as an admin](/outlook#switch-an-existing-connection-to-app-access) to approve `Mail.ReadWrite`.
 </Note>
 
 ## How emails become tickets
