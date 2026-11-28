@@ -16,42 +16,73 @@ The single ticket list is rolling out account by account. If your inbox still ha
 
 The top bar has:
 
-- **Search**: matches the subject and message text of emails and chats.
+- **Search**: finds tickets that contain every word you type. See [Search](#search).
 - **New ticket**: start a conversation yourself. See [Start a new ticket](#start-a-new-ticket).
+- **Sort**: **Newest activity** (the default), **Oldest activity**, **Newest created**, or **Oldest created**.
 - **Filters**: narrow the list. A badge shows how many filters are on.
 - **Refresh conversations**: reload the list now.
 
-**Queues** (tabs above the list):
+The **views rail** on the left lists the queues, then your team's **Shared views**, then **Your views**. Each shows how many tickets it has. Large counts show as **1,000+**.
 
 | Queue | Shows |
 | --- | --- |
-| **All** | Every ticket that matches your filters |
+| **All** | Every ticket |
 | **Waiting** | Tickets where the customer is waiting on your team: open emails, and chats waiting for a teammate |
 | **Mine** | Tickets assigned to you |
 | **Unassigned** | Tickets with no owner |
 | **Live** | Live chats a teammate is handling. Shown when the channel filter is **Any channel** or **Chat** |
 
-Large counts show as **1,000+**.
+Opening a queue clears your filters, search, and sort. To keep a set of filters, save it as a view. See [Saved views](#saved-views).
 
-Each row shows the channel (Email, Chat, Voice call, or WhatsApp), the customer, the time of the last activity, and the subject. For a chat, the subject is the visitor's first message. Chips show **Waiting on us** (email) or **Waiting for agent** (chat), **Live**, the status, **High priority**, and the first tag.
+Each row shows the channel (Email, Chat, Voice call, or WhatsApp), the customer, the time of the last activity, and the subject. For a chat, the subject is the visitor's first message, and the customer is the linked contact's name or email when there is one. Chips show **Waiting on us** (email) or **Waiting for agent** (chat), **Live**, the status, **High priority**, and the first tag.
 
-The newest activity is at the top. The list loads 50 tickets at a time (click **Load more** for the next 50) and refreshes about every 15 seconds. The first ticket opens when the list loads.
+The list loads 50 tickets at a time (click **Load more** for the next 50) and refreshes about every 15 seconds. The first ticket opens when the list loads.
 
 <Note>
   There are no browser notifications or sounds yet, so keep the inbox open during your shift.
 </Note>
+
+### Search
+
+Search looks for tickets that contain every word you type, in any of these:
+
+| Channel | Searches |
+| --- | --- |
+| **Email** | Subject, the first email, the customer's email address, and tags |
+| **Chat, voice, WhatsApp** | Every message, the linked contact's name, email, and phone, and tags |
+
+- Results follow the sort you picked, page with **Load more**, and keep the queue counts.
+- Search works with the queues and filters: it narrows what they show.
+- Paste a ticket's ID (an email's ticket ID or a chat ID) to put that ticket first, marked **Exact match**.
+- Replies after the first email aren't searched yet. Common words like "the" and "and" are ignored in email search.
 
 ### Filters
 
 | Filter | Options |
 | --- | --- |
 | **Status** | Any status, Open, Pending, Resolved |
-| **Owner** | Any assignee, Unassigned, or a teammate |
+| **Owner** | Any assignee, Me, Unassigned, or a teammate |
 | **Channel** | Any channel, Email (Outlook accounts), Chat, Voice, WhatsApp |
 | **Tags** | One or more tags. A ticket matches when it has any of the selected tags |
+| **Priority** | One or more of Low, Normal, High. A chat where the customer asked for an agent and nobody set a priority counts as High |
 | **Ticket fields** | One filter per **Dropdown** or **Checkbox** [ticket field](/helpdesk/Ticket-Fields) |
 
 Click **Clear all** to reset.
+
+### Saved views
+
+A view saves a queue, filters, search, and sort under a name, so you can open them again with one click.
+
+- **Save a view**: set the queue, filters, search, and sort, then click **Save as view** above the list. Name it, choose **Only you** or **Everyone on your team**, and optionally **Open this view first**.
+- **Change a view**: open it and change the filters. A dot next to its name means it's edited. Click **Save changes** to update it, **Save as new view** to keep both, or **Reset** to go back.
+- **Manage views**: click **...** next to a view to **Rename** it, **Share with your team** or **Make it only yours**, set it to **Open this first**, or **Delete** it.
+- **Reorder**: drag a view up or down within its list.
+
+Anyone can save views for themselves or share them with the team. A shared view can be changed or deleted by the person who created it or by an admin. Anyone can reorder the shared list.
+
+A view with **Owner: Me** shows each person their own tickets. If a ticket field or option a view uses is removed, the view opens without that filter and says so.
+
+The view or queue you set to **Open this first** opens when you open the inbox. A star marks it in the rail. You can have up to 20 views of your own, and your team up to 30 shared views.
 
 ## Work a ticket
 
@@ -128,7 +159,7 @@ Hover over an AI answer in a chat and click **Revise** to correct how the AI ans
 Accounts without the single ticket list have a channel switch at the top: **All** (chat and voice), **Chat**, **Voice**, and **Email** (Outlook accounts only).
 
 - **Chat and voice** have the queues All, Waiting, Live, and Mine. Their filters add chatbot or source, date (up to **Last 90 days**), and **Agent requested**, and **Export to CSV** downloads the filtered list. Search matches a visitor's name, message text, or chat ID.
-- **Email** has the queues All, Waiting, and Mine, and filters for status, owner, tags, and ticket fields. It has no search.
+- **Email** has the queues All, Waiting, and Mine, and filters for status, owner, tags, and ticket fields. It has no search, sort, or saved views.
 
 Everything else on this page works the same in both layouts.
 
