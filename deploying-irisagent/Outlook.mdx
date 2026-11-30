@@ -4,87 +4,47 @@ sidebarTitle: "Outlook AI replies"
 description: "Save AI reply drafts in Outlook for agents to review, or send AI replies automatically"
 ---
 
-IrisAgent can reply to incoming customer emails in your connected Outlook mailbox using your knowledge base and past tickets. Replies stay on the original thread and come from the connected mailbox. You choose to save them as drafts or send them automatically, for all emails or only those matching your conditions.
+IrisAgent can answer customer emails in your Outlook mailbox using your knowledge base and past tickets. Replies go on the original thread, from your mailbox. Start with drafts so your team can review answers before anything reaches a customer.
 
-Outlook uses the same **Case Triggers** engine as tickets. See [Tickets](/deploying-irisagent/Tickets) for all conditions, actions, and variables.
+**Before you start:** [connect your mailbox](/outlook) and sign in to IrisAgent as an admin.
 
-## Prerequisites
+## Turn on AI replies
 
-1. Your mailbox is connected. See the [Outlook connection guide](/outlook).
-2. An admin granted IrisAgent the `Mail.ReadWrite` (drafts) and `Mail.Send` (automatic replies) application permissions when connecting. New connections include both.
-3. You are an IrisAgent admin.
-
-<Note>
-If **Save as Outlook draft** is unavailable, [reconnect the mailbox once as an admin](/outlook#switch-an-existing-connection-to-app-access) to approve `Mail.ReadWrite`.
-</Note>
-
-## How emails become tickets
-
-- A **new inbound email** becomes a ticket.
-- A **reply in that conversation** becomes a comment on the ticket.
-
-Triggers run on tickets, so IrisAgent replies to the email that starts a conversation, not to every reply.
-
-## Delivery method
-
-- **Save as Outlook draft:** saves the reply in the mailbox's **Drafts** folder. Nothing goes to the customer until an agent sends it.
-- **Send automatically:** sends the reply as soon as the trigger runs, with no agent review.
-
-New setups with draft permission default to **Save as Outlook draft**. Existing triggers keep sending automatically until an admin changes them. Changing the method affects future runs only. It does not send drafts already in Outlook.
-
-<Tip>
-Start with drafts, or with Option 2 on a small slice of email, so agents can check answer quality before you send automatically.
-</Tip>
-
-## Option 1: Reply to all eligible emails
-
-1. Go to **Automate** → **Case Triggers**.
-2. On the **AI Email Replies** card, pick a **Delivery method**.
+1. Go to **Automate → Case Triggers**.
+2. On the **AI Email Replies** card, set **Delivery method** to **Save as Outlook draft**.
 3. Turn on the **AI Email Replies** switch.
 
-This creates the trigger **System: Case Deflection using AI**, which runs on every ticket that has an AI answer. Emails without an answer are left for your agents. Use the same switch to turn it off.
+That's it. When a new customer email arrives and IrisAgent has an answer, the reply is saved in the mailbox's **Drafts** folder for an agent to review and send. Emails without an answer are left for your team.
 
-## Option 2: Reply only to matching emails
+When you trust the answers, switch **Delivery method** to **Send automatically**. Replies then go to customers with no review. The change applies to new emails only.
 
-1. Go to **Automate** → **Case Triggers** and click **Create New Trigger**.
-2. Click **Add conditions** and add your conditions (see below).
-3. Under **Actions**, add **AI email reply**.
-4. Choose a **Delivery method**.
-5. In the text box, add `{{irisgpt.case.answer}}`. It is replaced by the AI answer and its source links. You can add your own text around it.
-6. Name the trigger with the pencil icon, then click **Add New Trigger**.
+<Note>
+If **Save as Outlook draft** is unavailable, your mailbox was connected the older way. Ask an admin to [reconnect it once](/outlook#switch-an-existing-connection-to-app-access).
+</Note>
 
-Emails that match and have an AI answer get a reply. Matching emails without an answer are skipped and retried if an answer is generated later.
+## Reply only to some emails
 
-| Condition | Outlook meaning |
-| --- | --- |
-| Custom Field | A custom field on the IrisAgent case |
-| Subject | The email subject |
-| Ticket Content | The email body, without formatting |
+To limit AI replies to certain emails, such as one subject line or topic:
 
-## What the reply looks like
+1. Go to **Automate → Case Triggers** and click **Create New Trigger**.
+2. Click **Add conditions** and choose what to match: **Subject**, **Ticket Content** (the email body), or a **Custom Field**.
+3. Under **Actions**, add **AI email reply** and pick a **Delivery method**.
+4. In the text box, enter `{{irisgpt.case.answer}}`. It becomes the AI answer plus its source links. You can add your own greeting or sign-off around it.
+5. Name the trigger with the pencil icon and click **Add New Trigger**.
 
-- HTML: the AI answer, then a bulleted list of its source links, plus any text you added around `{{irisgpt.case.answer}}`.
-- On the existing thread, with the subject and threading intact.
-- From the connected mailbox, not an IrisAgent address.
+<Accordion title="More variables you can use">
+  | Variable | Value |
+  | --- | --- |
+  | `{{agent.name}}` | Name of the assigned agent |
+  | `{{ticket.sentiment}}` | Detected ticket sentiment |
 
-## Guardrails
+  You can also call [Custom APIs](/data-sources/Custom-API) inline with `{{action_name()}}` to add live data. For all conditions and actions, see [Tickets](/deploying-irisagent/Tickets).
+</Accordion>
 
+## Good to know
+
+- **Only the first email gets a reply.** A new email becomes a ticket, and replies in that conversation become comments. IrisAgent answers the first email once, not every follow-up.
 - **No answer, no reply.** IrisAgent never drafts or sends without an AI answer.
-- **One reply per conversation, per action.** A trigger action does not run twice on the same conversation.
-- **Recent email only.** Triggers run on recent activity, not your whole mailbox history.
-
-## Other variables
-
-| Variable | Value |
-| --- | --- |
-| `{{agent.name}}` | Name of the assigned agent |
-| `{{ticket.sentiment}}` | Detected ticket sentiment |
-
-You can also call [Custom APIs](/data-sources/Custom-API) inline with `{{action_name()}}` to add live data.
-
-## Related
-
-- [Outlook connection guide](/outlook)
-- [Tickets](/deploying-irisagent/Tickets) and [Auto-respond with AI answers](/deploying-irisagent/Tickets#auto-respond-with-ai-answers)
+- **Recent email only.** Your existing mailbox history is never answered.
 
 Need help? [Email us](mailto:contact@irisagent.com).

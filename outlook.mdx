@@ -4,154 +4,104 @@ sidebarTitle: "Outlook mailbox"
 description: "Connect an Outlook mailbox to IrisAgent as a ticket source"
 ---
 
-## Sign in to IrisAgent
+Connect your support mailbox so incoming emails become IrisAgent tickets. It takes about five minutes.
 
-Go to the [IrisAgent Dashboard](https://web.irisagent.com/) and sign in with Google, Microsoft, or Okta SSO.
+**You need:**
 
-<img
-  style={{ borderRadius:"0.5rem" }}
-  src="/images/web-login.png"
-  alt="IrisAgent web app login"
-/>
+- The mailbox address, such as `support@yourcompany.com`. A regular or shared mailbox both work.
+- A Microsoft 365 **Global Administrator** (or Privileged Role Administrator) to click **Accept** once. If that isn't you, have them join you for step 3.
 
-## Choose Outlook as your ticket source
+## Connect your mailbox
 
-- **During onboarding:** on **Connect your first data source**, choose **Ticketing system**, then **Outlook**.
-- **Later, or alongside another source:** go to **Data Sources → Ticketing System** and pick **Outlook**.
+<Steps>
+  <Step title="Open Outlook in IrisAgent">
+    Sign in to the [IrisAgent Dashboard](https://web.irisagent.com/) and go to **Data Sources → Ticketing System → Outlook**. If you are still onboarding, choose **Ticketing system**, then **Outlook**.
+  </Step>
+  <Step title="Enter your mailbox">
+    Fill in **Mailbox Email** and **Tenant ID**. For Tenant ID, your company domain works (for example `yourcompany.com` or `yourcompany.onmicrosoft.com`). Click **Connect**.
+  </Step>
+  <Step title="Approve access in Microsoft">
+    Your Microsoft 365 admin signs in, clicks **Accept**, then signs in once more to confirm. Use an account from your own organization, not a guest account.
+  </Step>
+  <Step title="Done">
+    IrisAgent starts importing your mailbox. This takes a few minutes to a few hours. New emails become tickets, and replies in the same conversation become comments.
+  </Step>
+</Steps>
 
-## Connect the mailbox
+Next, turn on [AI email replies](/deploying-irisagent/Outlook) or work the mailbox as [email tickets](/helpdesk/Email-Tickets).
 
-IrisAgent connects to Outlook with its own app access, approved once by a Microsoft 365 admin. No one signs in as the mailbox, and no one needs **Full Access** or **Send As** on it.
+## What IrisAgent can access
 
-On the **Connect with Outlook** form, enter:
+IrisAgent connects with its own app access, so nobody signs in as the mailbox and nothing breaks when people change roles or leave. Your admin grants two permissions:
 
-- **Mailbox Email:** the mailbox used for tickets, such as `support@yourcompany.com`. A regular or shared mailbox both work.
-- **Tenant ID:** your Microsoft 365 tenant ID or primary domain (for example `yourcompany.onmicrosoft.com`). See [Microsoft's guide](https://learn.microsoft.com/en-us/sharepoint/find-your-office-365-tenant-id). If you leave it empty, Microsoft asks which organization to use.
+- **Read and write mail** (`Mail.ReadWrite`): import emails and save AI replies as Outlook drafts.
+- **Send mail** (`Mail.Send`): send replies from the mailbox.
 
-Click **Connect**. Microsoft opens an admin consent page. Sign in as a **Global Administrator** or **Privileged Role Administrator** (only these roles can grant Microsoft Graph application permissions) and click **Accept**. Microsoft then asks you to sign in once more, which confirms to IrisAgent that the consent came from your organization. Use an account that belongs to your organization, not a guest account.
+IrisAgent only uses the mailbox you connected. Microsoft applies these permissions to every mailbox in your organization, so your admin can [restrict IrisAgent to the support mailbox](#restrict-irisagent-to-the-support-mailbox) if your security policy requires it.
 
-This grants IrisAgent two Microsoft Graph application permissions:
+## Save replies sent from Outlook in the shared mailbox
 
-- `Mail.ReadWrite`: read incoming mail and save AI replies in the Outlook **Drafts** folder
-- `Mail.Send`: send replies from the mailbox, from the IrisAgent helpdesk or automatically if you choose that delivery method
-
-IrisAgent then checks that it can read the mailbox you entered and starts importing it. Because the access belongs to the app, not to a person, it keeps working when people change roles or leave, and there is no sign-in to expire.
-
-<Note>
-Application permissions apply to every mailbox in your organization until you restrict them. IrisAgent only reads and sends from the mailbox you connected, but we recommend limiting the app to that mailbox. See [Restrict IrisAgent to the support mailbox](#restrict-irisagent-to-the-support-mailbox).
-</Note>
-
-### Restrict IrisAgent to the support mailbox
-
-An Exchange admin can limit IrisAgent's app access to just the support mailbox (or a few mailboxes). You need the IrisAgent **Application (client) ID**: in the [Microsoft Entra admin center](https://entra.microsoft.com), go to **Enterprise applications**, open **IrisAgent**, and copy **Application ID**. Run the commands below in [Exchange Online PowerShell](https://learn.microsoft.com/en-us/powershell/exchange/connect-to-exchange-online-powershell).
-
-**Option A: application access policy (quickest).** This keeps the consent you granted and blocks every mailbox outside a group.
-
-1. Create a mail-enabled security group that holds the support mailbox:
-
-   ```powershell
-   New-DistributionGroup -Name "IrisAgent mailboxes" -Alias irisagent-mailboxes -Type Security -Members support@yourcompany.com
-   ```
-
-2. Restrict the app to that group:
-
-   ```powershell
-   New-ApplicationAccessPolicy -AppId <IrisAgent Application ID> -PolicyScopeGroupId irisagent-mailboxes@yourcompany.com -AccessRight RestrictAccess -Description "IrisAgent: support mailbox only"
-   ```
-
-3. Check it. The support mailbox should show `Granted` and any other mailbox `Denied`:
-
-   ```powershell
-   Test-ApplicationAccessPolicy -Identity support@yourcompany.com -AppId <IrisAgent Application ID>
-   Test-ApplicationAccessPolicy -Identity someone.else@yourcompany.com -AppId <IrisAgent Application ID>
-   ```
-
-To add a mailbox later, add it to the group.
-
-**Option B: RBAC for Applications (Microsoft's recommended model).** Here Exchange grants the permissions only for a scope you define.
-
-1. Register IrisAgent in Exchange. Use the **Object ID** from the same Enterprise applications page:
-
-   ```powershell
-   New-ServicePrincipal -AppId <IrisAgent Application ID> -ObjectId <IrisAgent Object ID> -DisplayName "IrisAgent"
-   ```
-
-2. Define the scope and assign the two roles to it:
-
-   ```powershell
-   New-ManagementScope -Name "IrisAgent support mailbox" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'support@yourcompany.com'"
-   New-ManagementRoleAssignment -App <IrisAgent Application ID> -Role "Application Mail.ReadWrite" -CustomResourceScope "IrisAgent support mailbox"
-   New-ManagementRoleAssignment -App <IrisAgent Application ID> -Role "Application Mail.Send" -CustomResourceScope "IrisAgent support mailbox"
-   ```
-
-3. Remove the organization-wide grant, so only the scoped roles apply. In the Entra admin center, open **Enterprise applications → IrisAgent → Permissions** and revoke the Microsoft Graph `Mail.ReadWrite` and `Mail.Send` application permissions. Exchange grants add up, so the scope only restricts IrisAgent once the organization-wide grant is gone.
-
-4. Check it:
-
-   ```powershell
-   Test-ServicePrincipalAuthorization -Identity <IrisAgent Application ID> -Resource support@yourcompany.com
-   ```
-
-With Option B, connect Outlook in IrisAgent **before** step 3 (consent is what lets the connect finish), and reconnecting later grants the organization-wide permissions again, so repeat step 3 after any reconnect.
-
-Either change can take up to an hour (sometimes two) to take effect. For details, see Microsoft's articles on [RBAC for Applications](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac) and [application access policies](https://learn.microsoft.com/en-us/graph/auth-limit-mailbox-access).
-
-### Save replies sent from Outlook in the shared mailbox
-
-By default, when someone replies as a shared mailbox from Outlook, Microsoft 365 saves the sent copy in that person's own **Sent Items**, not in the shared mailbox. IrisAgent reads the shared mailbox, so it never sees those replies. Conversations your team already answered then look unanswered, and the AI can't learn from those replies.
-
-Ask an Exchange admin to keep a copy of sent mail in the shared mailbox (replies sent from the IrisAgent helpdesk are already saved there):
+Only needed for **shared mailboxes**. By default, Microsoft 365 saves a reply sent as a shared mailbox in the sender's own **Sent Items**, so IrisAgent never sees it. To keep a copy in the shared mailbox:
 
 1. In the [Microsoft 365 admin center](https://admin.microsoft.com), go to **Teams & groups → Shared mailboxes** and select the mailbox.
 2. Under **Sent items**, click **Edit**.
 3. Turn on **Copy items sent as this mailbox** and **Copy items sent on behalf of this mailbox**, then save.
 
-Admins who prefer PowerShell can run this in Exchange Online PowerShell instead:
+This applies to mail sent from then on. Replies sent from the IrisAgent helpdesk are always saved in the mailbox.
+
+<Accordion title="PowerShell alternative">
+  ```powershell
+  Set-Mailbox -Identity support@yourcompany.com -MessageCopyForSentAsEnabled $true -MessageCopyForSendOnBehalfEnabled $true
+  ```
+
+  It isn't supported when the shared mailbox and the user's mailbox are in different environments (one in Exchange Online, one on-premises). See [Microsoft's article](https://learn.microsoft.com/en-us/troubleshoot/exchange/user-and-shared-mailboxes/sent-mail-is-not-saved).
+</Accordion>
+
+## Restrict IrisAgent to the support mailbox
+
+Optional. An Exchange admin can limit IrisAgent to just the support mailbox. Find the IrisAgent **Application ID** in the [Microsoft Entra admin center](https://entra.microsoft.com) under **Enterprise applications → IrisAgent**, then run these in [Exchange Online PowerShell](https://learn.microsoft.com/en-us/powershell/exchange/connect-to-exchange-online-powershell):
 
 ```powershell
-Set-Mailbox -Identity support@yourcompany.com -MessageCopyForSentAsEnabled $true -MessageCopyForSendOnBehalfEnabled $true
+New-DistributionGroup -Name "IrisAgent mailboxes" -Alias irisagent-mailboxes -Type Security -Members support@yourcompany.com
+New-ApplicationAccessPolicy -AppId <IrisAgent Application ID> -PolicyScopeGroupId irisagent-mailboxes@yourcompany.com -AccessRight RestrictAccess -Description "IrisAgent: support mailbox only"
 ```
 
-The setting only applies to mail sent after it's turned on. Replies sent earlier stay in each person's own **Sent Items**. It isn't supported when the shared mailbox and the user's mailbox are in different environments (one in Exchange Online, one on-premises). For details, see [Microsoft's article on sent mail from shared mailboxes](https://learn.microsoft.com/en-us/troubleshoot/exchange/user-and-shared-mailboxes/sent-mail-is-not-saved).
+To check it, run `Test-ApplicationAccessPolicy -Identity support@yourcompany.com -AppId <IrisAgent Application ID>`. It should show `Granted`. To add a mailbox later, add it to the group. Changes can take up to two hours to apply.
 
-A regular mailbox doesn't need this setting, because replies are sent from the mailbox itself.
+<Accordion title="Prefer RBAC for Applications?">
+  RBAC for Applications is Microsoft's newer model. Connect Outlook in IrisAgent **first**, then:
 
-After you connect, IrisAgent starts importing your mailbox. This can take a few minutes to a few hours.
+  ```powershell
+  New-ServicePrincipal -AppId <IrisAgent Application ID> -ObjectId <IrisAgent Object ID> -DisplayName "IrisAgent"
+  New-ManagementScope -Name "IrisAgent support mailbox" -RecipientRestrictionFilter "PrimarySmtpAddress -eq 'support@yourcompany.com'"
+  New-ManagementRoleAssignment -App <IrisAgent Application ID> -Role "Application Mail.ReadWrite" -CustomResourceScope "IrisAgent support mailbox"
+  New-ManagementRoleAssignment -App <IrisAgent Application ID> -Role "Application Mail.Send" -CustomResourceScope "IrisAgent support mailbox"
+  ```
+
+  Then, in the Entra admin center under **Enterprise applications → IrisAgent → Permissions**, revoke the organization-wide Microsoft Graph `Mail.ReadWrite` and `Mail.Send` permissions. The scope only takes effect once those are gone. Reconnecting Outlook later grants them again, so revoke them after any reconnect.
+
+  Check it with `Test-ServicePrincipalAuthorization -Identity <IrisAgent Application ID> -Resource support@yourcompany.com`. See Microsoft's guides to [RBAC for Applications](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac) and [application access policies](https://learn.microsoft.com/en-us/graph/auth-limit-mailbox-access).
+</Accordion>
 
 ## Switch an existing connection to app access
 
-Mailboxes connected before app access used a person's Microsoft sign-in. They keep working, but replies depend on that person's **Send As** right and on their sign-in staying valid. **Data Sources → Outlook** shows a notice for these connections. To switch, reconnect once as an admin:
-
-1. Open [Change Integration User](https://web.irisagent.com/manage-integration-user) and confirm the platform is **Outlook**, or click **Reconnect as admin** on the Outlook notice.
-2. Enter the same mailbox email and Tenant ID as the existing connection.
-3. Click **Connect** and grant admin consent as described in [Connect the mailbox](#connect-the-mailbox).
-
-This replaces the sign-in with app access on the same connection. It doesn't create a second dashboard or move your data. After switching, the person who connected the mailbox no longer needs **Full Access** or **Send As** on it, and an admin can remove those rights. Reconnecting also turns on **Save as Outlook draft** for older connections that didn't have it.
-
-For reply settings, see [Outlook AI Email Replies](/deploying-irisagent/Outlook). To work the mailbox as tickets in IrisAgent, see [Email tickets](/helpdesk/Email-Tickets).
+Only for mailboxes connected before app access, which used a person's Microsoft sign-in. **Data Sources → Outlook** shows a notice for these. Click **Reconnect as admin** (or open [Change Integration User](https://web.irisagent.com/manage-integration-user)), enter the same mailbox and Tenant ID, and approve access as in [step 3](#connect-your-mailbox). Your data and dashboard stay the same, and the person who connected originally no longer needs **Full Access** or **Send As**.
 
 ## Troubleshooting
 
-### "Admin consent was not granted"
+<AccordionGroup>
+  <Accordion title="&quot;Admin consent was not granted&quot;">
+    The person who signed in can't approve apps for your organization, or used a guest account or an account from another organization. Click **Connect** again and sign in as a Global Administrator or Privileged Role Administrator from your organization.
+  </Accordion>
+  <Accordion title="&quot;We couldn't access that mailbox&quot;">
+    Approval worked but IrisAgent can't read the mailbox. Check the mailbox address is spelled right and belongs to the tenant you entered. If you restricted IrisAgent, check the mailbox is in the group or scope. After a new approval or policy change, wait a few minutes (up to an hour for policies) and click **Connect** again.
+  </Accordion>
+  <Accordion title="Replies from the IrisAgent helpdesk fail">
+    Ask an admin to [reconnect Outlook](#switch-an-existing-connection-to-app-access) and check any mailbox restriction. If access was revoked in Entra, reconnecting grants it again.
+  </Accordion>
+  <Accordion title="Replies your team sent from Outlook are missing">
+    The shared mailbox isn't keeping a copy of sent mail. See [Save replies sent from Outlook in the shared mailbox](#save-replies-sent-from-outlook-in-the-shared-mailbox).
+  </Accordion>
+</AccordionGroup>
 
-Microsoft didn't grant IrisAgent access, either because the consent page was declined or because the account that signed in can't consent for the organization. Click **Connect** again and sign in as a Global Administrator or Privileged Role Administrator. The same page appears if the second sign-in used an account from another organization or a guest account; sign in with an account of the organization you are connecting.
-
-### "We couldn't access that mailbox"
-
-Consent went through, but IrisAgent still can't read the mailbox you entered. Nothing was saved, so you can retry:
-
-1. Check the spelling of the **Mailbox Email**, and that it is a mailbox in the tenant you entered.
-2. If you restricted IrisAgent with an application access policy or RBAC for Applications, check that the mailbox is inside the group or scope. See [Restrict IrisAgent to the support mailbox](#restrict-irisagent-to-the-support-mailbox).
-3. If you just granted consent or changed a policy, wait a few minutes (up to an hour for policy changes) and click **Connect** again.
-
-### Replies from the IrisAgent helpdesk fail
-
-If the helpdesk says IrisAgent doesn't have access to the mailbox or can't send from it, an admin should reconnect Outlook (see [Switch an existing connection to app access](#switch-an-existing-connection-to-app-access)) and check any application access policy or RBAC scope. If consent was revoked in Entra, reconnecting grants it again.
-
-### Replies your team sent from Outlook are missing
-
-If customer emails show up in IrisAgent but your team's replies sent from Outlook don't, the shared mailbox isn't keeping a copy of sent mail. Turn on the setting in [Save replies sent from Outlook in the shared mailbox](#save-replies-sent-from-outlook-in-the-shared-mailbox). Replies sent after that appear within a few minutes.
-
-## Connect more data sources (optional)
-
-To connect Jira, Confluence, Salesforce, or others, go to **Data Sources** and open the relevant section.
+Need help? [Email us](mailto:contact@irisagent.com).
