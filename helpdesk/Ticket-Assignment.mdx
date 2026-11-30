@@ -1,0 +1,64 @@
+---
+title: "Ticket assignment (round robin)"
+sidebarTitle: "Ticket assignment"
+description: "Share new email and chat tickets across your team automatically, in turn, with an optional cap on open tickets per agent"
+---
+
+By default, a new ticket arrives in the [Conversations inbox](/helpdesk/Conversations-Inbox) with no owner, in the **Unassigned** queue. Turn on **round robin** to give each new ticket to the next agent in a rotation instead, so work is shared evenly and nobody has to hand tickets out.
+
+Only an IrisAgent **admin** can change these settings.
+
+## Turn on round robin
+
+1. Open the user menu and choose **Settings**.
+2. In the **Helpdesk** section, find the **Ticket assignment** card and click **Manage**.
+3. Turn on **Assign new tickets by round robin**.
+4. Under **Channels**, choose **Email**, **Chat**, or both.
+5. Under **Agents in the rotation**, click **Add an agent** and pick a teammate. Add everyone who should get tickets. Use the up and down arrows to set the order, and the **x** to remove someone.
+6. Optionally, set **Max open tickets per agent**. Leave it blank for no limit.
+7. Click **Save**.
+
+You need at least one agent and one channel to turn round robin on. The panel shows when the settings were last changed and by whom.
+
+## Which tickets are assigned
+
+| Ticket | Assigned by round robin? |
+| --- | --- |
+| A new email from a customer to your Outlook mailbox | Yes, when **Email** is on |
+| A chat that becomes a ticket: the customer asks for a person, or a procedure hands the chat to your team | Yes, when **Chat** is on |
+| A ticket that already has an owner (for example, a teammate who took over a live chat) | No, the owner is kept |
+| A reply on an existing ticket | No |
+| An email thread your team started from Outlook | No |
+| A ticket you start with **New ticket** | Only if you choose **Round robin (next agent)**. See [below](#new-tickets-you-start) |
+
+Chats the AI handled on its own never become tickets, so they are never assigned.
+
+Accepting a live chat still makes the agent who accepts it the owner.
+
+## How the rotation works
+
+- Each new ticket goes to the next agent in the list, then the next, and so on, starting over at the top.
+- If an agent has reached **Max open tickets per agent** (counting their **Open** and **Pending** tickets), they are skipped for that ticket and keep their place in line.
+- If every agent is at the limit, the ticket stays in **Unassigned** for someone to pick up.
+- A teammate who is no longer a user is shown as **Removed user (skipped)** and never gets tickets. Remove them from the list.
+- Tickets that arrive at the same moment go to different agents.
+
+The ticket's [activity](/helpdesk/Conversations-Inbox#ticket-activity) shows "A rule assigned the ticket to" the agent.
+
+## New tickets you start
+
+When round robin is on for **Email**, **New ticket** has an **Owner** choice:
+
+- **Me** (the default): you own the ticket.
+- **Round robin (next agent)**: the next agent in the rotation owns it. After sending, a message says who got it, or that the ticket is in **Unassigned** because every agent is at the limit.
+
+## Turn it off
+
+Turn off **Assign new tickets by round robin** and click **Save**. New tickets go to **Unassigned** again. Tickets already assigned keep their owner.
+
+## Related pages
+
+- [Conversations inbox](/helpdesk/Conversations-Inbox)
+- [Email tickets](/helpdesk/Email-Tickets)
+- [Live chat](/helpdesk/Live-Chat)
+- [IrisAgent Helpdesk overview](/helpdesk/Overview)

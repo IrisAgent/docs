@@ -146,6 +146,9 @@
               "helpdesk/Conversations-Inbox",
               "helpdesk/Email-Tickets",
               "helpdesk/Ticket-Fields",
+              "helpdesk/Ticket-Assignment",
+              "helpdesk/SLAs",
+              "helpdesk/Macros-and-Signatures",
               "helpdesk/Live-Chat",
               "helpdesk/Email",
               "helpdesk/WhatsApp"

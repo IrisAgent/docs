@@ -18,7 +18,7 @@ The top bar has:
 
 - **Search**: finds tickets that contain every word you type. See [Search](#search).
 - **New ticket**: start a conversation yourself. See [Start a new ticket](#start-a-new-ticket).
-- **Sort**: **Newest activity** (the default), **Oldest activity**, **Newest created**, or **Oldest created**.
+- **Sort**: **Newest activity** (the default), **Oldest activity**, **Newest created**, **Oldest created**, or **SLA due soonest** (tickets with a running [SLA](/helpdesk/SLAs) timer).
 - **Filters**: narrow the list. A badge shows how many filters are on.
 - **Refresh conversations**: reload the list now.
 
@@ -31,10 +31,11 @@ The **views rail** on the left lists the queues, then your team's **Shared views
 | **Mine** | Tickets assigned to you |
 | **Unassigned** | Tickets with no owner |
 | **Live** | Live chats a teammate is handling. Shown when the channel filter is **Any channel** or **Chat** |
+| **Breaching soon** | Open and pending tickets with a running [SLA](/helpdesk/SLAs) timer, due soonest first. The red count is how many are overdue. Shown when SLAs are on |
 
 Opening a queue clears your filters, search, and sort. To keep a set of filters, save it as a view. See [Saved views](#saved-views).
 
-Each row shows the channel (Email, Chat, Voice call, or WhatsApp), the customer, the time of the last activity, and the subject. For a chat, the subject is the visitor's first message, and the customer is the linked contact's name or email when there is one. Chips show **Waiting on us** (email) or **Waiting for agent** (chat), **Live**, the status, **High priority**, and the first tag.
+Each row shows the channel (Email, Chat, Voice call, or WhatsApp), the customer, the time of the last activity, and the subject. For a chat, the subject is the visitor's first message, and the customer is the linked contact's name or email when there is one. Chips show **Waiting on us** (email) or **Waiting for agent** (chat), **Live**, the status, the [SLA](/helpdesk/SLAs) countdown (such as **First reply in 2h** or **Reply overdue 35m**), **High priority**, and the first tag.
 
 The list loads 50 tickets at a time (click **Load more** for the next 50) and refreshes about every 15 seconds. The first ticket opens when the list loads.
 
@@ -65,6 +66,7 @@ Search looks for tickets that contain every word you type, in any of these:
 | **Channel** | Any channel, Email (Outlook accounts), Chat, Voice, WhatsApp |
 | **Tags** | One or more tags. A ticket matches when it has any of the selected tags |
 | **Priority** | One or more of Low, Normal, High. A chat where the customer asked for an agent and nobody set a priority counts as High |
+| **SLA** | SLA running, SLA at risk, or SLA overdue. Shown when [SLAs](/helpdesk/SLAs) are on |
 | **Ticket fields** | One filter per **Dropdown** or **Checkbox** [ticket field](/helpdesk/Ticket-Fields) |
 
 Click **Clear all** to reset.
@@ -94,6 +96,8 @@ The composer has these tabs:
 - **Email**: on an email ticket, reply from your Outlook mailbox. On a chat, email the contact (see [Email replies](/helpdesk/Email)).
 - **Note**: an internal note, visible only to your team (up to 2,000 characters).
 
+To insert a saved reply on any tab, click the macro button, type **/** at the start of a line, or press **Ctrl+/**. Emails also get your signature. See [Macros and email signatures](/helpdesk/Macros-and-Signatures).
+
 Voice calls can't get chat replies. Use email or a note.
 
 To step into a website chat that is still with the bot, click **Take over from bot**, or send a message from **Chat**. See [Live chat](/helpdesk/Live-Chat).
@@ -117,6 +121,7 @@ IrisAgent also updates tickets for you:
 
 - A chat customer asks for a person: **Open**, **High** priority.
 - A teammate joins a live chat: assigned to them.
+- A new email or chat ticket with no owner: assigned to the next agent, if your admin turned on [round robin](/helpdesk/Ticket-Assignment).
 - The AI fully handled a chat: it starts as **Resolved**.
 - A customer emails: the email ticket is set to **Open**, even if it was resolved.
 - Your team replies by email: an open email ticket moves to **Pending**. A resolved one stays resolved.
@@ -129,9 +134,25 @@ Tags are saved in lowercase with words joined by underscores, so "Billing Issue"
 
 Tags work the same on chat and email tickets. On email tickets, the email's Outlook categories become the first tags when the ticket is created.
 
+### Ticket activity
+
+Every change to a ticket shows as a short grey line in the thread, in time order with the messages. For example:
+
+- "Pat Lee changed status to Pending" or "Pat Lee assigned the ticket to Sam Rivera"
+- "Sam Rivera took the ticket" or "A rule assigned the ticket to Sam Rivera" ([round robin](/helpdesk/Ticket-Assignment))
+- "Pat Lee set priority to High", "Pat Lee added tags billing and vip", "Pat Lee set Reason to Exchange"
+- "The customer opened the ticket", "The visitor asked for an agent", "Reopened by the customer's reply"
+- "Status changed to Pending after a reply"
+- "First response, 1 h after the ticket was opened"
+
+Notes and messages already appear in the thread, so they get no extra line. To hide the lines, untick **Show activity** in the thread header. Your choice is remembered in this browser.
+
+Activity is recorded from when it was turned on for your account. Email tickets from before then show when they were created, their emails, and their current status, but not earlier changes to owner, priority, tags, or fields.
+
 ### Details panel
 
 - **Contact** (chats): name, email, phone. Click **View and edit contact** to update. **Possible duplicate** means another contact may be the same person.
+- **SLA**: each [SLA](/helpdesk/SLAs) timer with its due time and target, or whether it was met.
 - **Captured details** (chats): data a procedure collected, such as an order number.
 - **Conversation info**: when it started, the channel, and the source. Email tickets show the sender, the subject, and an **Open in Outlook** link.
 
@@ -146,7 +167,7 @@ Click **New ticket** in the top bar to start a conversation with a customer, suc
 3. Enter a **Subject**, write the email, and attach files if needed (up to 5 files of 3 MB each).
 4. Click **Send email**.
 
-IrisAgent sends the email from your Outlook mailbox and opens the new ticket, assigned to you and set to **Pending**. Customer replies come back to the same ticket.
+IrisAgent sends the email from your Outlook mailbox and opens the new ticket, set to **Pending** and assigned to you. If your admin turned on [round robin](/helpdesk/Ticket-Assignment) for email, an **Owner** choice lets you give it to the next agent in the rotation instead. Customer replies come back to the same ticket.
 
 New tickets need a connected Outlook mailbox. If your account has none, **New ticket** explains how to connect one and links to **Data Sources → Ticketing System**. See [Connect Outlook](/outlook).
 
@@ -167,6 +188,9 @@ Everything else on this page works the same in both layouts.
 
 - [Email tickets](/helpdesk/Email-Tickets)
 - [Ticket fields](/helpdesk/Ticket-Fields)
+- [Ticket assignment](/helpdesk/Ticket-Assignment)
+- [SLAs and business hours](/helpdesk/SLAs)
+- [Macros and email signatures](/helpdesk/Macros-and-Signatures)
 - [Live chat](/helpdesk/Live-Chat)
 - [Email replies](/helpdesk/Email)
 - [IrisAgent Helpdesk overview](/helpdesk/Overview)

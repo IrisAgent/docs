@@ -1,0 +1,76 @@
+---
+title: "SLAs and business hours"
+sidebarTitle: "SLAs and business hours"
+description: "Set first reply, next reply, and resolution targets by channel and priority, counted in your business hours, and see countdowns and a Breaching soon queue in the inbox"
+---
+
+An SLA (service level agreement) is the response time your team promises customers. In the [Conversations inbox](/helpdesk/Conversations-Inbox), every ticket covered by your SLA policy gets countdown timers. Agents see **First reply in 2h** or **Reply overdue 35m** on each ticket, and a **Breaching soon** queue lists the tickets due next.
+
+SLAs work the same for [email tickets](/helpdesk/Email-Tickets), web chat, and WhatsApp. Voice calls have no SLA.
+
+Any teammate can view the SLA policy. Only an IrisAgent **admin** can change it.
+
+## Open the SLA policy
+
+1. Open the user menu and choose **Settings**.
+2. In the **Helpdesk** section, find the **SLA policy** card and click **Configure**.
+
+## Set your targets
+
+1. Select **Turn on SLAs**.
+2. In **Targets**, enter a target for each channel and priority:
+
+   | Target | What it measures |
+   | --- | --- |
+   | **First reply** | Time from when the ticket is created until a teammate first replies |
+   | **Next reply** | Time from each later customer message until a teammate replies again |
+   | **Resolution** | Time from when the ticket is created until it is resolved |
+
+   Write a target as seconds, minutes, hours, or days, such as `45s`, `30m`, `4h`, `1d`, or `1d 4h`. Leave a target blank to turn that timer off.
+
+   Email tickets have **High**, **Normal**, and **Low** priority. Chat tickets have **High** and **Normal**.
+
+3. For each row, select **Business hours** to count only your opening hours. Clear it to count around the clock. Live chat targets are usually a few minutes around the clock.
+4. Click **Save**.
+
+Open and pending tickets created in the last 30 days get their timers within a minute or two. Older tickets show no SLA, so turning SLAs on does not fill the inbox with months-old breaches.
+
+To stop SLAs, clear **Turn on SLAs** and click **Save**. The timers are removed from tickets.
+
+## Set business hours and holidays
+
+- **Time zone**: the time zone your opening hours are in.
+- **Opening hours**: select each day you are open and set when you open and close. Click **Add hours** for a split shift, such as 9:00 AM to 12:00 PM and 1:00 PM to 5:00 PM. Days you don't select are closed.
+- **Holidays**: click **Add a holiday**, then enter a name and date. Business hour timers skip these days.
+
+For example, with business hours of 9:00 AM to 6:00 PM on weekdays, a ticket that arrives Friday at 5:00 PM with a 4 hour first reply target is due Monday at 12:00 PM.
+
+## How the timers run
+
+| Timer | Starts | Pauses | Stops |
+| --- | --- | --- | --- |
+| **First reply** | When the ticket is created. For a chat, when the visitor asks for an agent | Never | At the first reply from a teammate, or when the ticket is resolved |
+| **Next reply** | At a customer message after the first reply | While the ticket is **Pending** | At the next reply from a teammate, or when the ticket is resolved |
+| **Resolution** | When the ticket is created | While the ticket is **Pending** | When the ticket is resolved |
+
+- **Reopened tickets**: the resolution timer continues with the time it had left. Time already used still counts, and a missed target stays missed. A customer message that reopens a ticket starts the next reply timer.
+- **What counts as a reply**: a reply a teammate sends from IrisAgent, including an AI draft they send, or a reply sent from your Outlook mailbox. Internal notes and replies sent by automations don't count.
+- **Chats the bot handled alone** have no SLA. A chat gets timers when the visitor asks for an agent.
+- **Priority changes** recalculate the timers from when the ticket was created, with the new priority's targets.
+- A ticket is **at risk** when a quarter or less of a target is left.
+
+## See SLAs in the inbox
+
+- **Ticket rows**: a chip shows the timer due soonest, such as **First reply in 2h**, **Resolve in 45m**, or **Reply overdue 35m**. It is gray while on track, amber when at risk, and red when overdue. A pending ticket shows **SLA paused**. A ticket with no running timer shows **SLA met** or **SLA missed**.
+- **Breaching soon** queue: open and pending tickets with a running timer, due soonest first. The red count shows how many are overdue.
+- **Sort**: choose **SLA due soonest** to list tickets with a running timer, due soonest first.
+- **Filters**: the **SLA** filter keeps tickets whose SLA is running, at risk, or overdue. You can save it in a [saved view](/helpdesk/Conversations-Inbox#saved-views).
+- **Details panel**: the **SLA** section shows each timer, its due time and target, and whether it was met. It also shows whether it counts business hours (with the time zone) or calendar hours.
+
+## Related pages
+
+- [Conversations inbox](/helpdesk/Conversations-Inbox)
+- [Email tickets](/helpdesk/Email-Tickets)
+- [Ticket fields](/helpdesk/Ticket-Fields)
+- [Live chat](/helpdesk/Live-Chat)
+- [IrisAgent Helpdesk overview](/helpdesk/Overview)

@@ -21,7 +21,7 @@ New tickets start like this:
 | | New ticket from a customer email |
 | --- | --- |
 | **Status** | **Open** (if your team started the email thread from Outlook, **Pending**) |
-| **Owner** | Unassigned |
+| **Owner** | Unassigned, or the next agent if [round robin](/helpdesk/Ticket-Assignment) is on for email |
 | **Priority** | The email's importance in Outlook (Low, Normal, or High) |
 | **Tags** | The email's Outlook categories, saved as tags |
 
@@ -55,8 +55,9 @@ Every email ticket has an **Open in Outlook** link under **Conversation info** i
 1. Open the ticket and select the **Email** tab in the composer.
 2. **To** is the customer, and **Subject** is the original subject with "Re:".
 3. If IrisAgent wrote an **AI draft** for this email, it is already in the editor. Review and edit it before sending. If your team replied after the draft was written, IrisAgent warns you to check it is still relevant.
-4. To attach files, click the paperclip. You can attach up to 5 files of 3 MB each.
-5. Click **Send email**.
+4. Your [email signature](/helpdesk/Macros-and-Signatures#email-signatures) is already under the text. To insert a saved reply, click the macro button or press **Ctrl+/**. See [Macros and email signatures](/helpdesk/Macros-and-Signatures).
+5. To attach files, click the paperclip. You can attach up to 5 files of 3 MB each.
+6. Click **Send email**.
 
 The reply is sent from your Outlook mailbox as a reply on the customer's email thread, and saved in the mailbox's **Sent Items**. Sending moves an open ticket to **Pending**.
 
@@ -64,7 +65,7 @@ To write a note your team can see but the customer can't, use the **Note** tab.
 
 ## Start a new email ticket
 
-Click **New ticket** in the top bar, choose **Email**, and fill in **To**, **CC** (optional), **Subject**, and the message. IrisAgent sends the email from your Outlook mailbox and opens a ticket for it, assigned to you and set to **Pending**. When the customer replies, the reply joins that ticket. See [Start a new ticket](/helpdesk/Conversations-Inbox#start-a-new-ticket).
+Click **New ticket** in the top bar, choose **Email**, and fill in **To**, **CC** (optional), **Subject**, and the message. IrisAgent sends the email from your Outlook mailbox and opens a ticket for it, assigned to you (or, with round robin on, to the next agent if you choose) and set to **Pending**. When the customer replies, the reply joins that ticket. See [Start a new ticket](/helpdesk/Conversations-Inbox#start-a-new-ticket).
 
 If IrisAgent sent the email but could not save the ticket yet, you see "Email sent. The conversation appears here after the next mailbox sync."
 
@@ -94,5 +95,7 @@ IrisAgent can write a reply for each new customer email using your knowledge bas
 
 - [Conversations inbox](/helpdesk/Conversations-Inbox)
 - [Ticket fields](/helpdesk/Ticket-Fields)
+- [Ticket assignment](/helpdesk/Ticket-Assignment)
+- [Macros and email signatures](/helpdesk/Macros-and-Signatures)
 - [Connect Outlook](/outlook)
 - [Outlook AI email replies](/deploying-irisagent/Outlook)

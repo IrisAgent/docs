@@ -22,6 +22,15 @@ Already use Zendesk, Salesforce, Intercom, Freshchat or another helpdesk? You do
   <Card title="Ticket fields" icon="list-check" href="/helpdesk/Ticket-Fields">
     Your own fields on every ticket, such as category or product, with filters and required-to-resolve rules.
   </Card>
+  <Card title="Ticket assignment" icon="shuffle" href="/helpdesk/Ticket-Assignment">
+    Share new email and chat tickets across your team by round robin, with an optional cap per agent.
+  </Card>
+  <Card title="SLAs and business hours" icon="stopwatch" href="/helpdesk/SLAs">
+    First reply and resolution targets by channel and priority, with countdowns and a Breaching soon queue.
+  </Card>
+  <Card title="Macros and email signatures" icon="message-lines" href="/helpdesk/Macros-and-Signatures">
+    Saved replies for chat, email, and notes, plus team and personal email signatures.
+  </Card>
   <Card title="Live chat" icon="comments" href="/helpdesk/Live-Chat">
     Your team takes over website chats from the bot and replies in real time inside the chat widget.
   </Card>
@@ -46,7 +55,7 @@ Already use Zendesk, Salesforce, Intercom, Freshchat or another helpdesk? You do
 
 ## Set up your helpdesk
 
-Steps 2 to 7 need an IrisAgent **admin**. Connecting Outlook also needs a Microsoft 365 admin.
+Steps 2 to 8 need an IrisAgent **admin**. Connecting Outlook also needs a Microsoft 365 admin.
 
 <Steps>
   <Step title="Connect your knowledge">
@@ -63,6 +72,12 @@ Steps 2 to 7 need an IrisAgent **admin**. Connecting Outlook also needs a Micros
   </Step>
   <Step title="Add ticket fields (optional)">
     Add fields such as category or product to every ticket. See [Ticket fields](/helpdesk/Ticket-Fields).
+  </Step>
+  <Step title="Turn on round robin assignment (optional)">
+    Share new tickets across your team automatically under **Settings → Helpdesk → Ticket assignment**. See [Ticket assignment](/helpdesk/Ticket-Assignment).
+  </Step>
+  <Step title="Set SLAs and business hours (optional)">
+    Set response and resolution targets and your opening hours under **Settings → Helpdesk → SLA policy**. See [SLAs and business hours](/helpdesk/SLAs).
   </Step>
   <Step title="Set up email replies (optional)">
     Verify a sender address on your company's domain under **Deploy → Email channels**. See [Email replies](/helpdesk/Email).
@@ -94,6 +109,7 @@ Change a teammate's role or remove them from the same panel.
 | Reply to email tickets and start new tickets | Yes | Yes |
 | Send email replies from a conversation | Yes | Yes |
 | Add, edit, reorder, and archive ticket fields | No | Yes |
+| Set up round robin ticket assignment | No | Yes |
 | Configure chatbot handoff and live chat | No | Yes |
 | Configure the email sender, SMS, and WhatsApp | No | Yes |
 | Edit or merge contacts | No | Yes |
