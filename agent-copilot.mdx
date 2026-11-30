@@ -19,7 +19,7 @@ Examples: "How do I reset a customer's password?" or "Has this customer reported
 An AI answer generated when the ticket first loads, based on your knowledge base, past tickets, and any matching [procedures](/configuring-ai-and-automation/Workflows). If a procedure matches, the answer follows it (including Custom API steps) and shows a **Generated from procedure** callout with a **View procedure** link.
 
 - **Refine:** opens **Refine Resolution**. Describe the change (for example, "make this shorter") and the card updates. Refine always starts from the original suggestion.
-- **Send to Draft** (Zendesk) or **Insert into Email** (Salesforce): puts the answer in the reply editor so you can edit before sending. In Salesforce, use **IrisAgent Sidebar: Inline Email** on the Case record page and keep the standard **Email** action visible in the Case Feed publisher. Not available on Jira Service Management.
+- **Send to Draft** (Zendesk) or **Insert into Email** (Salesforce): puts the answer in the reply editor so you can edit before sending. Not available on Jira Service Management.
 - Thumbs up/down rates the answer.
 
 ### Dynamic Resolution
@@ -76,11 +76,13 @@ Use thumbs up or down on any section. Your ratings improve IrisAgent's accuracy 
 
 Admins choose which sections appear, their order, and which agent roles see them, in the IrisAgent dashboard under Agent Assist settings.
 
+For **Insert into Email** in Salesforce, use **IrisAgent Sidebar: Inline Email** on the Case record page and keep the standard **Email** action visible in the Case Feed publisher.
+
 Setup guides: [Zendesk](https://docs.irisagent.com/data-sources/Zendesk), [Intercom](https://irisagent.com/intercom/), [Salesforce](https://irisagent.com/salesforce/), [Freshworks](https://docs.irisagent.com/data-sources/Freshworks), [Jira](https://docs.irisagent.com/data-sources/Jira-Software-or-Service-Desk), [Jira Integration Settings](/configuring-ai-and-automation/Jira-Integration-Settings).
 
 ## Search from Confluence
 
-You can also embed the [AI Search widget in Confluence](/deploying-irisagent/Internal-AI-Search-on-Confluence). Paste the Website Search Widget snippet into a JavaScript-enabled HTML macro. If only an iFrame macro is available, use a hosted page that contains the widget. It uses the same widget key and knowledge as your AI Search deployment, needs no extra sign-in, and does not see the current ticket.
+You can also embed the [AI Search widget in Confluence](/deploying-irisagent/Internal-AI-Search-on-Confluence). It uses the same knowledge as your AI Search deployment, needs no extra sign-in, and does not see the current ticket.
 
 ## FAQ
 

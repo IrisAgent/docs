@@ -52,49 +52,37 @@ If you already have an IrisAgent integration, edit its webhook in Zendesk and ad
 
 ## Step 4: Limit IrisAgent to Specific Widgets or Brands (Optional)
 
-The integration is account-wide, so by default IrisAgent answers in every Web Widget and brand. To limit it, use the **Chat Filter**. You do not need a second integration or API key.
-
-The filter is an allow-list. When it is on, IrisAgent answers only matching conversations and ignores the rest, including any new widget you launch later.
-
-| Your setup                          | Match on                 | Filter mode |
-| ----------------------------------- | ------------------------ | ----------- |
-| Widgets are on separate brands      | Brand ID                 | Simple      |
-| Widgets share one brand             | Messaging integration ID | Advanced    |
+By default IrisAgent answers in every Web Widget and brand on your Zendesk account. To limit it, use the **Chat Filter**. You do not need a second integration or API key.
 
 1. In the **Zendesk Sunshine Configuration** panel, turn on **Chat Filter**.
 2. Pick a **Filter Mode**:
-   - **Simple**: enter the **Brand ID**. The read-only **Generated Query** shows the resulting expression.
-   - **Advanced**: enter an expression in **Query** (examples below).
+   - **Simple** (widgets are on separate brands): enter the **Brand ID**. Find it in Zendesk Admin Center > **Account** > **Brands**: open the brand, and the ID is in the URL. The read-only **Generated Query** shows the resulting expression.
+   - **Advanced** (widgets share one brand): enter an expression in **Query** that matches the messaging integration ID. See the examples below.
 3. Click **Save**.
 
-<Tip>
-  The Chat Filter works independently of **Enable Chat Automation**, so you can set it up before turning automation on.
-</Tip>
+The filter is an allow-list. When it is on, IrisAgent answers only matching conversations and ignores the rest, including any new widget you launch later. It works independently of **Enable Chat Automation**, so you can set it up before turning automation on.
 
-### Advanced expressions
+<Accordion title="Advanced filter expressions">
+  The expression must return true or false. Invalid expressions are rejected when you save.
 
-The expression must return true or false. Invalid expressions are rejected when you save.
+  ```
+  Message.Source.IntegrationID == "YOUR_INTEGRATION_ID"
+  Message.Source.IntegrationID in ["FIRST_INTEGRATION_ID", "SECOND_INTEGRATION_ID"]
+  Conversation.BrandID == "YOUR_BRAND_ID" and Message.Source.IntegrationID == "YOUR_INTEGRATION_ID"
+  ```
 
-```
-Message.Source.IntegrationID == "YOUR_INTEGRATION_ID"
-Message.Source.IntegrationID in ["FIRST_INTEGRATION_ID", "SECOND_INTEGRATION_ID"]
-Conversation.BrandID == "YOUR_BRAND_ID" and Message.Source.IntegrationID == "YOUR_INTEGRATION_ID"
-```
+  | Field | Meaning |
+  | --- | --- |
+  | `Conversation.BrandID` | Zendesk brand of the conversation |
+  | `Conversation.ActiveSwitchboardIntegration.IntegrationID` | Integration currently handling the conversation |
+  | `Message.Source.IntegrationID` | Web Widget (messaging integration) of the message |
+  | `Message.Source.Type` | Source type, for example `web` |
+  | `Message.Content.Text` | Message text |
 
-| Field                                                     | Meaning                                          |
-| --------------------------------------------------------- | ------------------------------------------------ |
-| `Conversation.BrandID`                                    | Zendesk brand of the conversation                |
-| `Conversation.ActiveSwitchboardIntegration.IntegrationID` | Integration currently handling the conversation  |
-| `Message.Source.IntegrationID`                            | Web Widget (messaging integration) of the message |
-| `Message.Source.Type`                                     | Source type, for example `web`                   |
-| `Message.Content.Text`                                    | Message text                                     |
+  You cannot filter on ticket fields or tags. IrisAgent replies before the ticket exists.
 
-You cannot filter on ticket fields or tags. IrisAgent replies before the ticket exists.
-
-### Finding IDs
-
-- **Brand ID**: Zendesk Admin Center > **Account** > **Brands**, open the brand. The ID is in the URL.
-- **Messaging integration ID**: send a test message through each widget, then contact IrisAgent support. We can read the brand and integration ID each widget reports.
+  **Messaging integration ID**: send a test message through each widget, then contact IrisAgent support. We can read the brand and integration ID each widget reports.
+</Accordion>
 
 ## Step 5: Configure Human Handoff and Zendesk Routing
 
@@ -129,17 +117,15 @@ Create a Zendesk trigger on your tag (for example, `escalated_to_human`) that se
 3. Check that the ticket has your tags, your trigger routed it, and IrisAgent stopped replying.
 4. Close the ticket, send another message as the same user, and confirm IrisAgent replies again.
 
-If something does not work, check that:
+<Accordion title="If something does not work">
+  Check that:
 
-- All credentials are correct.
-- The webhook subscribes to all three events. If IrisAgent stays silent after a human session, confirm Zendesk delivered the release event.
-- Your test widget matches the Chat Filter, if you set one. A filter that matches nothing stops all answers.
-- The **Default** chatbot configuration uses **Start a live chat** with valid tags.
-- Zendesk is connected as a ticketing source (needed for tagging).
-- Your trigger conditions match the exact tag.
+  - All credentials are correct.
+  - The webhook subscribes to all three events. If IrisAgent stays silent after a human session, confirm Zendesk delivered the release event.
+  - Your test widget matches the Chat Filter, if you set one. A filter that matches nothing stops all answers.
+  - The **Default** chatbot configuration uses **Start a live chat** with valid tags.
+  - Zendesk is connected as a ticketing source (needed for tagging).
+  - Your trigger conditions match the exact tag.
+</Accordion>
 
-## Resources
-
-- [Zendesk Messaging documentation](https://support.zendesk.com/hc/en-us/articles/4408827701530)
-- [Conversations integrations guide](https://support.zendesk.com/hc/en-us/articles/4576083789850)
-- [Sunshine Conversations API](https://developer.zendesk.com/api-reference/conversations/)
+For more, see the [Sunshine Conversations API](https://developer.zendesk.com/api-reference/conversations/) reference.

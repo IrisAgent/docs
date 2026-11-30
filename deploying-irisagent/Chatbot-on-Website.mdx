@@ -49,13 +49,13 @@ The page uses the same configuration, knowledge, and handoff settings as your we
 Keep the token after `#`. Browsers do not send that part of the link to any server.
 </Tip>
 
-### Tips for mobile app WebViews
-
-- **Android file uploads**: to let visitors attach images, your app must handle file chooser requests (`WebChromeClient.onShowFileChooser`).
-- **Voice input**: grant the app microphone permission and allow it in the WebView.
-- **Keyboard**: let the WebView resize when the keyboard opens so the message box stays visible.
-- **Links**: open links from bot answers in the system browser instead of inside the WebView.
-- **Conversation history**: enable DOM storage (localStorage) so a visitor's conversation is kept between app sessions.
+<Accordion title="Tips for mobile app WebViews">
+  - **Android file uploads**: to let visitors attach images, your app must handle file chooser requests (`WebChromeClient.onShowFileChooser`).
+  - **Voice input**: grant the app microphone permission and allow it in the WebView.
+  - **Keyboard**: let the WebView resize when the keyboard opens so the message box stays visible.
+  - **Links**: open links from bot answers in the system browser instead of inside the WebView.
+  - **Conversation history**: enable DOM storage (localStorage) so a visitor's conversation is kept between app sessions.
+</Accordion>
 
 ## Configuration options
 
@@ -119,134 +119,139 @@ The theme has these optional top-level sections:
 }
 ```
 
-#### Launcher button (`button`)
+Open a section to see its options.
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `backgroundColor` | Button background color. | `#0cb49e` |
-| `iconColor` | Button icon color. | `white` |
-| `customIconSrc` | URL of a custom launcher icon. | IrisAgent icon |
-| `size` | `small`, `medium`, `large`, or a number of pixels. | `48` |
-| `bottom` | Distance from the bottom of the screen, in pixels. | `20` |
-| `right` | Distance from the right of the screen, in pixels. | `20` |
-| `dragAndDrop` | Allow visitors to drag the button. | `true` |
-| `autoWindowOpen.autoOpen` | Auto-expand the chat window on page load. | `true` |
-| `autoWindowOpen.openDelay` | Delay before auto-opening, in seconds. | `0` |
-| `autoWindowOpen.autoOpenOnMobile` | Also auto-open on mobile devices. | `false` |
+<AccordionGroup>
+  <Accordion title="Launcher button (button)">
+    | Option | Description | Default |
+    | --- | --- | --- |
+    | `backgroundColor` | Button background color. | `#0cb49e` |
+    | `iconColor` | Button icon color. | `white` |
+    | `customIconSrc` | URL of a custom launcher icon. | IrisAgent icon |
+    | `size` | `small`, `medium`, `large`, or a number of pixels. | `48` |
+    | `bottom` | Distance from the bottom of the screen, in pixels. | `20` |
+    | `right` | Distance from the right of the screen, in pixels. | `20` |
+    | `dragAndDrop` | Allow visitors to drag the button. | `true` |
+    | `autoWindowOpen.autoOpen` | Auto-expand the chat window on page load. | `true` |
+    | `autoWindowOpen.openDelay` | Delay before auto-opening, in seconds. | `0` |
+    | `autoWindowOpen.autoOpenOnMobile` | Also auto-open on mobile devices. | `false` |
+  </Accordion>
 
-#### Proactive message (`tooltip`)
+  <Accordion title="Proactive message (tooltip)">
+    | Option | Description | Default |
+    | --- | --- | --- |
+    | `showTooltip` | Show the proactive message bubble. | `true` |
+    | `tooltipMessage` | The bubble text. | `Hi, how can I help?` |
+    | `tooltipBackgroundColor` | Bubble background color. | `#0cb49e90` |
+    | `tooltipTextColor` | Bubble text color. | `white` |
+    | `tooltipFontSize` | Bubble font size, in pixels. | `12` |
+  </Accordion>
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `showTooltip` | Show the proactive message bubble. | `true` |
-| `tooltipMessage` | The bubble text. | `Hi, how can I help?` |
-| `tooltipBackgroundColor` | Bubble background color. | `#0cb49e90` |
-| `tooltipTextColor` | Bubble text color. | `white` |
-| `tooltipFontSize` | Bubble font size, in pixels. | `12` |
+  <Accordion title="Chat window (chatWindow)">
+    | Option | Description | Default |
+    | --- | --- | --- |
+    | `title` | Header title. | `Chat with Us` |
+    | `titleAvatarSrc` | Header avatar image URL. | IrisAgent logo |
+    | `titleTextColor` | Header text color. | `#303235` |
+    | `titleBackgroundColor` | Header background color. | `white` |
+    | `showTitle` | Show the header bar. | `true` |
+    | `welcomeMessage` | First bot greeting. | `Hello! 👋 ...` |
+    | `errorMessage` | Message shown when a request fails. | Default error text |
+    | `backgroundColor` | Chat window background color. | `#ffffff` |
+    | `backgroundImage` | Background image URL. | none |
+    | `height` | Window height, in pixels. | `700` |
+    | `width` | Window width, in pixels. | `400` |
+    | `fontSize` | Base font size, in pixels. | `14` |
+    | `starterPrompts` | Array of suggested prompts shown to visitors. | `[]` |
+    | `starterPromptFontSize` | Starter prompt font size, in pixels. | `15` |
+    | `clearChatOnReload` | Reset the conversation on page reload. | `false` |
+    | `renderHTML` | Render HTML in bot responses. | `true` |
+    | `showAgentMessages` | Show agent reasoning steps (for agent flows). | `true` |
+    | `sourceDocsTitle` | Heading shown above cited sources. | `Sources:` |
+    | `poweredByTextColor` | Color of the "powered by" text. | None |
+  </Accordion>
 
-#### Chat window (`chatWindow`)
+  <Accordion title="Message input (chatWindow.textInput)">
+    | Option | Description | Default |
+    | --- | --- | --- |
+    | `placeholder` | Input placeholder text. | `Type your question` |
+    | `backgroundColor` | Input background color. | `#ffffff` |
+    | `textColor` | Input text color. | `#303235` |
+    | `sendButtonColor` | Send button color. | `#3B81F6` |
+    | `maxChars` | Maximum characters per message. | `500` |
+    | `maxCharsWarningMessage` | Warning shown when the limit is exceeded. | Default warning text |
+    | `autoFocus` | Focus the input when the chat opens. | `true` |
+    | `sendMessageSound` | Play a sound when the visitor sends a message. | `true` |
+    | `sendSoundLocation` | URL of the send sound. | Default sound |
+    | `receiveMessageSound` | Play a sound when a reply arrives. | `true` |
+    | `receiveSoundLocation` | URL of the receive sound. | Default sound |
+  </Accordion>
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `title` | Header title. | `Chat with Us` |
-| `titleAvatarSrc` | Header avatar image URL. | IrisAgent logo |
-| `titleTextColor` | Header text color. | `#303235` |
-| `titleBackgroundColor` | Header background color. | `white` |
-| `showTitle` | Show the header bar. | `true` |
-| `welcomeMessage` | First bot greeting. | `Hello! 👋 ...` |
-| `errorMessage` | Message shown when a request fails. | Default error text |
-| `backgroundColor` | Chat window background color. | `#ffffff` |
-| `backgroundImage` | Background image URL. | none |
-| `height` | Window height, in pixels. | `700` |
-| `width` | Window width, in pixels. | `400` |
-| `fontSize` | Base font size, in pixels. | `14` |
-| `starterPrompts` | Array of suggested prompts shown to visitors. | `[]` |
-| `starterPromptFontSize` | Starter prompt font size, in pixels. | `15` |
-| `clearChatOnReload` | Reset the conversation on page reload. | `false` |
-| `renderHTML` | Render HTML in bot responses. | `true` |
-| `showAgentMessages` | Show agent reasoning steps (for agent flows). | `true` |
-| `sourceDocsTitle` | Heading shown above cited sources. | `Sources:` |
-| `poweredByTextColor` | Color of the "powered by" text. | None |
+  <Accordion title="Messages (chatWindow.userMessage, chatWindow.botMessage)">
+    | Option | Description | Default (bot / user) |
+    | --- | --- | --- |
+    | `backgroundColor` | Message bubble background. | `#f5f5f5` / `#0cb49e` |
+    | `textColor` | Message text color. | `#303235` / `#ffffff` |
+    | `showAvatar` | Show an avatar next to messages. | `true` / none |
+    | `avatarSrc` | Avatar image URL. | IrisAgent logo / none |
+  </Accordion>
 
-#### Message input (`chatWindow.textInput`)
+  <Accordion title="Footer (chatWindow.footer)">
+    | Option | Description | Default |
+    | --- | --- | --- |
+    | `showFooter` | Show the footer. | `true` |
+    | `text` | Footer text. | `Powered by` |
+    | `company` | Company name shown in the footer. | None |
+    | `companyLink` | Link for the company name. | `https://irisagent.com` |
+    | `textColor` | Footer text color. | `#303235` |
+  </Accordion>
 
-| Option | Description | Default |
-| --- | --- | --- |
-| `placeholder` | Input placeholder text. | `Type your question` |
-| `backgroundColor` | Input background color. | `#ffffff` |
-| `textColor` | Input text color. | `#303235` |
-| `sendButtonColor` | Send button color. | `#3B81F6` |
-| `maxChars` | Maximum characters per message. | `500` |
-| `maxCharsWarningMessage` | Warning shown when the limit is exceeded. | Default warning text |
-| `autoFocus` | Focus the input when the chat opens. | `true` |
-| `sendMessageSound` | Play a sound when the visitor sends a message. | `true` |
-| `sendSoundLocation` | URL of the send sound. | Default sound |
-| `receiveMessageSound` | Play a sound when a reply arrives. | `true` |
-| `receiveSoundLocation` | URL of the receive sound. | Default sound |
+  <Accordion title="Other sections">
+    | Section / option | Description | Default |
+    | --- | --- | --- |
+    | `chatWindow.feedback.color` | Color of the thumbs up/down feedback icons. | `#3B81F6` |
+    | `chatWindow.dateTimeToggle.date` | Show the date on messages. | `true` |
+    | `chatWindow.dateTimeToggle.time` | Show the time on messages. | `true` |
+    | `form.backgroundColor` | Background color of lead/contact forms. | `white` |
+    | `form.textColor` | Text color of lead/contact forms. | `black` |
+    | `disclaimer` | Consent pop-up shown before chatting. Supports `title`, `message`, `textColor`, `backgroundColor`, `buttonText`, `buttonColor`, `buttonTextColor`, `denyButtonText`, `denyButtonBgColor`, `blurredBackgroundColor`. | Disabled |
+    | `customCSS` | Raw CSS string for advanced visual overrides. | IrisAgent defaults |
+  </Accordion>
 
-#### Messages (`chatWindow.userMessage`, `chatWindow.botMessage`)
-
-| Option | Description | Default (bot / user) |
-| --- | --- | --- |
-| `backgroundColor` | Message bubble background. | `#f5f5f5` / `#0cb49e` |
-| `textColor` | Message text color. | `#303235` / `#ffffff` |
-| `showAvatar` | Show an avatar next to messages. | `true` / none |
-| `avatarSrc` | Avatar image URL. | IrisAgent logo / none |
-
-#### Footer (`chatWindow.footer`)
-
-| Option | Description | Default |
-| --- | --- | --- |
-| `showFooter` | Show the footer. | `true` |
-| `text` | Footer text. | `Powered by` |
-| `company` | Company name shown in the footer. | None |
-| `companyLink` | Link for the company name. | `https://irisagent.com` |
-| `textColor` | Footer text color. | `#303235` |
-
-#### Other sections
-
-| Section / option | Description | Default |
-| --- | --- | --- |
-| `chatWindow.feedback.color` | Color of the thumbs up/down feedback icons. | `#3B81F6` |
-| `chatWindow.dateTimeToggle.date` | Show the date on messages. | `true` |
-| `chatWindow.dateTimeToggle.time` | Show the time on messages. | `true` |
-| `form.backgroundColor` | Background color of lead/contact forms. | `white` |
-| `form.textColor` | Text color of lead/contact forms. | `black` |
-| `disclaimer` | Consent pop-up shown before chatting. Supports `title`, `message`, `textColor`, `backgroundColor`, `buttonText`, `buttonColor`, `buttonTextColor`, `denyButtonText`, `denyButtonBgColor`, `blurredBackgroundColor`. | Disabled |
-| `customCSS` | Raw CSS string for advanced visual overrides. | IrisAgent defaults |
-
-### Full example
-
-```json theme.json
-{
-  "button": {
-    "backgroundColor": "#0cb49e",
-    "iconColor": "white",
-    "size": 48,
-    "bottom": 20,
-    "right": 20,
-    "dragAndDrop": true,
-    "autoWindowOpen": {
-      "autoOpen": true,
-      "openDelay": 2,
-      "autoOpenOnMobile": false
+  <Accordion title="Full example theme">
+    ```json theme.json
+    {
+      "button": {
+        "backgroundColor": "#0cb49e",
+        "iconColor": "white",
+        "size": 48,
+        "bottom": 20,
+        "right": 20,
+        "dragAndDrop": true,
+        "autoWindowOpen": {
+          "autoOpen": true,
+          "openDelay": 2,
+          "autoOpenOnMobile": false
+        }
+      },
+      "tooltip": {
+        "showTooltip": true,
+        "tooltipMessage": "Hi, how can I help?",
+        "tooltipBackgroundColor": "#0cb49e90",
+        "tooltipTextColor": "white",
+        "tooltipFontSize": 12
+      },
+      "chatWindow": {
+        "title": "Chat with Us",
+        "welcomeMessage": "Hello! 👋 How can I help you today?",
+        "starterPrompts": ["How do I reset my password?", "Track my order"],
+        "textInput": {
+          "placeholder": "Type your question",
+          "maxChars": 500
+        }
+      }
     }
-  },
-  "tooltip": {
-    "showTooltip": true,
-    "tooltipMessage": "Hi, how can I help?",
-    "tooltipBackgroundColor": "#0cb49e90",
-    "tooltipTextColor": "white",
-    "tooltipFontSize": 12
-  },
-  "chatWindow": {
-    "title": "Chat with Us",
-    "welcomeMessage": "Hello! 👋 How can I help you today?",
-    "starterPrompts": ["How do I reset my password?", "Track my order"],
-    "textInput": {
-      "placeholder": "Type your question",
-      "maxChars": 500
-    }
-  }
-}
-```
+    ```
+  </Accordion>
+
+</AccordionGroup>

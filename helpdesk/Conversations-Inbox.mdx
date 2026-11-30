@@ -4,23 +4,32 @@ sidebarTitle: "Conversations inbox"
 description: "One ticket list for email, chat, voice, and WhatsApp: find, triage, assign, and resolve customer conversations in IrisAgent"
 ---
 
-The **Conversations** inbox is your helpdesk. Every customer conversation is a ticket in one list, whichever channel it came from: emails from your [Outlook mailbox](/helpdesk/Email-Tickets), website chats, WhatsApp, and voice calls. Each ticket has the same status, owner, priority, tags, and [ticket fields](/helpdesk/Ticket-Fields), so your team works every channel the same way.
+The **Conversations** inbox is your helpdesk. Every customer conversation is a ticket in one list: emails from your [Outlook mailbox](/helpdesk/Email-Tickets), website chats, WhatsApp, and voice calls. Every ticket has the same status, owner, priority, tags, and [ticket fields](/helpdesk/Ticket-Fields), so your team works every channel the same way.
 
 Open it from **Activity** > **Conversations** in the left navigation.
 
+## Work your inbox
+
+1. Pick a queue on the left, such as **Waiting** (customers waiting on your team) or **Mine** (your tickets).
+2. Click a ticket to read its thread.
+3. Reply on the **Chat** or **Email** tab, or add an internal **Note**.
+4. Set the status, owner, priority, and tags in the **Details** panel on the right.
+5. Click **Mark resolved** when you are done.
+
 <Note>
-The single ticket list is rolling out account by account. If your inbox still has an **All / Chat / Voice / Email** switch at the top, you have the earlier layout: each channel has its own list, but tickets have the same statuses, owners, tags, and ticket fields. See [Earlier layout](#earlier-layout).
+  There are no browser notifications or sounds yet, so keep the inbox open during your shift.
 </Note>
 
+<Accordion title="Your inbox has an All / Chat / Voice / Email switch at the top?">
+  The single ticket list is rolling out account by account. With the switch, you have the earlier layout: each channel has its own list, but tickets have the same statuses, owners, tags, and ticket fields. The switch has **All** (chat and voice), **Chat**, **Voice**, and **Email** (Outlook accounts only).
+
+  - **Chat and voice** have the queues All, Waiting, Live, and Mine. Their filters add chatbot or source, date (up to **Last 90 days**), and **Agent requested**, and **Export to CSV** downloads the filtered list. Search matches a visitor's name, message text, or chat ID.
+  - **Email** has the queues All, Waiting, and Mine, and filters for status, owner, tags, and ticket fields. It has no search, sort, or saved views.
+
+  Everything else on this page works the same in both layouts.
+</Accordion>
+
 ## Find a ticket
-
-The top bar has:
-
-- **Search**: finds tickets that contain every word you type. See [Search](#search).
-- **New ticket**: start a conversation yourself. See [Start a new ticket](#start-a-new-ticket).
-- **Sort**: **Newest activity** (the default), **Oldest activity**, **Newest created**, **Oldest created**, or **SLA due soonest** (tickets with a running [SLA](/helpdesk/SLAs) timer).
-- **Filters**: narrow the list. A badge shows how many filters are on.
-- **Refresh conversations**: reload the list now.
 
 The **views rail** on the left lists the queues, then your team's **Shared views**, then **Your views**. Each shows how many tickets it has. Large counts show as **1,000+**.
 
@@ -33,43 +42,43 @@ The **views rail** on the left lists the queues, then your team's **Shared views
 | **Live** | Live chats a teammate is handling. Shown when the channel filter is **Any channel** or **Chat** |
 | **Breaching soon** | Open and pending tickets with a running [SLA](/helpdesk/SLAs) timer, due soonest first. The red count is how many are overdue. Shown when SLAs are on |
 
-Opening a queue clears your filters, search, and sort. To keep a set of filters, save it as a view. See [Saved views](#saved-views).
+The top bar has **Search**, **New ticket** (see [Start a new ticket](#start-a-new-ticket)), **Sort**, **Filters** (a badge shows how many are on), and **Refresh conversations**. Opening a queue clears your filters, search, and sort. To keep them, [save a view](#saved-views).
 
 Each row shows the channel (Email, Chat, Voice call, or WhatsApp), the customer, the time of the last activity, and the subject. For a chat, the subject is the visitor's first message, and the customer is the linked contact's name or email when there is one. Chips show **Waiting on us** (email) or **Waiting for agent** (chat), **Live**, the status, the [SLA](/helpdesk/SLAs) countdown (such as **First reply in 2h** or **Reply overdue 35m**), **High priority**, and the first tag.
 
 The list loads 50 tickets at a time (click **Load more** for the next 50) and refreshes about every 15 seconds. The first ticket opens when the list loads.
 
-<Note>
-  There are no browser notifications or sounds yet, so keep the inbox open during your shift.
-</Note>
+<AccordionGroup>
+  <Accordion title="Search">
+    Search finds tickets that contain every word you type, in any of these:
 
-### Search
+    | Channel | Searches |
+    | --- | --- |
+    | **Email** | Subject, the first email, the customer's email address, and tags |
+    | **Chat, voice, WhatsApp** | Every message, the linked contact's name, email, and phone, and tags |
 
-Search looks for tickets that contain every word you type, in any of these:
+    - Results follow the sort you picked, page with **Load more**, and keep the queue counts.
+    - Search works with the queues and filters: it narrows what they show.
+    - Paste a ticket's ID (an email's ticket ID or a chat ID) to put that ticket first, marked **Exact match**.
+    - Replies after the first email aren't searched yet. Common words like "the" and "and" are ignored in email search.
+  </Accordion>
+  <Accordion title="Sort options">
+    **Newest activity** (the default), **Oldest activity**, **Newest created**, **Oldest created**, or **SLA due soonest** (tickets with a running [SLA](/helpdesk/SLAs) timer).
+  </Accordion>
+  <Accordion title="Filters">
+    | Filter | Options |
+    | --- | --- |
+    | **Status** | Any status, Open, Pending, Resolved |
+    | **Owner** | Any assignee, Me, Unassigned, or a teammate |
+    | **Channel** | Any channel, Email (Outlook accounts), Chat, Voice, WhatsApp |
+    | **Tags** | One or more tags. A ticket matches when it has any of the selected tags |
+    | **Priority** | One or more of Low, Normal, High. A chat where the customer asked for an agent and nobody set a priority counts as High |
+    | **SLA** | SLA running, SLA at risk, or SLA overdue. Shown when [SLAs](/helpdesk/SLAs) are on |
+    | **Ticket fields** | One filter per **Dropdown** or **Checkbox** [ticket field](/helpdesk/Ticket-Fields) |
 
-| Channel | Searches |
-| --- | --- |
-| **Email** | Subject, the first email, the customer's email address, and tags |
-| **Chat, voice, WhatsApp** | Every message, the linked contact's name, email, and phone, and tags |
-
-- Results follow the sort you picked, page with **Load more**, and keep the queue counts.
-- Search works with the queues and filters: it narrows what they show.
-- Paste a ticket's ID (an email's ticket ID or a chat ID) to put that ticket first, marked **Exact match**.
-- Replies after the first email aren't searched yet. Common words like "the" and "and" are ignored in email search.
-
-### Filters
-
-| Filter | Options |
-| --- | --- |
-| **Status** | Any status, Open, Pending, Resolved |
-| **Owner** | Any assignee, Me, Unassigned, or a teammate |
-| **Channel** | Any channel, Email (Outlook accounts), Chat, Voice, WhatsApp |
-| **Tags** | One or more tags. A ticket matches when it has any of the selected tags |
-| **Priority** | One or more of Low, Normal, High. A chat where the customer asked for an agent and nobody set a priority counts as High |
-| **SLA** | SLA running, SLA at risk, or SLA overdue. Shown when [SLAs](/helpdesk/SLAs) are on |
-| **Ticket fields** | One filter per **Dropdown** or **Checkbox** [ticket field](/helpdesk/Ticket-Fields) |
-
-Click **Clear all** to reset.
+    Click **Clear all** to reset.
+  </Accordion>
+</AccordionGroup>
 
 ### Saved views
 
@@ -80,11 +89,13 @@ A view saves a queue, filters, search, and sort under a name, so you can open th
 - **Manage views**: click **...** next to a view to **Rename** it, **Share with your team** or **Make it only yours**, set it to **Open this first**, or **Delete** it.
 - **Reorder**: drag a view up or down within its list.
 
-Anyone can save views for themselves or share them with the team. A shared view can be changed or deleted by the person who created it or by an admin. Anyone can reorder the shared list.
+<Accordion title="Who can change views, and limits">
+  Anyone can save views for themselves or share them with the team. A shared view can be changed or deleted by the person who created it or by an admin. Anyone can reorder the shared list.
 
-A view with **Owner: Me** shows each person their own tickets. If a ticket field or option a view uses is removed, the view opens without that filter and says so.
+  A view with **Owner: Me** shows each person their own tickets. If a ticket field or option a view uses is removed, the view opens without that filter and says so.
 
-The view or queue you set to **Open this first** opens when you open the inbox. A star marks it in the rail. You can have up to 20 views of your own, and your team up to 30 shared views.
+  The view or queue you set to **Open this first** opens when you open the inbox. A star marks it in the rail. You can have up to 20 views of your own, and your team up to 30 shared views.
+</Accordion>
 
 ## Work a ticket
 
@@ -96,13 +107,15 @@ The composer has these tabs:
 - **Email**: on an email ticket, reply from your Outlook mailbox. On a chat, email the contact (see [Email replies](/helpdesk/Email)).
 - **Note**: an internal note, visible only to your team (up to 2,000 characters).
 
-To insert a saved reply on any tab, click the macro button, type **/** at the start of a line, or press **Ctrl+/**. Emails also get your signature. See [Macros and email signatures](/helpdesk/Macros-and-Signatures).
-
 Voice calls can't get chat replies. Use email or a note.
+
+To insert a saved reply on any tab, click the macro button, type **/** at the start of a line, or press **Ctrl+/**. Emails also get your signature. See [Macros and email signatures](/helpdesk/Macros-and-Signatures).
 
 To step into a website chat that is still with the bot, click **Take over from bot**, or send a message from **Chat**. See [Live chat](/helpdesk/Live-Chat).
 
 Click **Mark resolved** when you are done. On a live chat, this also ends the chat and hands the customer back to the bot. **Reopen** sets the ticket back to **Open**.
+
+To correct how the AI answers a kind of question, hover over an AI answer in a chat and click **Revise**. See [Revise chatbot answers](/configuring-ai-and-automation/Revise-Chatbot-Answers).
 
 ### Status, owner, priority, and tags
 
@@ -113,41 +126,40 @@ Set these in the **Details** panel on the right:
 | **Status** | **Open**: the customer is waiting on your team. **Pending**: your team replied and is waiting on the customer. **Resolved** |
 | **Owner** | Unassigned or any teammate |
 | **Priority** | Normal or High. Email tickets also have Low |
-| **Tags** | Free-form labels. See [Tags](#tags) |
+| **Tags** | Type a tag in **Add a tag** and press **Enter** or a comma. Click the **x** on a tag to remove it |
 
 Below them are your [ticket fields](/helpdesk/Ticket-Fields). A field marked with **\*** is required: you can't resolve the ticket until it is filled in.
 
-IrisAgent also updates tickets for you:
+<AccordionGroup>
+  <Accordion title="What IrisAgent updates for you">
+    - A chat customer asks for a person: **Open**, **High** priority.
+    - A teammate joins a live chat: assigned to them.
+    - A new email or chat ticket with no owner: assigned to the next agent, if your admin turned on [round robin](/helpdesk/Ticket-Assignment).
+    - The AI fully handled a chat: it starts as **Resolved**.
+    - A customer emails: the email ticket is set to **Open**, even if it was resolved.
+    - Your team replies by email: an open email ticket moves to **Pending**. A resolved one stays resolved.
+  </Accordion>
+  <Accordion title="How tags work">
+    Suggestions come from tags your team already uses. Tags are saved in lowercase with words joined by underscores, so "Billing Issue" and `billing_issue` are the same tag. A ticket can have up to 20 tags of up to 50 characters each.
 
-- A chat customer asks for a person: **Open**, **High** priority.
-- A teammate joins a live chat: assigned to them.
-- A new email or chat ticket with no owner: assigned to the next agent, if your admin turned on [round robin](/helpdesk/Ticket-Assignment).
-- The AI fully handled a chat: it starts as **Resolved**.
-- A customer emails: the email ticket is set to **Open**, even if it was resolved.
-- Your team replies by email: an open email ticket moves to **Pending**. A resolved one stays resolved.
-
-### Tags
-
-Type a tag in **Add a tag** and press **Enter** or a comma. Suggestions come from tags your team already uses. Click the **x** on a tag to remove it.
-
-Tags are saved in lowercase with words joined by underscores, so "Billing Issue" and `billing_issue` are the same tag. A ticket can have up to 20 tags of up to 50 characters each.
-
-Tags work the same on chat and email tickets. On email tickets, the email's Outlook categories become the first tags when the ticket is created.
+    Tags work the same on chat and email tickets. On email tickets, the email's Outlook categories become the first tags when the ticket is created.
+  </Accordion>
+</AccordionGroup>
 
 ### Ticket activity
 
-Every change to a ticket shows as a short grey line in the thread, in time order with the messages. For example:
+Every change to a ticket shows as a short grey line in the thread, in time order with the messages, such as "Pat Lee changed status to Pending". Notes and messages already appear in the thread, so they get no extra line. To hide the lines, untick **Show activity** in the thread header. Your choice is remembered in this browser.
 
-- "Pat Lee changed status to Pending" or "Pat Lee assigned the ticket to Sam Rivera"
-- "Sam Rivera took the ticket" or "A rule assigned the ticket to Sam Rivera" ([round robin](/helpdesk/Ticket-Assignment))
-- "Pat Lee set priority to High", "Pat Lee added tags billing and vip", "Pat Lee set Reason to Exchange"
-- "The customer opened the ticket", "The visitor asked for an agent", "Reopened by the customer's reply"
-- "Status changed to Pending after a reply"
-- "First response, 1 h after the ticket was opened"
+<Accordion title="More examples, and older tickets">
+  - "Pat Lee changed status to Pending" or "Pat Lee assigned the ticket to Sam Rivera"
+  - "Sam Rivera took the ticket" or "A rule assigned the ticket to Sam Rivera" ([round robin](/helpdesk/Ticket-Assignment))
+  - "Pat Lee set priority to High", "Pat Lee added tags billing and vip", "Pat Lee set Reason to Exchange"
+  - "The customer opened the ticket", "The visitor asked for an agent", "Reopened by the customer's reply"
+  - "Status changed to Pending after a reply"
+  - "First response, 1 h after the ticket was opened"
 
-Notes and messages already appear in the thread, so they get no extra line. To hide the lines, untick **Show activity** in the thread header. Your choice is remembered in this browser.
-
-Activity is recorded from when it was turned on for your account. Email tickets from before then show when they were created, their emails, and their current status, but not earlier changes to owner, priority, tags, or fields.
+  Activity is recorded from when it was turned on for your account. Email tickets from before then show when they were created, their emails, and their current status, but not earlier changes to owner, priority, tags, or fields.
+</Accordion>
 
 ### Details panel
 
@@ -170,27 +182,3 @@ Click **New ticket** in the top bar to start a conversation with a customer, suc
 IrisAgent sends the email from your Outlook mailbox and opens the new ticket, set to **Pending** and assigned to you. If your admin turned on [round robin](/helpdesk/Ticket-Assignment) for email, an **Owner** choice lets you give it to the next agent in the rotation instead. Customer replies come back to the same ticket.
 
 New tickets need a connected Outlook mailbox. If your account has none, **New ticket** explains how to connect one and links to **Data Sources → Ticketing System**. See [Connect Outlook](/outlook).
-
-## Improve AI answers
-
-Hover over an AI answer in a chat and click **Revise** to correct how the AI answers that kind of question. See [Revise chatbot answers](/configuring-ai-and-automation/Revise-Chatbot-Answers).
-
-## Earlier layout
-
-Accounts without the single ticket list have a channel switch at the top: **All** (chat and voice), **Chat**, **Voice**, and **Email** (Outlook accounts only).
-
-- **Chat and voice** have the queues All, Waiting, Live, and Mine. Their filters add chatbot or source, date (up to **Last 90 days**), and **Agent requested**, and **Export to CSV** downloads the filtered list. Search matches a visitor's name, message text, or chat ID.
-- **Email** has the queues All, Waiting, and Mine, and filters for status, owner, tags, and ticket fields. It has no search, sort, or saved views.
-
-Everything else on this page works the same in both layouts.
-
-## Related pages
-
-- [Email tickets](/helpdesk/Email-Tickets)
-- [Ticket fields](/helpdesk/Ticket-Fields)
-- [Ticket assignment](/helpdesk/Ticket-Assignment)
-- [SLAs and business hours](/helpdesk/SLAs)
-- [Macros and email signatures](/helpdesk/Macros-and-Signatures)
-- [Live chat](/helpdesk/Live-Chat)
-- [Email replies](/helpdesk/Email)
-- [IrisAgent Helpdesk overview](/helpdesk/Overview)

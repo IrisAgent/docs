@@ -8,42 +8,11 @@ description: "Use Case Triggers to automate incoming tickets: auto-respond with 
 
 Triggers work with Zendesk, Freshdesk, Salesforce, Jira, HubSpot, Intercom, Zoho and your [Outlook](/deploying-irisagent/Outlook) inbox.
 
-## Prerequisites
+**Before you start:**
 
-- Your ticketing system is connected. See [Connect your helpdesk](/guides/Connecting-Your-Helpdesk).
-- IrisAgent has ingested enough tickets and knowledge base content to tag tickets and generate answers.
-- Access to the IrisAgent dashboard. Turning on deflection for all tickets is admin-only.
-
-## Actions
-
-| Action | What it does |
-| --- | --- |
-| **Auto-respond to customer** | Sends the AI answer (the same one agents see in **Suggested Resolution**) to the customer. See [Auto-respond with AI answers](#auto-respond-with-ai-answers). |
-| **Assign agent** | Routes the ticket to an agent. |
-| **Assign team** | Routes the ticket to a team, for example `billing` tickets to Finance. |
-| **Change case status** | Updates the ticket status. |
-| **Apply Macro** | Applies one of your existing macros (Zendesk). |
-| **Write tags to case** | Applies IrisAgent's AI-generated tags. |
-| **Write custom tags to case** | Applies tags you define. |
-| **Write custom field to case** | Writes a value to a custom field. |
-| **Create Private Note** | Posts an internal note for your team. A safe first step for AI answers: agents review and send. |
-
-<Note>
-To add AI insights as a private note on every ticket without a trigger, see [Workflows](/configuring-ai-and-automation/Workflows).
-</Note>
-
-## Conditions
-
-| Condition | Matches |
-| --- | --- |
-| Topics | The topic IrisAgent's AI assigns |
-| Tags | Tags on the ticket |
-| Custom Field | A custom field value |
-| Subject | Text in the subject |
-| Ticket Content | Text in the body |
-| Ticket Priority | The priority |
-| Account Name | The ticket's account |
-| `API: <your_api_name>` | Live data from your systems, once [Custom APIs](/data-sources/Custom-API) are set up (for example, whether the customer has an active subscription) |
+- Connect your ticketing system. See [Connect your helpdesk](/guides/Connecting-Your-Helpdesk).
+- Give IrisAgent time to ingest enough tickets and knowledge base content to tag tickets and generate answers.
+- You need access to the IrisAgent dashboard. Turning on deflection for all tickets is admin-only.
 
 ## Create a trigger
 
@@ -79,6 +48,8 @@ Auto-responding (deflection) replies to tickets with IrisAgent's AI answer, buil
 
 The trigger's activity view lists every ticket that got an AI response.
 
+Not ready to reply to customers yet? Use the **Create Private Note** action instead, so agents review and send the answer.
+
 ### On all tickets
 
 <Warning>
@@ -95,6 +66,35 @@ In **Automate → Case Triggers**, turn on the **Case Deflection** toggle. Turn 
 
 This creates a trigger named **System: Case Deflection using AI**. Open it to see which tickets got AI responses.
 
+## Actions
+
+| Action | What it does |
+| --- | --- |
+| **Auto-respond to customer** | Sends the AI answer (the same one agents see in **Suggested Resolution**) to the customer. |
+| **Assign agent** | Routes the ticket to an agent. |
+| **Assign team** | Routes the ticket to a team, for example `billing` tickets to Finance. |
+| **Change case status** | Updates the ticket status. |
+| **Apply Macro** | Applies one of your existing macros (Zendesk). |
+| **Write tags to case** | Applies IrisAgent's AI-generated tags. |
+| **Write custom tags to case** | Applies tags you define. |
+| **Write custom field to case** | Writes a value to a custom field. |
+| **Create Private Note** | Posts an internal note for your team. A safe first step for AI answers: agents review and send. |
+
+To add AI insights as a private note on every ticket without a trigger, or to build triggers with drag and drop, see [Workflows](/configuring-ai-and-automation/Workflows).
+
+## Conditions
+
+| Condition | Matches |
+| --- | --- |
+| Topics | The topic IrisAgent's AI assigns |
+| Tags | Tags on the ticket |
+| Custom Field | A custom field value |
+| Subject | Text in the subject |
+| Ticket Content | Text in the body |
+| Ticket Priority | The priority |
+| Account Name | The ticket's account |
+| `API: <your_api_name>` | Live data from your systems, once [Custom APIs](/data-sources/Custom-API) are set up (for example, whether the customer has an active subscription) |
+
 ## Example uses
 
 - **Known issues:** send the AI answer, or post it as a private note for review.
@@ -102,11 +102,5 @@ This creates a trigger named **System: Case Deflection using AI**. Open it to se
 - **Auto-tagging:** tag `refund` or `outage` tickets for consistent reporting.
 - **VIP handling:** use an API condition on customer segment to route enterprise tickets.
 - **Entitlement checks:** use an API condition on subscription status to auto-respond or route to sales.
-
-## Related pages
-
-- [Workflows](/configuring-ai-and-automation/Workflows): drag-and-drop trigger builder, procedures and the AI insights private note.
-- [Custom APIs](/data-sources/Custom-API): set up APIs for API conditions.
-- [Outlook](/deploying-irisagent/Outlook): how triggers work for email.
 
 Need help? [Email us](mailto:contact@irisagent.com).

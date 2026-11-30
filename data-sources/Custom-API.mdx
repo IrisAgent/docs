@@ -40,16 +40,21 @@ You can also create a credential from inside the API form (**Create New Credenti
 
 ## Step 3: Create a Custom API
 
-On the **APIs** tab, click **Add API** and fill in the **Create Custom API** form.
+1. On the **APIs** tab, click **Add API**.
+2. Fill in the **Create Custom API** form:
 
-| Field | Description |
-| --- | --- |
-| **Name** | Shown in the trigger builder, e.g. `Customer Premium Check API` |
-| **API Credential** | A credential from Step 2, or _None_ |
-| **Method** | `GET`, `POST`, `PUT`, or `DELETE` |
-| **URL** | Full endpoint URL. Supports template variables |
-| **Headers** | Extra key/value headers beyond the credential |
-| **Request Body** | For `POST` and `PUT`. Supports template variables |
+   | Field | Description |
+   | --- | --- |
+   | **Name** | Shown in the trigger builder, e.g. `Customer Premium Check API` |
+   | **API Credential** | A credential from Step 2, or _None_ |
+   | **Method** | `GET`, `POST`, `PUT`, or `DELETE` |
+   | **URL** | Full endpoint URL. Supports template variables |
+   | **Headers** | Extra key/value headers beyond the credential |
+   | **Request Body** | For `POST` and `PUT`. Supports template variables |
+
+3. Under the response schema, click **Add Field** for each response value you want to use (see [Response schema](#response-schema)).
+4. Write the **Expression** and set its **Return Type** (see [Expression](#expression)).
+5. Click **Create API** to save.
 
 ### Template variables
 
@@ -83,18 +88,18 @@ response.isPremium == true && response.tier == "enterprise"
 
 Set **Return Type** to what the expression returns (`String`, `Boolean`, `Integer`, or `Float`).
 
-### Prerequisite (optional): run another API first
+<Accordion title="Optional: run another API first (Prerequisite)">
+  Use this to feed one API's result into another call. For example, HubSpot needs a contact's record ID before you can link it to a ticket.
 
-Use this to feed one API's result into another call. For example, HubSpot needs a contact's record ID before you can link it to a ticket.
+  | Field | Description |
+  | --- | --- |
+  | **Run this action first** | Another Custom API to run first. Leave as _None_ to disable |
+  | **Store its result as** | A variable name (letters, numbers, underscores). Use it as `{{yourName}}` in this API's URL, headers, and body |
 
-| Field | Description |
-| --- | --- |
-| **Run this action first** | Another Custom API to run first. Leave as _None_ to disable |
-| **Store its result as** | A variable name (letters, numbers, underscores). Use it as `{{yourName}}` in this API's URL, headers, and body |
+  The injected value is the prerequisite API's **Expression** result, so make that expression return the single value you need (for example, the new record's `id`). An API cannot be its own prerequisite.
 
-The injected value is the prerequisite API's **Expression** result, so make that expression return the single value you need (for example, the new record's `id`). An API cannot be its own prerequisite.
-
-Click **Create API** to save.
+  See the [HubSpot example](#example-link-a-hubspot-contact-to-a-new-ticket) below.
+</Accordion>
 
 ## Step 4: Test your API
 
@@ -105,66 +110,6 @@ Testing is available after you save.
 3. Click **Run Test**.
 
 You see the expression result, the execution time, and any error. Adjust the URL, schema, or expression until the result is correct.
-
-## Example: link a HubSpot contact to a new ticket
-
-HubSpot only shows a contact on a ticket if the ticket is created with an association to the contact's record ID. Chain two APIs to do this.
-
-### API 1: Upsert HubSpot contact
-
-Creates the contact or returns the existing one, and outputs its ID.
-
-| Field | Value |
-| --- | --- |
-| **Name** | `Upsert Hubspot contact` |
-| **API Credential** | Your HubSpot credential (the private app token needs the `crm.objects.contacts.write` scope) |
-| **Method** | `POST` |
-| **URL** | `https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert` |
-| **Expression** | `response.results[0].id` |
-| **Return Type** | `String` |
-
-```json
-{
-  "inputs": [
-    {
-      "idProperty": "email",
-      "id": "{{email}}",
-      "properties": { "email": "{{email}}", "firstname": "{{name}}" }
-    }
-  ]
-}
-```
-
-`{{email}}` and `{{name}}` are custom variables collected from the customer.
-
-### API 2: Create HubSpot ticket
-
-| Field | Value |
-| --- | --- |
-| **Name** | `Create Hubspot ticket` |
-| **Method** | `POST` |
-| **URL** | `https://api.hubapi.com/crm/v3/objects/tickets` |
-| **Run this action first** | `Upsert Hubspot contact` |
-| **Store its result as** | `contactId` |
-
-Association type ID `16` is HubSpot's Ticket-to-Contact type:
-
-```json
-{
-  "properties": {
-    "subject": "Support: {{issue}}",
-    "content": "Issue: {{issue}}\nName: {{name}}\nEmail: {{email}}"
-  },
-  "associations": [
-    {
-      "to": { "id": "{{contactId}}" },
-      "types": [ { "associationCategory": "HUBSPOT_DEFINED", "associationTypeId": 16 } ]
-    }
-  ]
-}
-```
-
-On handoff, IrisAgent upserts the contact, stores its ID as `{{contactId}}`, and creates the ticket linked to it.
 
 ## Use Custom APIs in workflows
 
@@ -183,5 +128,64 @@ See [Using Custom APIs in plain-English workflows](/configuring-ai-and-automatio
 When a ticket arrives, IrisAgent calls your API with the ticket's context and runs the trigger actions only if the condition matches. You can combine API conditions with other conditions.
 
 The response schema fields are also available in the **Auto-respond to customer** and **Create Private Note** actions. Insert them with the field picker.
+
+## Example: link a HubSpot contact to a new ticket
+
+HubSpot only shows a contact on a ticket if the ticket is created with an association to the contact's record ID. Chain two APIs to do this. On handoff, IrisAgent upserts the contact, stores its ID as `{{contactId}}`, and creates the ticket linked to it.
+
+<AccordionGroup>
+  <Accordion title="API 1: Upsert HubSpot contact">
+    Creates the contact or returns the existing one, and outputs its ID.
+
+    | Field | Value |
+    | --- | --- |
+    | **Name** | `Upsert Hubspot contact` |
+    | **API Credential** | Your HubSpot credential (the private app token needs the `crm.objects.contacts.write` scope) |
+    | **Method** | `POST` |
+    | **URL** | `https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert` |
+    | **Expression** | `response.results[0].id` |
+    | **Return Type** | `String` |
+
+    ```json
+    {
+      "inputs": [
+        {
+          "idProperty": "email",
+          "id": "{{email}}",
+          "properties": { "email": "{{email}}", "firstname": "{{name}}" }
+        }
+      ]
+    }
+    ```
+
+    `{{email}}` and `{{name}}` are custom variables collected from the customer.
+  </Accordion>
+  <Accordion title="API 2: Create HubSpot ticket">
+    | Field | Value |
+    | --- | --- |
+    | **Name** | `Create Hubspot ticket` |
+    | **Method** | `POST` |
+    | **URL** | `https://api.hubapi.com/crm/v3/objects/tickets` |
+    | **Run this action first** | `Upsert Hubspot contact` |
+    | **Store its result as** | `contactId` |
+
+    Association type ID `16` is HubSpot's Ticket-to-Contact type:
+
+    ```json
+    {
+      "properties": {
+        "subject": "Support: {{issue}}",
+        "content": "Issue: {{issue}}\nName: {{name}}\nEmail: {{email}}"
+      },
+      "associations": [
+        {
+          "to": { "id": "{{contactId}}" },
+          "types": [ { "associationCategory": "HUBSPOT_DEFINED", "associationTypeId": 16 } ]
+        }
+      ]
+    }
+    ```
+  </Accordion>
+</AccordionGroup>
 
 Need help? [Email us](mailto:contact@irisagent.com).

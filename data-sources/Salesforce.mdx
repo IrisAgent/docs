@@ -4,9 +4,9 @@ sidebarTitle: "Salesforce Service Cloud"
 description: "Connect Salesforce Service Cloud to IrisAgent and install the IrisAgent app"
 ---
 
-## Connect Salesforce to IrisAgent
+Connect Salesforce Service Cloud so IrisAgent can learn from your cases and Knowledge articles, then install the IrisAgent app so agents see it on the case page. A Salesforce admin should do these steps.
 
-A Salesforce admin should do these steps.
+## Connect Salesforce to IrisAgent
 
 1. Sign in to the [IrisAgent dashboard](https://web.irisagent.com/) with Google, Microsoft, or Okta SSO.
 2. Choose Salesforce:
@@ -14,6 +14,10 @@ A Salesforce admin should do these steps.
    - **Later:** go to **Data Sources → Ticketing System** and pick **Salesforce**.
 3. Click **Connect production org** or **Connect sandbox org**.
 4. Sign in to Salesforce, grant the OAuth permissions, and click **Allow**.
+
+<Tip>
+  IrisAgent gets the same access as the Salesforce user who connects. We recommend connecting as a dedicated integration user. See [Permissions accessed by IrisAgent](#permissions-accessed-by-irisagent).
+</Tip>
 
 ## Install the IrisAgent app in Salesforce account
 
@@ -43,6 +47,10 @@ A Salesforce admin should do these steps.
 1. Article body in Salesforce Knowledge
 2. Case priority
 3. Any other entity where you use a custom field instead of the standard one
+
+## Finish setup
+
+[Email us](mailto:contact@irisagent.com) when these steps are done. Our team then sets up the machine learning models for your account.
 
 ## Permissions accessed by IrisAgent
 
@@ -80,7 +88,3 @@ Grant field-level read access on custom fields you share, and edit access on Cas
 ### Switching to a new integration user
 
 Contact your IrisAgent point of contact or [email us](mailto:contact@irisagent.com). We enable a token refresh, and you sign in again as the new user. See [Change Integration User](/account-management/Change-Integration-User).
-
-## Finish setup
-
-[Email us](mailto:contact@irisagent.com) when these steps are done. Our team then sets up the machine learning models for your account.

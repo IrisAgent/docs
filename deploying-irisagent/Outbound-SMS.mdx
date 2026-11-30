@@ -6,72 +6,24 @@ description: "Connect a Twilio number or get an IrisAgent-managed number, then s
 
 Send SMS campaigns to customers who explicitly opted in to texts from your business. Use your own Twilio number or request a dedicated IrisAgent-managed US number.
 
-## Before you begin
+**You need:** IrisAgent administrator access and a CSV of contacts who explicitly opted in.
 
-You need:
+## How it works
 
-- IrisAgent administrator access
-- A CSV of contacts who explicitly opted in
+1. **Get a number** in **Deploy → Text channels**. If you don't have Twilio, [get an IrisAgent-managed number](#get-an-irisagent-managed-number). If you already send texts from Twilio, [connect your existing Twilio number](#connect-your-existing-twilio-number).
+2. **Wait for approval.** No number can send until carriers approve your registration.
+3. **[Prepare a contacts CSV](#prepare-a-contacts-csv)** of opted-in recipients.
+4. **[Create and send a campaign](#create-and-send-a-campaign)** in **Outbound → Text Campaigns**.
 
-**For an IrisAgent-managed number**, also prepare:
+## Get an IrisAgent-managed number
+
+**Before you start, prepare:**
 
 - A notification email, plus your company's legal, tax, address and authorized-contact details
 - A description of the messages you will send, with sample messages
 - How recipients opt in, with evidence and website links
 
 You do not need your own Twilio account for a managed number.
-
-**For your own Twilio number**, also have:
-
-- The Twilio **Account SID** of the account or subaccount that owns the number
-- An SMS-capable US number in that account
-- A Twilio **Messaging Service** whose sender pool contains the number
-- A restricted Twilio API key (SID and secret) created in that same account
-- An approved carrier registration (for example, an A2P 10DLC campaign) linked to the Messaging Service
-
-<Note>
-For your own Twilio number, IrisAgent checks the credentials, SMS capability, Messaging Service and sender pool. You are responsible for carrier registration, campaign approval, consent and Twilio billing.
-</Note>
-
-Both setup options start in **Deploy → Text channels**.
-
-## Connect your existing Twilio number
-
-The number, Messaging Service and API key must all belong to the account or subaccount whose Account SID you enter. Parent-account credentials cannot reach subaccount resources, and the reverse.
-
-### 1. Gather Twilio details
-
-In the Twilio Console, in the account that owns the number:
-
-1. Copy the **Account SID** (starts with `AC`).
-2. Under **Phone Numbers**, confirm the number is SMS capable.
-3. Open **Messaging → Messaging Services**, create or select a service, and copy its **Messaging Service SID** (starts with `MG`).
-4. On the service's **Senders** tab, add the number if it is not listed.
-
-<Warning>
-An approved Business Profile or Brand does not register a number for sending. For a US local 10DLC number, open the Messaging Service's **Compliance → 10DLC** tab and make sure it is linked to an approved A2P campaign that covers your messages. If you see **Start 10DLC A2P campaign registration**, the service is not registered. For toll-free and other sender types, complete the verification shown under **Compliance**.
-</Warning>
-
-### 2. Create a restricted API key
-
-1. In the same account, open **Settings → API keys and tokens**.
-2. Create a restricted key ([Twilio guide](https://www.twilio.com/docs/iam/api-keys/restricted-api-keys)) with only the permissions to read the number, the Messaging Service and its sender pool, and to create outbound messages.
-3. Copy the **API Key SID** (starts with `SK`) and the secret.
-
-<Warning>
-Twilio shows the secret only once. Store it securely and never send it by email or chat. IrisAgent stores it encrypted, and you can revoke the key in Twilio at any time.
-</Warning>
-
-### 3. Connect in IrisAgent
-
-1. Open **Deploy → Text channels**.
-2. Under **Use your Twilio number**, click **Connect Twilio**.
-3. Enter the **Account SID**, **Restricted API Key SID**, **Restricted API Key secret**, **US phone number** and **Messaging Service SID**.
-4. Click **Connect number**.
-
-A successful connection confirms access, SMS capability and sender-pool membership. It does not confirm A2P campaign approval or that your approved use case covers your IrisAgent campaigns.
-
-## Get an IrisAgent-managed number
 
 1. Open **Deploy → Text channels**.
 2. Under **Get an IrisAgent number**, click **Get a new number**.
@@ -133,6 +85,54 @@ Click **Refresh status** for the latest state. The page also refreshes about eve
 Buying a number, an approved Business Profile or Brand, or Twilio Compliance Embeddable access does not by itself authorize outbound SMS. The brand, campaign and number all need approval. Mock or demo approvals do not authorize real messages.
 </Warning>
 
+## Connect your existing Twilio number
+
+**You need, in the Twilio account or subaccount that owns the number:**
+
+- The Twilio **Account SID**
+- An SMS-capable US number
+- A Twilio **Messaging Service** whose sender pool contains the number
+- A restricted Twilio API key (SID and secret) created in that same account
+- An approved carrier registration (for example, an A2P 10DLC campaign) linked to the Messaging Service
+
+<Note>
+For your own Twilio number, IrisAgent checks the credentials, SMS capability, Messaging Service and sender pool. You are responsible for carrier registration, campaign approval, consent and Twilio billing.
+</Note>
+
+The number, Messaging Service and API key must all belong to the account or subaccount whose Account SID you enter. Parent-account credentials cannot reach subaccount resources, and the reverse.
+
+### 1. Gather Twilio details
+
+In the Twilio Console, in the account that owns the number:
+
+1. Copy the **Account SID** (starts with `AC`).
+2. Under **Phone Numbers**, confirm the number is SMS capable.
+3. Open **Messaging → Messaging Services**, create or select a service, and copy its **Messaging Service SID** (starts with `MG`).
+4. On the service's **Senders** tab, add the number if it is not listed.
+
+<Warning>
+An approved Business Profile or Brand does not register a number for sending. For a US local 10DLC number, open the Messaging Service's **Compliance → 10DLC** tab and make sure it is linked to an approved A2P campaign that covers your messages. If you see **Start 10DLC A2P campaign registration**, the service is not registered. For toll-free and other sender types, complete the verification shown under **Compliance**.
+</Warning>
+
+### 2. Create a restricted API key
+
+1. In the same account, open **Settings → API keys and tokens**.
+2. Create a restricted key ([Twilio guide](https://www.twilio.com/docs/iam/api-keys/restricted-api-keys)) with only the permissions to read the number, the Messaging Service and its sender pool, and to create outbound messages.
+3. Copy the **API Key SID** (starts with `SK`) and the secret.
+
+<Warning>
+Twilio shows the secret only once. Store it securely and never send it by email or chat. IrisAgent stores it encrypted, and you can revoke the key in Twilio at any time.
+</Warning>
+
+### 3. Connect in IrisAgent
+
+1. Open **Deploy → Text channels**.
+2. Under **Use your Twilio number**, click **Connect Twilio**.
+3. Enter the **Account SID**, **Restricted API Key SID**, **Restricted API Key secret**, **US phone number** and **Messaging Service SID**.
+4. Click **Connect number**.
+
+A successful connection confirms access, SMS capability and sender-pool membership. It does not confirm A2P campaign approval or that your approved use case covers your IrisAgent campaigns.
+
 ## Prepare a contacts CSV
 
 ```csv
@@ -180,25 +180,45 @@ The editor shows an estimated SMS segment count. Longer messages and non-GSM cha
 
 ## Troubleshooting
 
-**I have a number but cannot send.** Provisioning and registration are separate. In **Deploy → Text channels**, click **Refresh status** and check the stage. After brand approval you must complete **Register messaging use case**. Sending stays off until the sender is **Active**.
+<AccordionGroup>
+  <Accordion title="I have a number but cannot send">
+    Provisioning and registration are separate. In **Deploy → Text channels**, click **Refresh status** and check the stage. After brand approval you must complete **Register messaging use case**. Sending stays off until the sender is **Active**.
+  </Accordion>
 
-**My business was approved but I still cannot send.** Brand approval only unlocks the use-case form. A Business Profile approval or Compliance Embeddable enrollment is not a campaign registration. Follow the remaining stages.
+  <Accordion title="My business was approved but I still cannot send">
+    Brand approval only unlocks the use-case form. A Business Profile approval or Compliance Embeddable enrollment is not a campaign registration. Follow the remaining stages.
+  </Accordion>
 
-**I submitted a form but still see the registration button.** Submission is not approval, and updates can take a few minutes. Click **Refresh status**. If the form is still a draft, the button resumes it. If it persists, contact support. Do not get a new number.
+  <Accordion title="I submitted a form but still see the registration button">
+    Submission is not approval, and updates can take a few minutes. Click **Refresh status**. If the form is still a draft, the button resumes it. If it persists, contact support. Do not get a new number.
+  </Accordion>
 
-**Status refresh or registration fails.** Read the error and retry. If it says embedded registration is not enabled, contact support. Do not buy another number.
+  <Accordion title="Status refresh or registration fails">
+    Read the error and retry. If it says embedded registration is not enabled, contact support. Do not buy another number.
+  </Accordion>
 
-**Twilio connection fails.** Check that:
+  <Accordion title="Twilio connection fails">
+    Check that:
 
-- The SIDs start with `AC` (Account), `SK` (API key) and `MG` (Messaging Service).
-- The API key was created in the account that owns the number and Messaging Service.
-- The number is SMS capable and appears on the service's **Senders** tab.
-- The API key can read those resources and create outbound messages.
+    - The SIDs start with `AC` (Account), `SK` (API key) and `MG` (Messaging Service).
+    - The API key was created in the account that owns the number and Messaging Service.
+    - The number is SMS capable and appears on the service's **Senders** tab.
+    - The API key can read those resources and create outbound messages.
+  </Accordion>
 
-**Twilio error 30034 or undelivered messages.** [Error 30034](https://www.twilio.com/docs/api/errors/30034) means a US 10DLC message came from an unregistered number. In Twilio, open the Messaging Service, check **Compliance → 10DLC**, and link it to an approved A2P campaign. Sending an IrisAgent campaign does not create a Twilio A2P registration. Twilio can accept a message and later mark it **Undelivered**. Compare the campaign page with **Twilio → Messaging → Logs**, and contact support with the campaign and error code (never your API secret).
+  <Accordion title="Twilio error 30034 or undelivered messages">
+    [Error 30034](https://www.twilio.com/docs/api/errors/30034) means a US 10DLC message came from an unregistered number. In Twilio, open the Messaging Service, check **Compliance → 10DLC**, and link it to an approved A2P campaign. Sending an IrisAgent campaign does not create a Twilio A2P registration. Twilio can accept a message and later mark it **Undelivered**. Compare the campaign page with **Twilio → Messaging → Logs**, and contact support with the campaign and error code (never your API secret).
+  </Accordion>
 
-**CSV rejected.** Make sure it is a CSV, has a recognized phone heading, contains valid US numbers and has no more than 1,000 unique valid recipients.
+  <Accordion title="CSV rejected">
+    Make sure it is a CSV, has a recognized phone heading, contains valid US numbers and has no more than 1,000 unique valid recipients.
+  </Accordion>
 
-**Rows skipped.** Rows with missing or invalid numbers are skipped, and duplicates removed. Fix the file and upload again.
+  <Accordion title="Rows skipped">
+    Rows with missing or invalid numbers are skipped, and duplicates removed. Fix the file and upload again.
+  </Accordion>
 
-**Registration is slow.** Review times vary and are not guaranteed. Watch your notification email and the stage in **Deploy → Text channels**. If the number is still pending after campaign approval, contact [IrisAgent support](mailto:support@irisagent.com) instead of retrying sends.
+  <Accordion title="Registration is slow">
+    Review times vary and are not guaranteed. Watch your notification email and the stage in **Deploy → Text channels**. If the number is still pending after campaign approval, contact [IrisAgent support](mailto:support@irisagent.com) instead of retrying sends.
+  </Accordion>
+</AccordionGroup>

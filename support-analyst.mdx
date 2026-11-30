@@ -34,12 +34,12 @@ Conversation memory lasts 24 hours per session.
 | **Answer grounding QA** | Grades a delivered AI answer against the articles it cited. See below. | "Check the grounding of the AI answer for case 12345" |
 | **Proactive alerts** | Finds spikes, new issue patterns and recurring complaints across accounts. | "Any new issue patterns in the last 24 hours?" |
 
-### How analytics counts
-
-- Status questions use the ticket's **current** status. There is no history of when a ticket changed status. Date ranges filter on ticket creation time.
-- Module and tag breakdowns show only the top groups. Missing values are reported as an unset count. If Module is not populated, the answer says so.
-- Tag counts can exceed the ticket total (a ticket can have several tags), so they are not shown as percentages.
-- Agent filters match display name, email or a full-name email alias. A partial name works only if it matches exactly one agent.
+<Accordion title="How analytics counts">
+  - Status questions use the ticket's **current** status. There is no history of when a ticket changed status. Date ranges filter on ticket creation time.
+  - Module and tag breakdowns show only the top groups. Missing values are reported as an unset count. If Module is not populated, the answer says so.
+  - Tag counts can exceed the ticket total (a ticket can have several tags), so they are not shown as percentages.
+  - Agent filters match display name, email or a full-name email alias. A partial name works only if it matches exactly one agent.
+</Accordion>
 
 ### Answer grounding QA
 

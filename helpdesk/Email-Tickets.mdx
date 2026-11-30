@@ -30,7 +30,7 @@ After that, IrisAgent keeps the status current:
 - A customer email sets the ticket to **Open**, even if it was resolved.
 - A reply from your team moves an open ticket to **Pending**. A resolved ticket stays resolved.
 
-Status, owner, priority, tags, and ticket fields belong to IrisAgent. Changing an email in Outlook (for example its categories) does not change them on an existing ticket.
+Status, owner, priority, tags, and [ticket fields](/helpdesk/Ticket-Fields) belong to IrisAgent. Changing an email in Outlook (for example its categories) does not change them on an existing ticket.
 
 ## Read an email ticket
 
@@ -44,9 +44,11 @@ The thread shows each email, oldest first, with a separator for each day:
 
 Files attached to an email are listed under it, with their size. Images embedded in the email body, such as a logo in a signature, show as **Inline image**. Click a file to download it.
 
-- Files over 35 MB can't be opened in IrisAgent. Open the email in Outlook to download them.
-- An attached Outlook item (such as a forwarded email) isn't a file. Open the email in Outlook to view it.
-- A file your team just sent shows **Available once it has been delivered** until IrisAgent reads the sent email back.
+<Accordion title="Files that can't be opened in IrisAgent">
+  - Files over 35 MB can't be opened in IrisAgent. Open the email in Outlook to download them.
+  - An attached Outlook item (such as a forwarded email) isn't a file. Open the email in Outlook to view it.
+  - A file your team just sent shows **Available once it has been delivered** until IrisAgent reads the sent email back.
+</Accordion>
 
 Every email ticket has an **Open in Outlook** link under **Conversation info** in the Details panel.
 
@@ -75,27 +77,29 @@ IrisAgent can write a reply for each new customer email using your knowledge bas
 
 ## Troubleshooting
 
-**"Outlook is not connected."** No Outlook mailbox is connected. Ask a Microsoft 365 admin to [connect Outlook](/outlook).
-
-**"The Outlook sign-in is being refreshed."** The mailbox was connected with a person's Microsoft sign-in, which IrisAgent is renewing. Try again in a minute. If it keeps happening, ask a Microsoft 365 admin to [switch the connection to app access](/outlook#switch-an-existing-connection-to-app-access).
-
-**"IrisAgent can't send from this mailbox with the current Outlook connection."** Older connections send as the person who connected the mailbox, who needs **Send As** on it. Ask a Microsoft 365 admin to [switch the connection to app access](/outlook#switch-an-existing-connection-to-app-access), which needs no **Send As**.
-
-**"IrisAgent's access to your Microsoft 365 organization was removed or has not been granted."** Admin consent is missing or was revoked in Microsoft Entra. Ask a Microsoft 365 admin to reconnect Outlook.
-
-**"IrisAgent doesn't have access to this mailbox."** If your admin [restricted IrisAgent to the support mailbox](/outlook#restrict-irisagent-to-the-support-mailbox), check the mailbox is inside that policy or scope, then reconnect Outlook.
-
-**"The email you are replying to was deleted in Outlook."** The customer's email is no longer in the mailbox. Start a [new ticket](#start-a-new-email-ticket) to reach the customer.
-
-**"Outlook is limiting requests."** Microsoft is throttling the mailbox. Try again shortly.
-
-**Replies your team sends from Outlook don't appear.** The shared mailbox isn't keeping a copy of sent mail. See [Save replies sent from Outlook in the shared mailbox](/outlook#save-replies-sent-from-outlook-in-the-shared-mailbox).
-
-## Related pages
-
-- [Conversations inbox](/helpdesk/Conversations-Inbox)
-- [Ticket fields](/helpdesk/Ticket-Fields)
-- [Ticket assignment](/helpdesk/Ticket-Assignment)
-- [Macros and email signatures](/helpdesk/Macros-and-Signatures)
-- [Connect Outlook](/outlook)
-- [Outlook AI email replies](/deploying-irisagent/Outlook)
+<AccordionGroup>
+  <Accordion title="&quot;Outlook is not connected.&quot;">
+    No Outlook mailbox is connected. Ask a Microsoft 365 admin to [connect Outlook](/outlook).
+  </Accordion>
+  <Accordion title="&quot;The Outlook sign-in is being refreshed.&quot;">
+    The mailbox was connected with a person's Microsoft sign-in, which IrisAgent is renewing. Try again in a minute. If it keeps happening, ask a Microsoft 365 admin to [switch the connection to app access](/outlook#switch-an-existing-connection-to-app-access).
+  </Accordion>
+  <Accordion title="&quot;IrisAgent can't send from this mailbox with the current Outlook connection.&quot;">
+    Older connections send as the person who connected the mailbox, who needs **Send As** on it. Ask a Microsoft 365 admin to [switch the connection to app access](/outlook#switch-an-existing-connection-to-app-access), which needs no **Send As**.
+  </Accordion>
+  <Accordion title="&quot;IrisAgent's access to your Microsoft 365 organization was removed or has not been granted.&quot;">
+    Admin consent is missing or was revoked in Microsoft Entra. Ask a Microsoft 365 admin to reconnect Outlook.
+  </Accordion>
+  <Accordion title="&quot;IrisAgent doesn't have access to this mailbox.&quot;">
+    If your admin [restricted IrisAgent to the support mailbox](/outlook#restrict-irisagent-to-the-support-mailbox), check the mailbox is inside that policy or scope, then reconnect Outlook.
+  </Accordion>
+  <Accordion title="&quot;The email you are replying to was deleted in Outlook.&quot;">
+    The customer's email is no longer in the mailbox. Start a [new ticket](#start-a-new-email-ticket) to reach the customer.
+  </Accordion>
+  <Accordion title="&quot;Outlook is limiting requests.&quot;">
+    Microsoft is throttling the mailbox. Try again shortly.
+  </Accordion>
+  <Accordion title="Replies your team sends from Outlook don't appear">
+    The shared mailbox isn't keeping a copy of sent mail. See [Save replies sent from Outlook in the shared mailbox](/outlook#save-replies-sent-from-outlook-in-the-shared-mailbox).
+  </Accordion>
+</AccordionGroup>
