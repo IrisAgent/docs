@@ -54,11 +54,48 @@ Click a review to see:
 - **QA Scorecard:** every rule checked, pass or fail, with an explanation for each failure.
 - **Flagged Messages:** the messages that caused a violation. Chats and calls also show the full transcript.
 
+### Agree with or correct a rule verdict
+
+Admins can record their own verdict on any rule in a review. AutoQA's original verdict is always kept next to yours.
+
+1. In the review's **QA Scorecard**, hover over a rule.
+2. Click **Agree** if AutoQA got it right, or **Correct** to change the verdict to **Pass**, **Fail**, or **N/A**. A correction needs a reason, such as *"Identity was verified via SSO before the reset"*.
+3. Click **Save**.
+
+To agree with AutoQA on every rule you haven't checked yet, click **Agree with AI on N unchecked** at the top of the scorecard.
+
+After you save:
+
+- The rule shows **Human agrees** or **Human: Pass ~~AI: Fail~~** with your reason. Hover over it to see who made the change and when.
+- A correction rescores the review using the same scoring method and pass threshold as AutoQA. The new score and result appear in the reviews table, the summary cards, and agent scores. A score you set with **Override score** still takes priority.
+- A note about the correction is added to the review's notes.
+
+To undo, hover over the rule and click **Remove**.
+
 ### Score colors
 
 | Metric | Green | Orange | Red |
 |---|---|---|---|
 | Pass Rate | 90% or above | 75% to 89% | Below 75% |
 | QA Score | 4.0 or above | 3.0 to 3.9 | Below 3.0 |
+
+## Measure AutoQA accuracy
+
+The **AI vs human agreement** table at the bottom of the [QA Rules](https://web.irisagent.com/auto-qa/rules) page shows how often your reviewers agree with AutoQA, rule by rule. It uses the verdicts recorded with **Agree** and **Correct** on reviews. Choose **Last 7 days**, **Last 30 days**, or **Last 90 days**.
+
+The overall agreement, the number of rule verdicts checked, and the number of overrides appear above the table. For each rule, the table shows:
+
+| Column | What it means |
+|---|---|
+| **Agreement** | Share of checked verdicts where the reviewer agreed with AutoQA |
+| **Checked** | Rule verdicts a reviewer agreed with or corrected |
+| **Overrides** | Verdicts a reviewer changed |
+| **AI too strict** | AutoQA said Fail, the reviewer said Pass |
+| **AI too lenient** | AutoQA said Pass, the reviewer said Fail |
+| **Top override reasons** | The most common reasons given for corrections |
+
+Rules with the lowest agreement are listed first. Agreement is green at 90% or above, orange from 75% to 89%, and red below 75%. It is gray for rules with fewer than 5 checks, which are too few to judge.
+
+Use the top override reasons to reword a rule. For example, if *"Identity already verified via SSO"* comes up often, add that case to the rule description.
 
 Need help writing rules? [Email us](mailto:contact@irisagent.com?subject=AutoQA%20Setup).
