@@ -6,15 +6,15 @@ description: "Use the IrisAgent Agent Assist sidebar in Zendesk, Salesforce, Int
 
 Agent Assist is an AI sidebar inside your ticketing system (Zendesk, Salesforce, Intercom, Freshworks, and others). It appears automatically when you open a ticket once your admin has connected IrisAgent. Admins choose which sections you see, so yours may differ from this list.
 
-## Sidebar sections
+<h2 noAnchor>Sidebar sections</h2>
 
-### IrisGPT Chat
+<h3 noAnchor>IrisGPT Chat</h3>
 
 Ask any question about the ticket or your product and press Enter. IrisGPT answers from your knowledge base, past tickets, and connected docs, with links to its sources.
 
 Examples: "How do I reset a customer's password?" or "Has this customer reported this issue before?"
 
-### Suggested Resolution
+<h3 noAnchor>Suggested Resolution</h3>
 
 An AI answer generated when the ticket first loads, based on your knowledge base, past tickets, and any matching [procedures](/configuring-ai-and-automation/Workflows). If a procedure matches, the answer follows it (including Custom API steps) and shows a **Generated from procedure** callout with a **View procedure** link.
 
@@ -22,7 +22,7 @@ An AI answer generated when the ticket first loads, based on your knowledge base
 - **Send to Draft** (Zendesk) or **Insert into Email** (Salesforce): puts the answer in the reply editor so you can edit before sending. Not available on Jira Service Management.
 - Thumbs up/down rates the answer.
 
-### Dynamic Resolution
+<h3 noAnchor>Dynamic Resolution</h3>
 
 Generates a fresh answer on demand using every comment on the ticket so far. Use it for tickets with a lot of back and forth.
 
@@ -30,31 +30,31 @@ Generates a fresh answer on demand using every comment on the ticket so far. Use
 2. Click it again after new comments to regenerate.
 3. Use **Refine** or **Send to Draft** (Zendesk only) as with Suggested Resolution. If a procedure matched, use **View procedure** to review it.
 
-### Case Summary
+<h3 noAnchor>Case Summary</h3>
 
 A short AI summary of the ticket and its conversation, so you can pick up a ticket without reading the whole thread.
 
-### Case Priority
+<h3 noAnchor>Case Priority</h3>
 
 A priority score (0 to 100), a priority label (Critical, High, Medium, or Low), and how long the ticket has been open.
 
-### Case Sentiment
+<h3 noAnchor>Case Sentiment</h3>
 
 The customer's tone, shown as Negative, Moderate Negative, Neutral, Moderate Positive, or Positive. See [Ticket Sentiment](/configuring-ai-and-automation/Ticket-Sentiment).
 
-### Customer Overview
+<h3 noAnchor>Customer Overview</h3>
 
 The customer's open and total tickets, health score, and average sentiment. Click **Check full details** to open their full profile in the IrisAgent dashboard.
 
-### Similar Cases
+<h3 noAnchor>Similar Cases</h3>
 
 Past tickets similar to this one, each linking to the original ticket, so you can see how it was solved.
 
-### Search
+<h3 noAnchor>Search</h3>
 
 Search articles, past tickets, and connected issue trackers (such as Jira) in one place. Type at least three characters. Results are grouped into **Articles**, **Cases**, and **Issues**.
 
-### Jira / issue tracking
+<h3 noAnchor>Jira / issue tracking</h3>
 
 If Jira is connected, you can:
 
@@ -64,15 +64,15 @@ If Jira is connected, you can:
 
 Admins can [customize the Jira description template and Jira-to-Zendesk field sync](/configuring-ai-and-automation/Jira-Integration-Settings).
 
-### Macro Resolution (Zendesk only)
+<h3 noAnchor>Macro Resolution (Zendesk only)</h3>
 
 AI-recommended macros for the ticket. Click one to apply it.
 
-## Feedback
+<h2 noAnchor>Feedback</h2>
 
 Use thumbs up or down on any section. Your ratings improve IrisAgent's accuracy over time.
 
-## Configuration
+<h2 noAnchor>Configuration</h2>
 
 Admins choose which sections appear, their order, and which agent roles see them, in the IrisAgent dashboard under Agent Assist settings.
 
@@ -80,11 +80,11 @@ For **Insert into Email** in Salesforce, use **IrisAgent Sidebar: Inline Email**
 
 Setup guides: [Zendesk](https://docs.irisagent.com/data-sources/Zendesk), [Intercom](https://irisagent.com/intercom/), [Salesforce](https://irisagent.com/salesforce/), [Freshworks](https://docs.irisagent.com/data-sources/Freshworks), [Jira](https://docs.irisagent.com/data-sources/Jira-Software-or-Service-Desk), [Jira Integration Settings](/configuring-ai-and-automation/Jira-Integration-Settings).
 
-## Search from Confluence
+<h2 noAnchor>Search from Confluence</h2>
 
 You can also embed the [AI Search widget in Confluence](/deploying-irisagent/Internal-AI-Search-on-Confluence). It uses the same knowledge as your AI Search deployment, needs no extra sign-in, and does not see the current ticket.
 
-## FAQ
+<h2 noAnchor>FAQ</h2>
 
 **Does the sidebar slow down my ticketing system?** No. It loads asynchronously.
 

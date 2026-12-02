@@ -10,7 +10,7 @@ IrisAgent Private can run on your own servers, behind your firewall, including a
   In air-gapped mode there are zero outbound network calls. All inference and logging stay in your data center. Private model weights are installed directly, and updates arrive through your own change control (for example an internal artifact registry), never through live calls to the public internet.
 </Note>
 
-## Components
+<h2 noAnchor>Components</h2>
 
 All run on your servers, behind your firewall:
 
@@ -22,7 +22,7 @@ All run on your servers, behind your firewall:
 
 Connections to your ticketing, CRM, and knowledge base systems stay inside your network.
 
-## Install flow
+<h2 noAnchor>Install flow</h2>
 
 1. **Install** the IrisAgent Private stack on servers in your data center.
 2. **Load private models** shipped with the deployment. No internet download is needed.
@@ -31,17 +31,17 @@ Connections to your ticketing, CRM, and knowledge base systems stay inside your 
 5. **Validate** conversations, retrieval, and QA against your own data.
 6. **Go live** by routing chat, voice, and email to the deployment.
 
-## Updates
+<h2 noAnchor>Updates</h2>
 
 Model and software updates are packaged and delivered through your change-control process, such as an internal artifact registry or an approved offline transfer. Your team reviews and promotes each update on your schedule.
 
-## Keys and encryption
+<h2 noAnchor>Keys and encryption</h2>
 
 - **Customer-managed keys:** held and rotated in your environment. IrisAgent has no access to them.
 - **TLS in transit:** between channels, services, and datastores inside your network.
 - **Encryption at rest:** all datastores, with your keys.
 
-## Data flow: zero egress
+<h2 noAnchor>Data flow: zero egress</h2>
 
 Every component sits inside the data center boundary. Nothing crosses to the public internet.
 
@@ -93,7 +93,7 @@ flowchart TD
   DC -. "no outbound connection (blocked)" .-x Internet
 ```
 
-## Next steps
+<h2 noAnchor>Next steps</h2>
 
 - Deploying to your own cloud account instead: [Reference Architecture: Customer Cloud (VPC)](/security-and-compliance/Reference-Architecture-Customer-VPC)
 - Comparing deployment modes: [IrisAgent Private: Deployment Overview](/security-and-compliance/Private-Deployment-Overview)

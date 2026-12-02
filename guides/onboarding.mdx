@@ -5,7 +5,7 @@ description: "Set up IrisAgent step by step, from connecting your first data sou
 
 Do these steps in order, or jump to the one you need. After your first connection completes, open the **Get started** checklist from the portal top bar to track progress. It links to tasks such as **Ask Support Analyst about your tickets**, inviting a teammate, adding a procedure, and deploying the chatbot or Agent Copilot.
 
-## 1. Connect your account with the onboarding wizard
+<h2 noAnchor>1. Connect your account with the onboarding wizard</h2>
 
 The wizard opens the first time you log in to [web.irisagent.com](https://web.irisagent.com). Pick a path:
 
@@ -17,15 +17,15 @@ The import or indexing can take a few minutes to a few hours. You can continue w
 
 To add another ticketing system later, go to **Data Sources → Ticketing System**. Intercom uses a separate OAuth flow from the **Platforms** page. Guides: [Zendesk](/data-sources/Zendesk), [Salesforce](/data-sources/Salesforce), [Intercom](/data-sources/Intercom), [Freshworks](/data-sources/Freshworks), [Jira](/data-sources/Jira-Software-or-Service-Desk), [HubSpot](/data-sources/Hubspot).
 
-## 2. Ask your first question in the IrisGPT Playground
+<h2 noAnchor>2. Ask your first question in the IrisGPT Playground</h2>
 
 Open **AI Products → Chatbot** and type a realistic support question. IrisGPT answers from your knowledge base, past tickets, and docs, with citations. Use it to check answer quality and spot knowledge gaps before you deploy.
 
-## 3. Invite your teammates
+<h2 noAnchor>3. Invite your teammates</h2>
 
 Go to **Manage Users** and invite teammates by email. Assign roles to control what each person can see and change.
 
-## 4. Add your first smart operating procedure
+<h2 noAnchor>4. Add your first smart operating procedure</h2>
 
 Procedures tell IrisAgent how to handle specific ticket types: what to answer, what to escalate, and what to do automatically.
 
@@ -36,23 +36,23 @@ If **AI Recommended** is empty, check back in a day or two.
 
 To write your own, click **Create New Procedure / Q&A** and describe in plain English what triggers it, what IrisAgent should do, and when to hand off to a human. For ready-made examples to clone, see the **Procedure Library**. Procedures power both the chatbot and Agent Copilot. See [Workflows](/configuring-ai-and-automation/Workflows).
 
-## 5. Install the Agent Copilot app
+<h2 noAnchor>5. Install the Agent Copilot app</h2>
 
 Agent Copilot is the AI sidebar in your agents' ticketing system, with answers, summaries, and suggested replies.
 
 Go to **Deploy → Copilot** and follow the install steps for your ticketing system. Zendesk and Salesforce install from their marketplaces. See the [Agent Copilot guide](/agent-copilot) and the [deployment guide](/deploying-irisagent/Agent-Copilot).
 
-## 6. Review your first auto-generated tag
+<h2 noAnchor>6. Review your first auto-generated tag</h2>
 
 Open **Topics** to see the tags IrisAgent generated from your tickets. Merge duplicates and rename anything that doesn't match your terminology. See [Ticket Tagging](/configuring-ai-and-automation/Ticket-Tagging).
 
-## 7. Enable private ticket notes with AI answers
+<h2 noAnchor>7. Enable private ticket notes with AI answers</h2>
 
 Before you deploy a customer-facing bot, IrisAgent can post AI answers as **internal notes** on new tickets. Customers never see them, and agents can copy, edit, or ignore them.
 
 Go to **Automate → Case Triggers** and turn on the **AI Private Notes on Cases** card.
 
-## 8. Deploy a chatbot or grab your API key
+<h2 noAnchor>8. Deploy a chatbot or grab your API key</h2>
 
 Open **Deploy** and pick a channel:
 
@@ -63,13 +63,13 @@ Open **Deploy** and pick a channel:
 - **Slack / Microsoft Teams:** [Slack](/deploying-irisagent/Slack), [Microsoft Teams](/deploying-irisagent/Microsoft-Teams)
 - **API:** copy your key from **Deploy → API Keys** and call the REST endpoints. See the [API reference](/api-reference/introduction).
 
-## 9. Add AutoQA rules
+<h2 noAnchor>9. Add AutoQA rules</h2>
 
 AutoQA grades support conversations against your quality standards, such as tone, accuracy, and policy adherence.
 
 Go to **Quality → QA Rules**, click **Create New Rule**, and describe the rule in plain English (for example, "Agent apologized for the delay when response time exceeded SLA"). Results appear under **Quality → QA Reviews**. Start with two or three rules that match how your team already coaches. See [AutoQA](/configuring-ai-and-automation/AutoQA).
 
-## 10. (Optional) Segment tickets and articles by product
+<h2 noAnchor>10. (Optional) Segment tickets and articles by product</h2>
 
 If you support more than one product, you can make each ticket retrieve only its own product's articles. Skip this if you have one product.
 
@@ -80,7 +80,7 @@ Go to **Settings** and, in the **Products** section, configure both classifiers 
 
 See [Segmenting Tickets and Articles by Product](/configuring-ai-and-automation/Product-Segmentation).
 
-## What's next
+<h2 noAnchor>What's next</h2>
 
 - [Case Triggers](/deploying-irisagent/Tickets), [Workflows](/configuring-ai-and-automation/Workflows), [Ticket Sentiment](/configuring-ai-and-automation/Ticket-Sentiment), [AutoKB](/configuring-ai-and-automation/AutoKB), and [AutoQA](/configuring-ai-and-automation/AutoQA)
 - [Security and Compliance](/security-and-compliance/Single-Sign-On-Options): SSO and access controls

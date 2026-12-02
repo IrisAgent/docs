@@ -8,7 +8,7 @@ AutoQA scores every support conversation (tickets, chats, and Voice AI calls) ag
 
 To test your AI agent on saved scenarios before a change goes live, see [Evals](/configuring-ai-and-automation/Evals). To test the LLM calls your own apps make, see [IrisEvals](/autoeval).
 
-## Create a rule
+<h2 noAnchor>Create a rule</h2>
 
 1. Open **[QA Rules](https://web.irisagent.com/auto-qa/rules)** and click **Create New Rule**.
 2. Fill in the form:
@@ -24,7 +24,7 @@ To test your AI agent on saved scenarios before a change goes live, see [Evals](
 
 3. Click **Create Rule**. New rules are active and apply to new conversations.
 
-### Example rules
+<h3 noAnchor>Example rules</h3>
 
 | Category | Rule |
 |---|---|
@@ -33,7 +33,7 @@ To test your AI agent on saved scenarios before a change goes live, see [Evals](
 | Process Adherence | Agent should offer a follow-up or ask if the customer needs anything else before closing |
 | Resolution Quality | AI agent must not fabricate or hallucinate product features, pricing, or policies |
 
-## Manage rules
+<h2 noAnchor>Manage rules</h2>
 
 The QA Rules page shows **Active Rules**, **Rule Evaluations**, **Avg Rule Pass Rate**, and **Critical Rules Below 90%**. Filter the table by **All**, **Active**, or **Inactive**, or search.
 
@@ -43,7 +43,7 @@ From a rule's actions menu (three dots):
 - **Disable** or **Enable:** inactive rules stop scoring new conversations but are kept.
 - **Delete:** permanently removes the rule and its evaluation history.
 
-## Review results
+<h2 noAnchor>Review results</h2>
 
 Open **[QA Reviews](https://web.irisagent.com/auto-qa/reviews)**. The top cards show **Reviewed**, **Failures**, **Critical Failures**, and **Avg QA Score**.
 
@@ -54,7 +54,7 @@ Click a review to see:
 - **QA Scorecard:** every rule checked, pass or fail, with an explanation for each failure.
 - **Flagged Messages:** the messages that caused a violation. Chats and calls also show the full transcript.
 
-### Agree with or correct a rule verdict
+<h3 noAnchor>Agree with or correct a rule verdict</h3>
 
 Admins can record their own verdict on any rule in a review. AutoQA's original verdict is always kept next to yours.
 
@@ -72,14 +72,14 @@ After you save:
 
 To undo, hover over the rule and click **Remove**.
 
-### Score colors
+<h3 noAnchor>Score colors</h3>
 
 | Metric | Green | Orange | Red |
 |---|---|---|---|
 | Pass Rate | 90% or above | 75% to 89% | Below 75% |
 | QA Score | 4.0 or above | 3.0 to 3.9 | Below 3.0 |
 
-## Measure AutoQA accuracy
+<h2 noAnchor>Measure AutoQA accuracy</h2>
 
 The **AI vs human agreement** table at the bottom of the [QA Rules](https://web.irisagent.com/auto-qa/rules) page shows how often your reviewers agree with AutoQA, rule by rule. It uses the verdicts recorded with **Agree** and **Correct** on reviews. Choose **Last 7 days**, **Last 30 days**, or **Last 90 days**.
 

@@ -12,14 +12,14 @@ A Custom API connects IrisAgent to any HTTP endpoint (internal systems, third-pa
   To create a Zendesk ticket from a procedure, use the built-in [Create Zendesk ticket action](/configuring-ai-and-automation/Workflows#create-zendesk-tickets-from-a-procedure). You only need a Custom API for a different payload, such as mapping values to Zendesk custom ticket fields.
 </Tip>
 
-## Step 1: Open the Custom APIs configuration
+<h2 noAnchor>Step 1: Open the Custom APIs configuration</h2>
 
 1. In the [IrisAgent dashboard](https://web.irisagent.com/), go to **Data Sources** → **APIs**.
 2. On the **Custom APIs** card, click **Configure**.
 
 A side panel opens with two tabs: **APIs** and **Credentials**.
 
-## Step 2: Add a credential (optional)
+<h2 noAnchor>Step 2: Add a credential (optional)</h2>
 
 Skip this if your API needs no authentication or uses a token in the URL.
 
@@ -38,7 +38,7 @@ You can also create a credential from inside the API form (**Create New Credenti
   You cannot view a credential value after saving. Keep a copy somewhere safe.
 </Note>
 
-## Step 3: Create a Custom API
+<h2 noAnchor>Step 3: Create a Custom API</h2>
 
 1. On the **APIs** tab, click **Add API**.
 2. Fill in the **Create Custom API** form:
@@ -56,7 +56,7 @@ You can also create a credential from inside the API form (**Create New Credenti
 4. Write the **Expression** and set its **Return Type** (see [Expression](#expression)).
 5. Click **Create API** to save.
 
-### Template variables
+<h3 noAnchor>Template variables</h3>
 
 Use `{{variableName}}` in the URL, headers, or body. IrisAgent fills them in before each call.
 
@@ -72,13 +72,13 @@ Any other name is a **custom variable**. In FAQ workflows, IrisAgent collects it
 https://api.yourcompany.com/orders/{{orderId}}
 ```
 
-### Response schema
+<h3 noAnchor>Response schema</h3>
 
 Click **Add Field** for each response value you want to use. Set the **Field name** (the JSON key, e.g. `isPremium`) and **Field type** (`String`, `Boolean`, `Integer`, or `Float`).
 
 For `{"isPremium": true, "tier": "enterprise"}`, add `isPremium` (Boolean) and `tier` (String).
 
-### Expression
+<h3 noAnchor>Expression</h3>
 
 The expression evaluates the response. Reference fields as `response.fieldName`:
 
@@ -101,7 +101,7 @@ Set **Return Type** to what the expression returns (`String`, `Boolean`, `Intege
   See the [HubSpot example](#example-link-a-hubspot-contact-to-a-new-ticket) below.
 </Accordion>
 
-## Step 4: Test your API
+<h2 noAnchor>Step 4: Test your API</h2>
 
 Testing is available after you save.
 
@@ -111,13 +111,13 @@ Testing is available after you save.
 
 You see the expression result, the execution time, and any error. Adjust the URL, schema, or expression until the result is correct.
 
-## Use Custom APIs in workflows
+<h2 noAnchor>Use Custom APIs in workflows</h2>
 
-### In AI FAQ workflows (recommended)
+<h3 noAnchor>In AI FAQ workflows (recommended)</h3>
 
 See [Using Custom APIs in plain-English workflows](/configuring-ai-and-automation/Workflows#using-custom-apis-in-plain-english-workflows).
 
-### As a case trigger condition
+<h3 noAnchor>As a case trigger condition</h3>
 
 1. Go to **Automate** → [**Case Triggers**](https://web.irisagent.com/triggers).
 2. Click **Create New Trigger** and add a condition.
@@ -129,7 +129,7 @@ When a ticket arrives, IrisAgent calls your API with the ticket's context and ru
 
 The response schema fields are also available in the **Auto-respond to customer** and **Create Private Note** actions. Insert them with the field picker.
 
-## Example: link a HubSpot contact to a new ticket
+<h2 noAnchor>Example: link a HubSpot contact to a new ticket</h2>
 
 HubSpot only shows a contact on a ticket if the ticket is created with an association to the contact's record ID. Chain two APIs to do this. On handoff, IrisAgent upserts the contact, stores its ID as `{{contactId}}`, and creates the ticket linked to it.
 

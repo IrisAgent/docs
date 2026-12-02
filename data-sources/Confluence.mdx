@@ -5,13 +5,13 @@ description: "Connect a Confluence Cloud site with a scoped Atlassian API token 
 
 IrisAgent uses your Confluence pages to answer support tickets and chats.
 
-## Before you start
+<h2 noAnchor>Before you start</h2>
 
 - Your ticketing provider is already connected to IrisAgent.
 - A Confluence Cloud site (address ends in `.atlassian.net`).
 - An Atlassian user who can read the spaces you want IrisAgent to use. A dedicated service user is recommended (see [Permissions of the Atlassian Token](#permissions-of-the-atlassian-token)).
 
-## Step 1: Create a scoped Atlassian API token
+<h2 noAnchor>Step 1: Create a scoped Atlassian API token</h2>
 
 1. Signed in as that user, go to Atlassian account settings > **Security** > **API tokens** and create an API token with scopes ([Atlassian guide](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/)).
 2. Choose **Confluence** as the app and add these scopes:
@@ -22,11 +22,11 @@ IrisAgent uses your Confluence pages to answer support tickets and chats.
    - `search:confluence`
 3. Copy the token.
 
-## Step 2: Find your Cloud ID
+<h2 noAnchor>Step 2: Find your Cloud ID</h2>
 
 Open `https://{your-site-name}.atlassian.net/_edge/tenant_info`. Copy the `cloudId` value (a UUID). If you paste the whole line, IrisAgent extracts the UUID.
 
-## Step 3: Connect Confluence in IrisAgent
+<h2 noAnchor>Step 3: Connect Confluence in IrisAgent</h2>
 
 1. In the [IrisAgent dashboard](https://web.irisagent.com/), go to **Data Sources** > **Knowledge Bases**.
 2. On the Confluence card, click **Connect**.
@@ -43,26 +43,26 @@ IrisAgent syncs pages and blog posts. Page labels become article tags, and edits
   This card is for Confluence Cloud. For Atlassian Server or Data Center, use the **Atlassian/Jira Server** card under **Data Sources** > **Development**, or contact IrisAgent support.
 </Note>
 
-## Step 4: Choose spaces
+<h2 noAnchor>Step 4: Choose spaces</h2>
 
 1. On **Data Sources** > **Knowledge Bases**, click the settings gear on the Confluence card.
 2. Under **Confluence Spaces**, select the spaces to include and click **Apply**. If none are selected, all spaces the token can read are included.
 
 You can also limit access by giving the Atlassian user read access to only the relevant spaces.
 
-## Step 5: Test it
+<h2 noAnchor>Step 5: Test it</h2>
 
 Open **AI Products** > **Chatbot** and ask a question your Confluence pages answer. The Confluence page appears under **Sources**.
 
-## Connection details
+<h2 noAnchor>Connection details</h2>
 
 IrisAgent ingests Atlassian data from the last 3 months by default (configurable). It uses GET and POST API calls and stays within Atlassian rate limits. Call frequency is configurable.
 
-### Permissions of the Atlassian Token
+<h3 noAnchor>Permissions of the Atlassian Token</h3>
 
 The token has the same access as the user who created it. Use a dedicated service user so you can grant or revoke access easily. To use only Confluence (not Jira), give that service user access to Confluence only, make sure it has the scopes above, and connect it as described in Step 3.
 
-### Data governance and security
+<h3 noAnchor>Data governance and security</h3>
 
 - Data is encrypted in transit and at rest, authenticated at each endpoint, and monitored for integrity.
 - IrisAgent removes PII and does not store PII on its servers.

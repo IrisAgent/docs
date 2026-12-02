@@ -5,7 +5,7 @@ description: "Set up SAML single sign-on to IrisAgent with Okta."
 
 IrisAgent supports SAML sign-in with Okta.
 
-## Step 1: Create a SAML app in Okta
+<h2 noAnchor>Step 1: Create a SAML app in Okta</h2>
 
 1. Create a SAML app using [Okta's guide](https://help.okta.com/oie/en-us/content/topics/apps/apps_app_integration_wizard_saml.htm).
 2. Get your `TENANT_ID` from your IrisAgent point of contact, then set:
@@ -21,22 +21,22 @@ IrisAgent supports SAML sign-in with Okta.
   alt="IrisAgent Okta SSO integration"
 />
 
-## Step 2: Send the metadata to IrisAgent
+<h2 noAnchor>Step 2: Send the metadata to IrisAgent</h2>
 
 Send your IrisAgent contact the app's **Metadata URL** and **Issuer**.
 
-## Step 3: Connect your ticketing system
+<h2 noAnchor>Step 3: Connect your ticketing system</h2>
 
 A user with `write` access in your ticketing system (for example, [Zendesk](/data-sources/Zendesk)) connects it to IrisAgent. Make sure this user is assigned to the IrisAgent SAML app in Okta.
 
-## Step 4: Notify IrisAgent
+<h2 noAnchor>Step 4: Notify IrisAgent</h2>
 
 [Email us](mailto:contact@irisagent.com) once the metadata is sent and the ticketing system is connected.
 
-## Step 5: Sign in
+<h2 noAnchor>Step 5: Sign in</h2>
 
 After IrisAgent confirms your account is ready, sign in from the **My Apps** page of your Okta dashboard.
 
-## Step 6: Add more users
+<h2 noAnchor>Step 6: Add more users</h2>
 
 Assign users to the IrisAgent SAML app in Okta, and also add them on the **Manage Users** page of the [IrisAgent Dashboard](https://web.irisagent.com/).

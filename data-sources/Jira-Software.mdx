@@ -11,7 +11,7 @@ You can connect several Jira accounts or sites. Each has its own credentials, pr
   If Jira Service Management is your primary ticketing system, start with the [Jira Service Desk/Jira Software setup guide](/data-sources/Jira-Software-or-Service-Desk).
 </Note>
 
-## Before you begin
+<h2 noAnchor>Before you begin</h2>
 
 For each Jira account, create an Atlassian service user that can access only the projects IrisAgent should ingest. The API token has the same permissions as that user. The user needs:
 
@@ -22,7 +22,7 @@ For each Jira account, create an Atlassian service user that can access only the
 
 Create an API token with [Atlassian's instructions](https://support.atlassian.com/atlassian-account/docs/manage-api-tokens-for-your-atlassian-account/).
 
-## Connect your first Jira account
+<h2 noAnchor>Connect your first Jira account</h2>
 
 1. Sign in to the [IrisAgent dashboard](https://web.irisagent.com/).
 2. Open **Data Sources → Development**.
@@ -41,7 +41,7 @@ Ingestion starts only after you select projects (see [Configure and enable a Jir
 
 Admins can also [customize the issue description created from Agent Assist and sync Jira fields to linked Zendesk tickets](/configuring-ai-and-automation/Jira-Integration-Settings).
 
-## Configure and enable a Jira provider
+<h2 noAnchor>Configure and enable a Jira provider</h2>
 
 New providers start **Disabled**, so nothing is ingested until you choose projects.
 
@@ -56,7 +56,7 @@ New providers start **Disabled**, so nothing is ingested until you choose projec
   IrisAgent will not enable a provider with no selected projects, because an empty selection would ingest every project.
 </Warning>
 
-### Routing rules
+<h3 noAnchor>Routing rules</h3>
 
 - A case whose `productId` matches a provider's mapped product IDs goes to that provider.
 - Otherwise, the enabled **Default provider** handles it. At least one enabled provider must stay the default.
@@ -73,7 +73,7 @@ New providers start **Disabled**, so nothing is ingested until you choose projec
   A case with product ID `Payments` uses Payments Jira. Any other product ID uses Support Jira, the default.
 </Accordion>
 
-## Connect a second Jira account
+<h2 noAnchor>Connect a second Jira account</h2>
 
 1. On **Data Sources → Development**, click **Configure Jira providers** on the Atlassian/Jira card.
 2. Select **Add Jira instance** and fill in:
@@ -88,7 +88,7 @@ New providers start **Disabled**, so nothing is ingested until you choose projec
 
 Repeat for more accounts. Each needs a different Provider ID. Then [configure and enable](#configure-and-enable-a-jira-provider) each new provider.
 
-## Ingestion
+<h2 noAnchor>Ingestion</h2>
 
 After you enable and save a provider, the next scheduled run imports issues from its projects. This runs in the background, so issues may not appear right away.
 
@@ -96,7 +96,7 @@ After you enable and save a provider, the next scheduled run imports issues from
 - IrisAgent ingests recent Jira data by default. The lookback window and frequency can be configured for your deployment.
 - API requests respect Atlassian rate limits.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 <AccordionGroup>
   <Accordion title='Error: "Select at least one Jira project before enabling this provider."'>
@@ -116,7 +116,7 @@ After you enable and save a provider, the next scheduled run imports issues from
   </Accordion>
 </AccordionGroup>
 
-## Data governance and security
+<h2 noAnchor>Data governance and security</h2>
 
 - Data is encrypted in transit and at rest.
 - Jira access is limited to the service user's permissions and the projects you select.

@@ -4,7 +4,7 @@ sidebarTitle: "Iris Control"
 description: "Route, scope, check, and log your apps' LLM calls through one OpenAI-compatible endpoint."
 ---
 
-## Overview
+<h2 noAnchor>Overview</h2>
 
 Iris Control sits between your applications and your LLM providers. Your apps call one OpenAI-compatible endpoint, and Iris Control applies your policy to every call:
 
@@ -20,7 +20,7 @@ You can use IrisEvals without routing traffic through Iris Control. See [Integra
   The [Iris Control live demo](https://irisagent.com/iris-control-demo/) runs failover, data scoping, and grounding checks on live models, with no signup.
 </Tip>
 
-## How it works
+<h2 noAnchor>How it works</h2>
 
 1. Your app sends an OpenAI-compatible request. The `model` field names a **use case** (for example `support-answers`), not a model.
 2. Iris Control applies that use case's policy: scoped retrieval, allowed tools, and the model chain.
@@ -28,7 +28,7 @@ You can use IrisEvals without routing traffic through Iris Control. See [Integra
 4. If the use case has grounding checks on, the answer is checked.
 5. The answer comes back in the standard OpenAI format, with headers showing which model answered and what the policy did. The call is written to the call log.
 
-## Integration options
+<h2 noAnchor>Integration options</h2>
 
 Start with the lightest option. You can move down the table later without redoing setup.
 
@@ -38,28 +38,28 @@ Start with the lightest option. You can move down the table later without redoin
 | Log export | A recurring export of your LLM call logs, in the [IrisEvals log format](/autoeval#send-your-call-logs) | No | IrisEvals scores, alerts, pull requests, and model comparisons on your own calls |
 | Endpoint | Your OpenAI-compatible client pointed at Iris Control | Yes | Everything above, plus routing, failover, data scoping, tool limits, and grounding checks |
 
-### Architecture
+<h3 noAnchor>Architecture</h3>
 
 - **Server side only.** Call Iris Control from your backend. There is no client-side SDK, and API keys must never ship in client code.
 - **No SDK to install.** The endpoint option uses your existing OpenAI client library. Log import and sample evals need no code.
 - **Latency.** Log import and sample evals add none. The endpoint option adds one network hop plus any policy steps you turn on. Retrieval and grounding checks add the most, so turn them on per use case.
 - **Deployment.** Hosted, or inside your own VPC when prompts and logs can't leave your environment. Prompts and logs are redacted for PII and secrets before they are stored.
 
-## Quickstart
+<h2 noAnchor>Quickstart</h2>
 
-### Step 1: Get an API key
+<h3 noAnchor>Step 1: Get an API key</h3>
 
 Your Iris Control point of contact provides your API key. Use it from your backend only.
 
-### Step 2: Add your model providers
+<h3 noAnchor>Step 2: Add your model providers</h3>
 
 In the Iris Control dashboard, open **Providers** and add the ones you use: OpenAI, Anthropic, Google Gemini, Azure OpenAI, AWS Bedrock, or a self-hosted OpenAI-compatible model. Provider keys are stored encrypted and never returned by the API.
 
-### Step 3: Create a use case
+<h3 noAnchor>Step 3: Create a use case</h3>
 
 Open **Use cases** and create one per LLM feature, such as `support-answers` or `invoice-agent`. Set its model chain and, as needed, data scoping, tools, and grounding checks. See [Use case policies](#use-case-policies).
 
-### Step 4: Point your client at Iris Control
+<h3 noAnchor>Step 4: Point your client at Iris Control</h3>
 
 In your existing OpenAI client, change the base URL and API key. Set `model` to the use case name.
 
@@ -125,7 +125,7 @@ curl https://api1.irisagent.com/v1/control/chat/completions \
 
 Streaming (`stream: true`), tool calling, and structured outputs work as they do with the OpenAI API.
 
-## Request headers
+<h2 noAnchor>Request headers</h2>
 
 | Header | Required | Description |
 | --- | --- | --- |
@@ -135,7 +135,7 @@ Streaming (`stream: true`), tool calling, and structured outputs work as they do
 | `X-Iris-Workflow` | No | The workflow or agent making the call. Selects the tool allowlist for that workflow. |
 | `X-Iris-Trace-Id` | No | Your own request or trace ID, stored with the call log entry so you can join it to your logs. |
 
-## Response headers
+<h2 noAnchor>Response headers</h2>
 
 | Header | Description |
 | --- | --- |
@@ -145,7 +145,7 @@ Streaming (`stream: true`), tool calling, and structured outputs work as they do
 | `X-Iris-Grounding` | `passed`, `flagged`, `blocked`, or `off`. |
 | `X-Iris-Tools-Removed` | Tools removed from the request or response because the workflow is not allowed to call them. |
 
-## Use case policies
+<h2 noAnchor>Use case policies</h2>
 
 Each use case has one policy. Edit it in the dashboard, or export and import it as YAML.
 
@@ -171,13 +171,13 @@ logging:
   retention_days: 90
 ```
 
-### Models and failover
+<h3 noAnchor>Models and failover</h3>
 
 `models.chain` lists models in order. Iris Control calls the first. On a provider error, a rate limit, or a timeout longer than `attempt_timeout_seconds`, it retries on the next one. Each attempt is logged with its model, outcome, and latency.
 
 To change models, edit the chain. Your app code doesn't change, because it only names the use case.
 
-### Data scoping
+<h3 noAnchor>Data scoping</h3>
 
 When `retrieval.enabled` is on, Iris Control searches your connected knowledge and adds matching passages to the request. Knowledge comes from your [data sources](/data-sources/Zendesk), such as help centers, Confluence, websites, and [uploaded content](/data-sources/Upload-Content).
 
@@ -208,7 +208,7 @@ response = client.chat.completions.create(
 )
 ```
 
-### Tool limits
+<h3 noAnchor>Tool limits</h3>
 
 `tools.workflows` maps each workflow to the tools it may call. For a request with `X-Iris-Workflow`:
 
@@ -217,7 +217,7 @@ response = client.chat.completions.create(
 
 Removals are listed in `X-Iris-Tools-Removed` and in the call log. A request without `X-Iris-Workflow` keeps all its tools.
 
-### Grounding checks
+<h3 noAnchor>Grounding checks</h3>
 
 The grounding check runs after the model answers, against the call's sources (retrieved by Iris Control or sent in `iris.sources`):
 
@@ -232,7 +232,7 @@ The grounding check runs after the model answers, against the call's sources (re
 | `flag` | Answer returned unchanged with `X-Iris-Grounding: flagged`. Use this to review results before blocking. |
 | `block` | Answer replaced with `handoff_message`, with `X-Iris-Grounding: blocked`, so your app can route the user to a person. |
 
-## Grounding check API
+<h2 noAnchor>Grounding check API</h2>
 
 To check answers produced outside Iris Control, call the grounding check directly. Send up to 5 sources per request.
 
@@ -282,7 +282,7 @@ Response:
 | `judge.groundingScore` | 0 to 5. Higher means better supported by the sources. |
 | `judge.unsupportedClaims` | Claims in the answer the sources don't support. |
 
-## Call log
+<h2 noAnchor>Call log</h2>
 
 Every call appears under **Call log** in the dashboard, with:
 
@@ -294,11 +294,11 @@ Every call appears under **Call log** in the dashboard, with:
 
 Filter by use case, tenant, model, or grounding result, and export as CSV. Set retention with `logging.retention_days`, or turn off `logging.store_prompts` to keep only metadata.
 
-## IrisEvals
+<h2 noAnchor>IrisEvals</h2>
 
 IrisEvals drafts evaluation criteria for each use case, scores every call in the call log against them, alerts you when quality drops, and opens verified pull requests in your repo to fix failure patterns. You can also replay the same inputs on other models and compare scores, cost, and latency before changing a model chain. It reads the call log, so it adds nothing to the request path. See [IrisEvals](/autoeval).
 
-## Errors
+<h2 noAnchor>Errors</h2>
 
 Errors use the OpenAI error format.
 

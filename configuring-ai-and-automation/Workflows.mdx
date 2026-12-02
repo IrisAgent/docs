@@ -8,7 +8,7 @@ IrisAgent has two ways to automate work:
 - **Plain-English procedures** for chat, voice, ticket auto-respond, and the Agent Assist copilot sidebar (Suggested and Dynamic Resolution).
 - **Case triggers** (drag and drop) for cases only.
 
-## Create procedures in plain English
+<h2 noAnchor>Create procedures in plain English</h2>
 
 Describe the scenario and the steps, and IrisAgent learns to recognize the scenario and run the steps end to end. These are also called [SmartOps](https://irisagent.com/smart-operating-procedures/).
 
@@ -48,7 +48,7 @@ Older dashboard versions called this area **Custom Answers** or **Customer-Provi
   </Accordion>
 </AccordionGroup>
 
-### Using Custom APIs in plain-English workflows
+<h3 noAnchor>Using Custom APIs in plain-English workflows</h3>
 
 Procedures can call your own APIs mid-conversation to look up live data, such as order status or account tier. When a customer asks something that needs live data, IrisAgent matches the procedure, asks for any missing fields one at a time, calls your API with the collected data and ticket context, and turns the response into a plain-language answer.
 
@@ -56,7 +56,7 @@ First set up the API under [Custom APIs](/data-sources/Custom-API). Any `{{varia
 
 For example, "When a customer asks about the status of their order, collect their order ID and look it up using the Order Status API" maps to your Order Status API, collects `{{orderId}}`, and replies with the result.
 
-### Create Zendesk tickets from a procedure
+<h3 noAnchor>Create Zendesk tickets from a procedure</h3>
 
 The built-in **Create Zendesk ticket** action creates a ticket in your connected Zendesk account from the information the procedure collected. It is available when Zendesk is your active ticketing provider. No Custom API or extra credentials are needed.
 
@@ -100,7 +100,7 @@ To test, start a conversation on a selected channel with your scenario. Check th
   </Accordion>
 </AccordionGroup>
 
-## Create case workflows with drag and drop
+<h2 noAnchor>Create case workflows with drag and drop</h2>
 
 <Note>
   Case triggers apply to **cases (tickets)** only. For chat, voice, ticket auto-respond, and Agent Assist, use procedures.
@@ -125,7 +125,7 @@ Examples:
   Start narrow (one AI category plus one keyword) and review the first few cases before broadening.
 </Tip>
 
-## Enable AI insights as a private note in your ticketing system
+<h2 noAnchor>Enable AI insights as a private note in your ticketing system</h2>
 
 Show IrisAgent's AI insights as a private note on tickets:
 

@@ -8,14 +8,14 @@ Send SMS campaigns to customers who explicitly opted in to texts from your busin
 
 **You need:** IrisAgent administrator access and a CSV of contacts who explicitly opted in.
 
-## How it works
+<h2 noAnchor>How it works</h2>
 
 1. **Get a number** in **Deploy → Text channels**. If you don't have Twilio, [get an IrisAgent-managed number](#get-an-irisagent-managed-number). If you already send texts from Twilio, [connect your existing Twilio number](#connect-your-existing-twilio-number).
 2. **Wait for approval.** No number can send until carriers approve your registration.
 3. **[Prepare a contacts CSV](#prepare-a-contacts-csv)** of opted-in recipients.
 4. **[Create and send a campaign](#create-and-send-a-campaign)** in **Outbound → Text Campaigns**.
 
-## Get an IrisAgent-managed number
+<h2 noAnchor>Get an IrisAgent-managed number</h2>
 
 **Before you start, prepare:**
 
@@ -35,7 +35,7 @@ IrisAgent provisions a dedicated number in a customer-specific Twilio subaccount
 Managed registration must be enabled for your workspace. If you do not see these controls, contact IrisAgent support.
 </Note>
 
-### 1. Register your business
+<h3 noAnchor>1. Register your business</h3>
 
 1. Enter the email that should receive registration updates.
 2. Click **Start / resume registration** and complete the embedded business form with accurate company and tax details.
@@ -43,7 +43,7 @@ Managed registration must be enabled for your workspace. If you do not see these
 
 Use **Start / resume registration** to continue an unfinished form. New submissions can take a few minutes to show up in IrisAgent.
 
-### 2. Register your messaging use case
+<h3 noAnchor>2. Register your messaging use case</h3>
 
 After the brand is approved:
 
@@ -55,7 +55,7 @@ After the brand is approved:
 A **messaging use case** is the Twilio A2P registration for your Messaging Service. An **Outbound campaign** in IrisAgent is one message sent to one CSV audience. Creating an Outbound campaign does not create or approve a carrier registration.
 </Note>
 
-### 3. Wait for number activation
+<h3 noAnchor>3. Wait for number activation</h3>
 
 After campaign approval, the number must be registered to that campaign. The sender becomes **Active** only when the business, use case and number are all approved.
 
@@ -85,7 +85,7 @@ Click **Refresh status** for the latest state. The page also refreshes about eve
 Buying a number, an approved Business Profile or Brand, or Twilio Compliance Embeddable access does not by itself authorize outbound SMS. The brand, campaign and number all need approval. Mock or demo approvals do not authorize real messages.
 </Warning>
 
-## Connect your existing Twilio number
+<h2 noAnchor>Connect your existing Twilio number</h2>
 
 **You need, in the Twilio account or subaccount that owns the number:**
 
@@ -101,7 +101,7 @@ For your own Twilio number, IrisAgent checks the credentials, SMS capability, Me
 
 The number, Messaging Service and API key must all belong to the account or subaccount whose Account SID you enter. Parent-account credentials cannot reach subaccount resources, and the reverse.
 
-### 1. Gather Twilio details
+<h3 noAnchor>1. Gather Twilio details</h3>
 
 In the Twilio Console, in the account that owns the number:
 
@@ -114,7 +114,7 @@ In the Twilio Console, in the account that owns the number:
 An approved Business Profile or Brand does not register a number for sending. For a US local 10DLC number, open the Messaging Service's **Compliance → 10DLC** tab and make sure it is linked to an approved A2P campaign that covers your messages. If you see **Start 10DLC A2P campaign registration**, the service is not registered. For toll-free and other sender types, complete the verification shown under **Compliance**.
 </Warning>
 
-### 2. Create a restricted API key
+<h3 noAnchor>2. Create a restricted API key</h3>
 
 1. In the same account, open **Settings → API keys and tokens**.
 2. Create a restricted key ([Twilio guide](https://www.twilio.com/docs/iam/api-keys/restricted-api-keys)) with only the permissions to read the number, the Messaging Service and its sender pool, and to create outbound messages.
@@ -124,7 +124,7 @@ An approved Business Profile or Brand does not register a number for sending. Fo
 Twilio shows the secret only once. Store it securely and never send it by email or chat. IrisAgent stores it encrypted, and you can revoke the key in Twilio at any time.
 </Warning>
 
-### 3. Connect in IrisAgent
+<h3 noAnchor>3. Connect in IrisAgent</h3>
 
 1. Open **Deploy → Text channels**.
 2. Under **Use your Twilio number**, click **Connect Twilio**.
@@ -133,7 +133,7 @@ Twilio shows the secret only once. Store it securely and never send it by email 
 
 A successful connection confirms access, SMS capability and sender-pool membership. It does not confirm A2P campaign approval or that your approved use case covers your IrisAgent campaigns.
 
-## Prepare a contacts CSV
+<h2 noAnchor>Prepare a contacts CSV</h2>
 
 ```csv
 phone_number,first_name
@@ -151,7 +151,7 @@ phone_number,first_name
 Upload only people who explicitly agreed to receive texts from your business. A purchase, support contact or known phone number is not consent. Keep your own consent records and honor opt-outs.
 </Warning>
 
-## Create and send a campaign
+<h2 noAnchor>Create and send a campaign</h2>
 
 1. Open **Outbound → Text Campaigns** and click **Create campaign**.
 2. Enter a **Campaign name** (visible only to your team) and the **Message**.
@@ -166,7 +166,7 @@ For managed numbers, IrisAgent rechecks registration before sending and blocks t
 
 A sent message is not proof of delivery. Twilio can report a carrier failure later. The campaign page shows reported errors with the recipient, a description and a Twilio error-code link when available.
 
-### Personalize and format messages
+<h3 noAnchor>Personalize and format messages</h3>
 
 Use `{{first_name}}` to insert the recipient's first name:
 
@@ -178,7 +178,7 @@ The preview fills in a sample name. Check contacts without a first name before s
 
 The editor shows an estimated SMS segment count. Longer messages and non-GSM characters can use more segments and cost more. Include sender identification and opt-out language such as `Reply STOP to opt out`. You are responsible for meeting carrier and legal requirements.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 <AccordionGroup>
   <Accordion title="I have a number but cannot send">

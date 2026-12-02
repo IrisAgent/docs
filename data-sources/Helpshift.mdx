@@ -7,7 +7,7 @@ IrisAgent connects to Helpshift with an API key your Helpshift admin creates. Yo
 
 IrisAgent then ingests your Helpshift issues, messages, tags and custom issue fields for agent assist, AI tagging and routing, trending incident detection, AutoQA and AutoKB.
 
-## 1. Create an API key in Helpshift
+<h2 noAnchor>1. Create an API key in Helpshift</h2>
 
 You need the Helpshift **Admin** role.
 
@@ -20,20 +20,20 @@ You need the Helpshift **Admin** role.
 
 The key belongs only to IrisAgent, separate from your other integrations. You can change its permissions or delete it on the same page.
 
-## 2. Share it with IrisAgent
+<h2 noAnchor>2. Share it with IrisAgent</h2>
 
 1. Sign in to the [IrisAgent dashboard](https://web.irisagent.com/) with Google, Microsoft or Okta SSO.
 2. Send the IrisAgent team your **Helpshift domain** (the `<domain>` in `<domain>.helpshift.com`) and the **API key**. IrisAgent validates the key and starts ingesting your issues.
 
 To connect other platforms later, such as Jira, Confluence or Salesforce, open **Data Sources** in the left navigation.
 
-## Knowledge sources
+<h2 noAnchor>Knowledge sources</h2>
 
 - **Helpshift FAQs:** ingested automatically through the same connection.
 - **Public help center or website:** add the URL under **Data Sources → Website**. See [Public Websites](/data-sources/Public-Websites).
 - **Other sources:** Confluence, uploaded documents and [custom knowledge APIs](/data-sources/Custom-API).
 
-## Agent copilot in Helpshift
+<h2 noAnchor>Agent copilot in Helpshift</h2>
 
 Helpshift has no app framework for its agent dashboard, so IrisAgent delivers the copilot through:
 
@@ -41,7 +41,7 @@ Helpshift has no app framework for its agent dashboard, so IrisAgent delivers th
 - **Write-back** (Read & Write key): adds suggested tags and custom issue field values to the issue.
 - **IrisAgent dashboard:** triage analytics, trending incident alerts, AutoQA reviews and AutoKB drafts.
 
-## Real-time updates (optional)
+<h2 noAnchor>Real-time updates (optional)</h2>
 
 By default IrisAgent polls the Helpshift API at regular intervals. For faster updates, your admin can add a webhook under **Settings > APIs > Partners webhooks**, pointing at the endpoint the IrisAgent team provides.
 

@@ -6,7 +6,7 @@ description: "What grounding means, which sources IrisAgent checks, and when it 
 
 A grounded answer is built only from knowledge connected to your account (articles, tickets, procedures, and other indexed sources) and cites those sources. If IrisAgent cannot find support for an answer, it declines or asks a clarifying question instead of guessing.
 
-## How grounding works
+<h2 noAnchor>How grounding works</h2>
 
 For each question, IrisAgent:
 
@@ -16,7 +16,7 @@ For each question, IrisAgent:
 
 This loop (retrieve, generate from sources, refuse when support is missing) is how IrisAgent reaches validated answer accuracy above 95% on its accuracy evals.
 
-## Sources IrisAgent checks
+<h2 noAnchor>Sources IrisAgent checks</h2>
 
 | Source type | Examples | Docs |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ This loop (retrieve, generate from sources, refuse when support is missing) is h
 
 IrisAgent uses only content indexed for your account, never another customer's data. If you segment by product, retrieval is limited to that product's knowledge. See [Product Segmentation](/configuring-ai-and-automation/Product-Segmentation).
 
-## When IrisAgent refuses
+<h2 noAnchor>When IrisAgent refuses</h2>
 
 1. **No matching source.** Nothing indexed supports a confident answer, so IrisAgent does not invent policy, pricing, or product behavior.
 2. **Out of scope.** The question is about something your sources do not cover, such as a product line you have not indexed.
@@ -36,7 +36,7 @@ IrisAgent uses only content indexed for your account, never another customer's d
 
 A clean handoff to a human is better than a confident wrong answer.
 
-## Check grounding after delivery
+<h2 noAnchor>Check grounding after delivery</h2>
 
 In [Support Analyst](/support-analyst), ask it to check the grounding of the AI answer for a case or chat ID. It grades:
 
@@ -45,11 +45,11 @@ In [Support Analyst](/support-analyst), ask it to check the grounding of the AI 
 
 Failures are labeled as hallucination, wrong article, incomplete answer, or knowledge-base gap, so you know whether to fix the model, retrieval, or the KB.
 
-## Check grounding before a change goes live
+<h2 noAnchor>Check grounding before a change goes live</h2>
 
 [Evals](/configuring-ai-and-automation/Evals) replay saved customer conversations against your agent and check that every claim in every reply is backed by a cited source. Unsupported claims are highlighted in the transcript. Run them after content or procedure changes, or on a procedure before you save it.
 
-## Related settings
+<h2 noAnchor>Related settings</h2>
 
 - Tone and phrasing: [AI Response Style](/configuring-ai-and-automation/AI-Response-Style)
 - Map customer phrasing to KB terms: [Search Term Rewrites](/configuring-ai-and-automation/Search-Term-Rewrites)

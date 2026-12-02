@@ -12,13 +12,13 @@ Example questions:
 - "Summarize ticket 48213 and tell me whether the AI's answer was correct."
 - "Give me this week's support briefing."
 
-## Requirements
+<h2 noAnchor>Requirements</h2>
 
 - An IrisAgent account with a connected ticketing system. MCP is on for every account.
 - An MCP client that supports remote servers over Streamable HTTP and MCP sign-in. Each person signs in with their own IrisAgent login.
 - Server URL: `https://mcp.irisagent.com/mcp`. The same URL and steps are on **Deploy > AI Assistants (MCP)** in the portal.
 
-## Connect your assistant
+<h2 noAnchor>Connect your assistant</h2>
 
 <Tabs>
   <Tab title="Claude">
@@ -56,7 +56,7 @@ If the sign-in page says **Connect an unverified app**, IrisAgent can't confirm 
 
 To disconnect, remove the connector in your assistant, or click **Disconnect** under **Connected assistants** on **Deploy > AI Assistants (MCP)**. Admins can disconnect anyone there.
 
-## API key for custom agents
+<h2 noAnchor>API key for custom agents</h2>
 
 Use an API key only for your own agents or scripts that can't sign in. Only admins can manage it.
 
@@ -68,7 +68,7 @@ Use an API key only for your own agents or scripts that can't sign in. Only admi
   Generating or regenerating a key (including the first one) disconnects every assistant connected with sign-in across your organization. Regenerating also revokes the current key immediately. Warn your team first.
 </Warning>
 
-## Tools
+<h2 noAnchor>Tools</h2>
 
 All three tools are read-only. The assistant picks one based on your question.
 
@@ -83,7 +83,7 @@ All three tools are read-only. The assistant picks one based on your question.
 - **Dates**: relative dates use UTC unless `timezone` is passed (for example `America/Los_Angeles`).
 - **Progress**: clients that support MCP progress notifications see updates like "Searching tickets".
 
-## Security and data
+<h2 noAnchor>Security and data</h2>
 
 - **Read only.** Assistants can search, count, summarize, audit, and draft articles or procedures for review. Nothing is published or changed in IrisAgent or your ticketing system.
 - **Scoped to your organization.** An assistant can never see another organization's data.
@@ -92,11 +92,11 @@ All three tools are read-only. The assistant picks one based on your question.
 - **Data goes to your assistant's provider.** Answers, including quoted ticket text, are sent to that provider (for example Anthropic for Claude or Anysphere for Cursor) under your agreement with them.
 - **Audited.** Every MCP question is logged with your Support Analyst activity.
 
-## Limits
+<h2 noAnchor>Limits</h2>
 
 Each organization can ask up to 20 questions per minute, with up to 4 running at once. A complex question can take up to two minutes.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 | Symptom | Fix |
 |---|---|

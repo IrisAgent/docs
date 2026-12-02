@@ -9,13 +9,13 @@ Use the IrisAgent API to add AI answers and search to your own app, and to send 
   View the OpenAPI specification file
 </Card>
 
-## Base URL
+<h2 noAnchor>Base URL</h2>
 
 ```
 https://api1.irisagent.com
 ```
 
-## Authentication
+<h2 noAnchor>Authentication</h2>
 
 Send your API key as a Bearer token on every request:
 
@@ -27,29 +27,29 @@ Your key is the **Business ID** under **Deploy → API Keys** in the IrisAgent d
 
 Keep the key secret. Call the API from your backend, not from browser or mobile code. If the key is exposed, regenerate it on the API Keys page.
 
-## Endpoints
+<h2 noAnchor>Endpoints</h2>
 
 **Ask and answer**
 
-- `POST /v1/irisgpt/ask`: grounded answer to a customer or agent question
-- `POST /v1/summary`: summary
-- `POST /v1/feedback`: record feedback on an answer
+- [`POST /v1/irisgpt/ask`](/api-reference/get-ai-answer-to-any-query): grounded answer to a customer or agent question
+- [`POST /v1/summary`](/api-reference/get-summary): summary
+- [`POST /v1/feedback`](/api-reference/send-user-feedback): record feedback on an answer
 
 **Classify**
 
-- `POST /v1/tag`: AI tag for a ticket
-- `POST /v1/sentiment`: sentiment for a ticket
+- [`POST /v1/tag`](/api-reference/get-ai-powered-tag): AI tag for a ticket
+- [`POST /v1/sentiment`](/api-reference/get-sentiment): sentiment for a ticket
 
 **Ingest and search**
 
-- `POST /v1/articles` uploads articles; `DELETE /v1/articles` removes them
-- `POST /v1/cases`: upload support cases
-- `POST /v1/incidents`: upload incidents
-- `POST /v1/search/cases`: search cases
-- `GET /v1/community/search/articles`: search articles
+- [`POST /v1/articles`](/api-reference/upload-articles) uploads articles; [`DELETE /v1/articles`](/api-reference/delete-articles) removes them
+- [`POST /v1/cases`](/api-reference/upload-support-cases): upload support cases
+- [`POST /v1/incidents`](/api-reference/upload-incidents): upload incidents
+- [`POST /v1/search/cases`](/api-reference/search-cases): search cases
+- [`GET /v1/community/search/articles`](/api-reference/search-articles): search articles
 
 Request and response schemas are on each endpoint's reference page.
 
-## API or integration?
+<h2 noAnchor>API or integration?</h2>
 
 Use the API when your content or workflow lives in a system IrisAgent doesn't integrate with, or when you embed IrisAgent in your own product. If your content is already in a supported platform, a native integration is less work and syncs automatically. See [Ticketing System KB](/data-sources/Ticketing-Provider-KB), [Public Websites](/data-sources/Public-Websites), and [Custom API](/data-sources/Custom-API).

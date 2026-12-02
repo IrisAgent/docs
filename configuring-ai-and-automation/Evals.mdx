@@ -18,7 +18,7 @@ Evals never run actions, never create tickets, and never contact anyone. They do
   Evals test your support AI agent. To score past conversations against quality rules, see [AutoQA](/configuring-ai-and-automation/AutoQA). To test the LLM calls your own apps make, see [IrisEvals](/autoeval).
 </Note>
 
-## Create an eval
+<h2 noAnchor>Create an eval</h2>
 
 Open **[Quality → Evals](https://web.irisagent.com/quality/evals)** and click **New eval**. Fill in:
 
@@ -36,7 +36,7 @@ Click **Save**, or **Save and run** to run it right away.
   Describe the outcome, not exact wording. *"Explains how to start a return and the time limit"* holds up across model and content changes. *"Says 'You can return items within 30 days'"* breaks on the first rephrase.
 </Tip>
 
-### Turn a real conversation into an eval
+<h3 noAnchor>Turn a real conversation into an eval</h3>
 
 The fastest way to build evals is from conversations your agent already had.
 
@@ -47,7 +47,7 @@ The fastest way to build evals is from conversations your agent already had.
 
 The success check is based on what the customer needed, not on what the agent said, so a draft from a wrong answer still tests for the right one.
 
-### Import evals from a CSV file
+<h3 noAnchor>Import evals from a CSV file</h3>
 
 1. Click **Import CSV** to see the expected format and download a template.
 2. Put one customer message per row in the first column. A header row such as `first_message` is optional, and other columns are ignored.
@@ -56,7 +56,7 @@ The success check is based on what the customer needed, not on what the agent sa
 
 Each row becomes a one question eval. IrisAgent drafts a name and success check for each row, so check them before you run. A file can hold up to 50 rows.
 
-## Run evals
+<h2 noAnchor>Run evals</h2>
 
 - **Run one eval:** click the run button on its row, or **Run again** in its results.
 - **Run several:** select them and click **Run selected**.
@@ -65,7 +65,7 @@ Runs happen in the background, and results appear as each eval finishes. You can
 
 Each run uses your default chatbot configuration, its answer guidelines, and your enabled procedures and knowledge, just like a live chat.
 
-## Read the results
+<h2 noAnchor>Read the results</h2>
 
 The **Evals** list shows each eval's latest result:
 
@@ -86,13 +86,13 @@ Click an eval's name to see its last run:
 - **Skipped actions:** if a procedure reached the point where a live chat would run its action (such as a refund or order lookup), the reply shows **Action skipped in this eval**. The judge knows the action didn't run.
 - **Handoffs:** a reply that would have handed off shows **Would have handed off to a human**.
 
-### How grounding is checked
+<h3 noAnchor>How grounding is checked</h3>
 
 For each reply, the judge compares every factual claim with the text of the articles the reply cited and the procedure it matched. A claim passes only if one of those sources states it or clearly implies it. Asking a question, acknowledging the customer, or saying that the agent started a skipped action are not claims.
 
 See [Understanding grounded answers](/configuring-ai-and-automation/Understanding-Grounded-Answers) for how IrisAgent grounds answers in the first place.
 
-## Test a procedure change before you save it
+<h2 noAnchor>Test a procedure change before you save it</h2>
 
 When you edit a procedure, the **Test your changes** panel has a **Run your evals** section.
 
@@ -111,12 +111,12 @@ If you edit the procedure again, the results are marked out of date until you ru
 
 **Live** is each eval's latest live result. If your live agent changed since then, run the evals on live first for an accurate comparison.
 
-## Edit and delete evals
+<h2 noAnchor>Edit and delete evals</h2>
 
 - **Edit:** click the edit button on the row, or **Edit** in the results. Saving clears the eval's old results, since they no longer describe it.
 - **Delete:** click the delete button on the row. The eval and its results are removed.
 
-## Limits and credits
+<h2 noAnchor>Limits and credits</h2>
 
 | Limit | Value |
 |---|---|
@@ -131,7 +131,7 @@ On the free plan, each agent reply in an eval uses 1 credit, the same as a test 
 
 Only admins can create, edit, delete, import, and run evals. Everyone with dashboard access can view them and their results.
 
-## FAQ
+<h2 noAnchor>FAQ</h2>
 
 <AccordionGroup>
   <Accordion title="Do evals change anything for my customers?">
@@ -151,7 +151,7 @@ Only admins can create, edit, delete, import, and run evals. Everyone with dashb
   </Accordion>
 </AccordionGroup>
 
-## Related
+<h2 noAnchor>Related</h2>
 
 - [Revise chatbot answers](/configuring-ai-and-automation/Revise-Chatbot-Answers)
 - [Understanding grounded answers](/configuring-ai-and-automation/Understanding-Grounded-Answers)

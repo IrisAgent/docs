@@ -10,7 +10,7 @@ IrisAgent Private runs in your own cloud account (AWS, Azure, or GCP), inside yo
   No customer conversation data leaves your VPC, and there are no calls to public model APIs. Inference, embeddings, retrieval, and logging all run inside the boundary. Connections to your ticketing, CRM, and knowledge systems stay on your network or use private networking (private link, peering, or service endpoints), never the public internet.
 </Note>
 
-## Components
+<h2 noAnchor>Components</h2>
 
 All of these run inside your VPC or tenant:
 
@@ -24,7 +24,7 @@ All of these run inside your VPC or tenant:
 | Object storage | Documents, attachments, model artifacts |
 | Logging and audit store | The full audit trail, in your account |
 
-## Deployment flow
+<h2 noAnchor>Deployment flow</h2>
 
 <Steps>
   <Step title="Provision in your tenant">
@@ -44,13 +44,13 @@ All of these run inside your VPC or tenant:
   </Step>
 </Steps>
 
-## Keys and encryption
+<h2 noAnchor>Keys and encryption</h2>
 
 - **Customer-managed keys (KMS).** You hold and rotate the encryption keys. IrisAgent never has access to them.
 - **TLS in transit** between channels, services, and datastores.
 - **Encryption at rest** with your keys for the database, vector store, object storage, and audit store.
 
-## Data flow: zero egress
+<h2 noAnchor>Data flow: zero egress</h2>
 
 Every component is inside the boundary. The public internet and third-party model APIs are outside it, with no connection.
 
@@ -99,7 +99,7 @@ flowchart TD
   VPC -. "no connection (blocked)" .-x External
 ```
 
-## Next steps
+<h2 noAnchor>Next steps</h2>
 
 - Own data center or air-gapped enclave: [Reference Architecture: On-Premise and Air-Gapped](/security-and-compliance/Reference-Architecture-On-Prem-Air-Gapped)
 - Deployment mode comparison: [IrisAgent Private: Deployment Overview](/security-and-compliance/Private-Deployment-Overview)

@@ -12,7 +12,7 @@ You set up two things:
 
 **Before you start:** connect Zendesk, Freshdesk, or Salesforce. Other helpdesks do not support changing the ticket status from a trigger.
 
-## Step 1: Recognize tickets that need no action
+<h2 noAnchor>Step 1: Recognize tickets that need no action</h2>
 
 1. Go to **Automate → Procedures** on the [IrisAgent dashboard](https://web.irisagent.com/automation/categories) and click **Create New Procedure / Q&A**.
 2. Name it `No action needed`.
@@ -32,7 +32,7 @@ You set up two things:
   Procedures in the same Topic group share the **Include ticket comments** setting. A separate group keeps your other Topics unchanged.
 </Tip>
 
-## Step 2: Test before closing anything
+<h2 noAnchor>Step 2: Test before closing anything</h2>
 
 Start with a trigger that only adds a tag, so you can check which tickets would be closed.
 
@@ -43,7 +43,7 @@ Start with a trigger that only adds a tag, so you can check which tickets would 
 
 Review the tagged tickets for a few days. If a ticket should have stayed open, make the procedure's **Scenario** more specific.
 
-## Step 3: Close the tickets
+<h2 noAnchor>Step 3: Close the tickets</h2>
 
 1. Open the trigger you created.
 2. Add the **Change case status** action and choose the status to set:
@@ -62,13 +62,13 @@ The **Trigger Activity** panel shows how many tickets had their status updated.
   Changing the status can start automations in your helpdesk, such as satisfaction surveys. Check them before you turn this on.
 </Warning>
 
-## What to expect
+<h2 noAnchor>What to expect</h2>
 
 - **Recent tickets only.** Case triggers run on recently created tickets. A customer who replies "Thank you" to an older ticket reopens it, and the trigger does not close it.
 - **Once per ticket.** A trigger changes a ticket's status one time. If the customer reopens the ticket after that, it stays open for your team.
 - **Not instant.** IrisAgent reads the new reply and updates the Topic before the trigger runs, so the ticket can stay open for a while first.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 <AccordionGroup>
   <Accordion title="A ticket was not closed">
@@ -79,7 +79,7 @@ The **Trigger Activity** panel shows how many tickets had their status updated.
   </Accordion>
 </AccordionGroup>
 
-## Related
+<h2 noAnchor>Related</h2>
 
 - [Case Triggers](/deploying-irisagent/Tickets)
 - [AI ticket tagging](/configuring-ai-and-automation/Ticket-Tagging)

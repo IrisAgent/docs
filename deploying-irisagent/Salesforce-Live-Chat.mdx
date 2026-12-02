@@ -6,7 +6,7 @@ description: "Hand off IrisGPT website chats to agents in Salesforce Messaging w
 
 IrisGPT answers first and hands the chat to a human when needed. The customer stays in the IrisGPT widget, and the agent replies from Salesforce Service Cloud.
 
-## Before you begin
+<h2 noAnchor>Before you begin</h2>
 
 - Salesforce Service Cloud with **Enhanced Chat** (formerly Messaging for In-App and Web) and the required Digital Engagement entitlements
 - Salesforce admin access
@@ -15,7 +15,7 @@ IrisGPT answers first and hands the chat to a human when needed. The customer st
 
 This uses a Salesforce **Enhanced Chat Custom Client deployment**. Salesforce's standard chat widget is not shown.
 
-## 1. Prepare Salesforce routing
+<h2 noAnchor>1. Prepare Salesforce routing</h2>
 
 Skip to [step 2](#2-create-a-custom-client-deployment) if Enhanced Chat sessions already route to your agents. Otherwise, in Salesforce Setup:
 
@@ -28,7 +28,7 @@ Skip to [step 2](#2-create-a-custom-client-deployment) if Enhanced Chat sessions
 
 Full guide: [Prepare a Salesforce Org for Enhanced Chat](https://help.salesforce.com/s/articleView?id=sf.miaw_prepare_org_1.htm&type=5).
 
-## 2. Create a custom client deployment
+<h2 noAnchor>2. Create a custom client deployment</h2>
 
 1. In Setup, open **Messaging Settings** and create or open an **Enhanced Chat** channel.
 2. Select the Omni-Channel flow and fallback queue for IrisGPT handoffs.
@@ -49,7 +49,7 @@ Allow up to 10 minutes after publishing for Salesforce to make the deployment av
 
 Salesforce reference: [Configure a Custom Client Deployment for Enhanced Chat](https://help.salesforce.com/s/articleView?id=sf.miaw_deployment_custom.htm&type=5).
 
-## 3. Connect the deployment in IrisAgent
+<h2 noAnchor>3. Connect the deployment in IrisAgent</h2>
 
 1. In the [IrisAgent dashboard](https://web.irisagent.com/), go to **Deploy** → **Chat channels**.
 2. On the **Salesforce Messaging** card, click **Configure**.
@@ -84,7 +84,7 @@ These settings apply to all your IrisGPT website chatbot configurations, includi
 **Connected** only means the values are saved. It does not confirm the deployment is published or is a Custom Client. Run the test in step 5.
 </Note>
 
-## 4. Turn on live chat handoff
+<h2 noAnchor>4. Turn on live chat handoff</h2>
 
 1. Go to **AI Products** → **Chatbot** and click **Configure and deploy**.
 2. Open the chatbot configuration your website uses.
@@ -92,7 +92,7 @@ These settings apply to all your IrisGPT website chatbot configurations, includi
 
 The `data-token` in your website's embed snippet must belong to this configuration. See [Chatbot on Website](/deploying-irisagent/Chatbot-on-Website).
 
-## 5. Test the handoff
+<h2 noAnchor>5. Test the handoff</h2>
 
 1. Have an agent open the Service Console and set the Omni-Channel presence used by the queue.
 2. On your website, ask IrisGPT for a human.
@@ -103,7 +103,7 @@ The `data-token` in your website's embed snippet must belong to this configurati
 
 Handoff supports text only. File and image attachments are not available.
 
-## 6. Optional: Send pre-chat answers to your Omni-Channel flow
+<h2 noAnchor>6. Optional: Send pre-chat answers to your Omni-Channel flow</h2>
 
 Because IrisGPT uses a Custom Client deployment, Salesforce's own pre-chat form is not shown. Instead, an IrisGPT procedure asks your pre-chat questions before the handoff, and IrisAgent passes the answers to your Omni-Channel flow as routing attributes. Your flow can then branch on them exactly as it would on native pre-chat values, for example routing on an **I am a** answer.
 
@@ -183,7 +183,7 @@ Open each step in order.
   </Accordion>
 </AccordionGroup>
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 <AccordionGroup>
   <Accordion title='"No agents are available"'>

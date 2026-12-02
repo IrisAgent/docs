@@ -10,7 +10,7 @@ If your support runs on an Outlook mailbox, IrisAgent turns it into a helpdesk. 
 Email tickets need an Outlook mailbox connected as your ticketing system. See [Connect Outlook](/outlook). To email a chat customer from a verified domain instead, see [Email replies](/helpdesk/Email).
 </Note>
 
-## How emails become tickets
+<h2 noAnchor>How emails become tickets</h2>
 
 - A **new email** in the mailbox starts a ticket. Its subject is the ticket's subject, and the sender is the customer.
 - **Replies** in the same email conversation, from the customer or from your team in Outlook, are added to that ticket.
@@ -32,7 +32,7 @@ After that, IrisAgent keeps the status current:
 
 Status, owner, priority, tags, and [ticket fields](/helpdesk/Ticket-Fields) belong to IrisAgent. Changing an email in Outlook (for example its categories) does not change them on an existing ticket.
 
-## Read an email ticket
+<h2 noAnchor>Read an email ticket</h2>
 
 The thread shows each email, oldest first, with a separator for each day:
 
@@ -40,7 +40,7 @@ The thread shows each email, oldest first, with a separator for each day:
 - A reply sent from IrisAgent shows **Email · Sent from IrisAgent** until IrisAgent reads its copy back from the mailbox's **Sent Items**.
 - Internal notes show who added them and when. Customers never see notes.
 
-### Attachments
+<h3 noAnchor>Attachments</h3>
 
 Files attached to an email are listed under it, with their size. Images embedded in the email body, such as a logo in a signature, show as **Inline image**. Click a file to download it.
 
@@ -52,7 +52,7 @@ Files attached to an email are listed under it, with their size. Images embedded
 
 Every email ticket has an **Open in Outlook** link under **Conversation info** in the Details panel.
 
-## Reply to an email
+<h2 noAnchor>Reply to an email</h2>
 
 1. Open the ticket and select the **Email** tab in the composer.
 2. **To** is the customer, and **Subject** is the original subject with "Re:".
@@ -65,17 +65,17 @@ The reply is sent from your Outlook mailbox as a reply on the customer's email t
 
 To write a note your team can see but the customer can't, use the **Note** tab.
 
-## Start a new email ticket
+<h2 noAnchor>Start a new email ticket</h2>
 
 Click **New ticket** in the top bar, choose **Email**, and fill in **To**, **CC** (optional), **Subject**, and the message. IrisAgent sends the email from your Outlook mailbox and opens a ticket for it, assigned to you (or, with round robin on, to the next agent if you choose) and set to **Pending**. When the customer replies, the reply joins that ticket. See [Start a new ticket](/helpdesk/Conversations-Inbox#start-a-new-ticket).
 
 If IrisAgent sent the email but could not save the ticket yet, you see "Email sent. The conversation appears here after the next mailbox sync."
 
-## AI drafts and automatic replies
+<h2 noAnchor>AI drafts and automatic replies</h2>
 
 IrisAgent can write a reply for each new customer email using your knowledge base and past tickets. Drafts appear in the composer (and in the Outlook **Drafts** folder if you choose that delivery), or replies can be sent automatically. Set this up with case triggers. See [Outlook AI email replies](/deploying-irisagent/Outlook).
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 <AccordionGroup>
   <Accordion title="&quot;Outlook is not connected.&quot;">

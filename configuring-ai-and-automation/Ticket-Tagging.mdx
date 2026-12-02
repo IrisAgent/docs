@@ -6,13 +6,13 @@ description: "Classify tickets automatically with AI and optionally write tags o
 
 <iframe width="560" height="315" src="https://player.vimeo.com/video/1112470128" title="IrisAgent automation for tagging and workflows" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen style={{ width:"100%",borderRadius:"0.5rem" }} />
 
-## Ways to classify tickets
+<h2 noAnchor>Ways to classify tickets</h2>
 
 - **Fully automated (on by default):** IrisAgent predicts tags from your ticket history and trends. Results appear as Topics on the [dashboard](https://web.irisagent.com/overview). No setup needed.
 - **Existing rule-based tags:** your regex or rule-based tags keep working as configured.
 - **Procedure-based AI classification:** you create a procedure for each value to classify. This runs alongside rule-based tags.
 
-## Set up procedure-based classification
+<h2 noAnchor>Set up procedure-based classification</h2>
 
 Create one procedure per value. For example, `EMR` in the `Module` group and `ePrescribe` in the `Component` group.
 
@@ -31,7 +31,7 @@ Notes:
 - Procedure filters (product, channel, chatbot, and so on) still decide which tickets are eligible.
 - Tagging does not change the procedure's Action.
 
-## Classification groups
+<h2 noAnchor>Classification groups</h2>
 
 Procedures in the same group are alternatives for one field. IrisAgent checks groups in parallel and picks at most one procedure per group.
 
@@ -43,7 +43,7 @@ Procedures in the same group are alternatives for one field. IrisAgent checks gr
 
 So a ticket can get one Module, one Component, and one Issue Type at once. Procedures with no group are classified on their own.
 
-## Write to tags or custom fields
+<h2 noAnchor>Write to tags or custom fields</h2>
 
 This is set on each procedure, not on the Settings page.
 

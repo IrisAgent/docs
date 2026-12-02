@@ -7,7 +7,7 @@ Support Analyst is an AI analyst for your ticket data. Ask a question in plain E
 
 It uses the ticket data IrisAgent already ingests from Zendesk, Salesforce, Intercom, Freshworks, HubSpot or Jira Service Desk. No extra setup is needed.
 
-## How it works
+<h2 noAnchor>How it works</h2>
 
 1. Ask a question in the Support Analyst chat.
 2. Support Analyst searches, aggregates and reads your ticket data.
@@ -21,7 +21,7 @@ Ask follow-ups in the same conversation. It keeps context, so you can drill from
 
 Conversation memory lasts 24 hours per session.
 
-## What you can ask
+<h2 noAnchor>What you can ask</h2>
 
 | Capability | What it does | Example |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ Conversation memory lasts 24 hours per session.
   - Agent filters match display name, email or a full-name email alias. A partial name works only if it matches exactly one agent.
 </Accordion>
 
-### Answer grounding QA
+<h3 noAnchor>Answer grounding QA</h3>
 
 Ask "check the grounding of the AI answer for case 12345", or use the **Validate grounding** skill. Provide exactly one of: a case number, a source case ID or a chat ID. It works for case answers and chat answers.
 
@@ -61,17 +61,17 @@ It returns **correct** or **defect**, and for a defect, the type:
 
 This is an on-demand check. An always-on audit of every AI answer is on the roadmap.
 
-### Voice and other languages
+<h3 noAnchor>Voice and other languages</h3>
 
 Submit an audio transcript with your query and Support Analyst uses it as primary context. Non-English transcripts and ticket text are translated before analysis, so you can search and run QA across languages from one English interface.
 
-## Where to use it
+<h2 noAnchor>Where to use it</h2>
 
 - **IrisAgent dashboard:** the Support Analyst chat.
 - **API:** `POST /v1/ticket/query`, for Slack bots, internal dashboards or scheduled reports. See the [API reference](https://docs.irisagent.com/api-reference/introduction).
 - **Audio API:** `POST /v1/ticket/query/audio` for voice transcripts.
 
-## Data sources
+<h2 noAnchor>Data sources</h2>
 
 The more sources you connect, the more it can answer:
 
@@ -79,14 +79,14 @@ The more sources you connect, the more it can answer:
 - **Knowledge bases:** [Confluence](/data-sources/Confluence), [Public websites](/data-sources/Public-Websites), [Uploaded content](/data-sources/Upload-Content)
 - **CRM:** [Salesforce CRM](/data-sources/SalesforceCRM)
 
-## Security and privacy
+<h2 noAnchor>Security and privacy</h2>
 
 - Queries are scoped to your account. Support Analyst never returns other customers' data.
 - IrisAgent is SOC 2 Type II certified and GDPR compliant.
 - Data is encrypted at rest and in transit.
 - Conversation history is kept for 24 hours per session and is not used for cross-customer model training.
 
-## FAQ
+<h2 noAnchor>FAQ</h2>
 
 **Do I need to set anything up?**
 No. Once IrisAgent has ingested your tickets, Support Analyst is ready.

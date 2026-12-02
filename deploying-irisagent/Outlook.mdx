@@ -8,7 +8,7 @@ IrisAgent can answer customer emails in your Outlook mailbox using your knowledg
 
 **Before you start:** [connect your mailbox](/outlook) and sign in to IrisAgent as an admin.
 
-## Turn on AI replies
+<h2 noAnchor>Turn on AI replies</h2>
 
 1. Go to **Automate → Case Triggers**.
 2. On the **AI Email Replies** card, set **Delivery method** to **Save as Outlook draft**.
@@ -22,7 +22,7 @@ When you trust the answers, switch **Delivery method** to **Send automatically**
 If **Save as Outlook draft** is unavailable, your mailbox was connected the older way. Ask an admin to [reconnect it once](/outlook#switch-an-existing-connection-to-app-access).
 </Note>
 
-## Reply only to some emails
+<h2 noAnchor>Reply only to some emails</h2>
 
 To limit AI replies to certain emails, such as one subject line or topic:
 
@@ -41,7 +41,7 @@ To limit AI replies to certain emails, such as one subject line or topic:
   You can also call [Custom APIs](/data-sources/Custom-API) inline with `{{action_name()}}` to add live data. For all conditions and actions, see [Tickets](/deploying-irisagent/Tickets).
 </Accordion>
 
-## Good to know
+<h2 noAnchor>Good to know</h2>
 
 - **Only the first email gets a reply.** A new email becomes a ticket, and replies in that conversation become comments. IrisAgent answers the first email once, not every follow-up.
 - **No answer, no reply.** IrisAgent never drafts or sends without an AI answer.

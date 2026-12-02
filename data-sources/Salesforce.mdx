@@ -6,7 +6,7 @@ description: "Connect Salesforce Service Cloud to IrisAgent and install the Iris
 
 Connect Salesforce Service Cloud so IrisAgent can learn from your cases and Knowledge articles, then install the IrisAgent app so agents see it on the case page. A Salesforce admin should do these steps.
 
-## Connect Salesforce to IrisAgent
+<h2 noAnchor>Connect Salesforce to IrisAgent</h2>
 
 1. Sign in to the [IrisAgent dashboard](https://web.irisagent.com/) with Google, Microsoft, or Okta SSO.
 2. Choose Salesforce:
@@ -19,7 +19,7 @@ Connect Salesforce Service Cloud so IrisAgent can learn from your cases and Know
   IrisAgent gets the same access as the Salesforce user who connects. We recommend connecting as a dedicated integration user. See [Permissions accessed by IrisAgent](#permissions-accessed-by-irisagent).
 </Tip>
 
-## Install the IrisAgent app in Salesforce account
+<h2 noAnchor>Install the IrisAgent app in Salesforce account</h2>
 
 1. While logged in to the target org, open the installation link:
    - **Production or Developer org:** [Production installation link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tak000000ylVVAAY)
@@ -32,7 +32,7 @@ Connect Salesforce Service Cloud so IrisAgent can learn from your cases and Know
   alt="IrisAgent app listing for Salesforce"
 />
 
-## Add IrisAgent to the Lightning case page
+<h2 noAnchor>Add IrisAgent to the Lightning case page</h2>
 
 1. Go to **Setup → Object Manager** and open the **Case** object.
 2. Open **Lightning Record Pages**, then edit or create a page.
@@ -44,7 +44,7 @@ Connect Salesforce Service Cloud so IrisAgent can learn from your cases and Know
 Give the sidebar room. Use a two-column template such as **Header and Right Sidebar** and place IrisAgent at the top of the right sidebar. In a three-column template the sidebar gets about a quarter of the page, and the assistant's tabs and answers are cramped. Case details can move below the Feed and Details tabs in the main column.
 </Tip>
 
-## Upgrade the app
+<h2 noAnchor>Upgrade the app</h2>
 
 1. Open the same installation link while logged in to the org. Salesforce shows **Upgrade IrisAgent Sidebar** with the installed and new versions.
 2. Keep your profile choice and click **Upgrade**.
@@ -53,7 +53,7 @@ Give the sidebar room. Use a two-column template such as **Header and Right Side
 
 Your Lightning pages keep the component after an upgrade. If a page shows an older sidebar that does not change after upgrading, it may hold a copy of the component deployed from source rather than the installed package. In the Lightning App Builder, remove that copy and add the packaged component.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 <AccordionGroup>
   <Accordion title="The chatbot or sidebar stops creating or reading cases">
@@ -70,7 +70,7 @@ Your Lightning pages keep the component after an upgrade. If a page shows an old
   </Accordion>
 </AccordionGroup>
 
-## Share your custom fields
+<h2 noAnchor>Share your custom fields</h2>
 
 [Email us](mailto:contact@irisagent.com) the API field names for:
 
@@ -78,13 +78,13 @@ Your Lightning pages keep the component after an upgrade. If a page shows an old
 2. Case priority
 3. Any other entity where you use a custom field instead of the standard one
 
-## Finish setup
+<h2 noAnchor>Finish setup</h2>
 
 [Email us](mailto:contact@irisagent.com) when these steps are done. Our team then sets up the machine learning models for your account.
 
-## Permissions accessed by IrisAgent
+<h2 noAnchor>Permissions accessed by IrisAgent</h2>
 
-### OAuth scopes
+<h3 noAnchor>OAuth scopes</h3>
 
 IrisAgent requests two scopes:
 
@@ -93,7 +93,7 @@ IrisAgent requests two scopes:
 
 Scopes do not limit which objects or fields IrisAgent can reach. The token inherits the permissions of the user who connects. To keep access minimal, connect with a dedicated integration user (for example "IrisAgent AI"), ideally on the Salesforce Integration (API only) license, and grant only the permissions below through a permission set.
 
-### Object permissions
+<h3 noAnchor>Object permissions</h3>
 
 | Object | Permission | Used for |
 |---|---|---|
@@ -115,6 +115,6 @@ Grant field-level read access on custom fields you share, and edit access on Cas
 - Case updates are sent with assignment rules turned off, so they do not trigger your assignment rules.
 - Live chat handoff to Salesforce Messaging for In-App and Web (Enhanced Chat) uses your Messaging deployment's guest access, so it needs no extra object permissions.
 
-### Switching to a new integration user
+<h3 noAnchor>Switching to a new integration user</h3>
 
 Contact your IrisAgent point of contact or [email us](mailto:contact@irisagent.com). We enable a token refresh, and you sign in again as the new user. See [Change Integration User](/account-management/Change-Integration-User).

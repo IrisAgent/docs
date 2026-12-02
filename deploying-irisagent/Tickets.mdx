@@ -14,7 +14,7 @@ Triggers work with Zendesk, Freshdesk, Salesforce, Jira, HubSpot, Intercom, Zoho
 - Give IrisAgent time to ingest enough tickets and knowledge base content to tag tickets and generate answers.
 - You need access to the IrisAgent dashboard. Turning on deflection for all tickets is admin-only.
 
-## Create a trigger
+<h2 noAnchor>Create a trigger</h2>
 
 1. Go to **Automate → Case Triggers** on the [IrisAgent dashboard](https://web.irisagent.com/triggers) and click **Create New Trigger**.
 2. Click **Add conditions** and pick conditions from the **Conditions** panel.
@@ -28,11 +28,11 @@ The trigger's **Trigger Activity** panel shows how many cases were auto-responde
 Start narrow (for example, one topic plus one keyword) and review the first few tickets before broadening the rule.
 </Tip>
 
-## Auto-respond with AI answers
+<h2 noAnchor>Auto-respond with AI answers</h2>
 
 Auto-responding (deflection) replies to tickets with IrisAgent's AI answer, built from your knowledge base and past tickets.
 
-### On specific tickets (recommended)
+<h3 noAnchor>On specific tickets (recommended)</h3>
 
 1. Go to **Automate → Case Triggers** and click **Create New Trigger**.
 2. Add conditions, such as a tag or keywords.
@@ -50,7 +50,7 @@ The trigger's activity view lists every ticket that got an AI response.
 
 Not ready to reply to customers yet? Use the **Create Private Note** action instead, so agents review and send the answer.
 
-### On all tickets
+<h3 noAnchor>On all tickets</h3>
 
 <Warning>
 Every ticket with an AI answer gets an auto-response. Only do this after validating answer quality across your queue.
@@ -66,7 +66,7 @@ In **Automate → Case Triggers**, turn on the **Case Deflection** toggle. Turn 
 
 This creates a trigger named **System: Case Deflection using AI**. Open it to see which tickets got AI responses.
 
-## Actions
+<h2 noAnchor>Actions</h2>
 
 | Action | What it does |
 | --- | --- |
@@ -82,7 +82,7 @@ This creates a trigger named **System: Case Deflection using AI**. Open it to se
 
 To add AI insights as a private note on every ticket without a trigger, or to build triggers with drag and drop, see [Workflows](/configuring-ai-and-automation/Workflows).
 
-## Conditions
+<h2 noAnchor>Conditions</h2>
 
 | Condition | Matches |
 | --- | --- |
@@ -95,7 +95,7 @@ To add AI insights as a private note on every ticket without a trigger, or to bu
 | Account Name | The ticket's account |
 | `API: <your_api_name>` | Live data from your systems, once [Custom APIs](/data-sources/Custom-API) are set up (for example, whether the customer has an active subscription) |
 
-## Example uses
+<h2 noAnchor>Example uses</h2>
 
 - **Known issues:** send the AI answer, or post it as a private note for review.
 - **Routing:** send `billing` topics to Finance, or "cancel my subscription" to retention.

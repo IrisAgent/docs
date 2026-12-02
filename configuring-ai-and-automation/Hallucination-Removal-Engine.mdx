@@ -6,7 +6,7 @@ description: "How IrisAgent checks AI answers against your content before delive
 
 The Hallucination Removal Engine blocks answers whose claims are not supported by your indexed content. If a statement cannot be backed by a retrieved source, the answer is not sent as a resolved reply. It is always on. There is no separate toggle.
 
-## How it works
+<h2 noAnchor>How it works</h2>
 
 For every answer (chat, ticket note, copilot suggestion or API response), IrisAgent:
 
@@ -21,7 +21,7 @@ IrisAgent also tests every model and prompt change against two eval sets: questi
 
 **"Zero hallucinations"** means unsupported claims are not delivered as grounded answers. IrisAgent prefers a decline, a clarifying question or a handoff over a confident guess. When automation rate and grounding conflict, grounding wins.
 
-## What you can configure
+<h2 noAnchor>What you can configure</h2>
 
 You make the engine more effective by improving its inputs and adding QA:
 
@@ -38,7 +38,7 @@ A good first AutoQA rule (category **Resolution Quality**):
 
 > AI agent must not fabricate or hallucinate product features, pricing, or policies
 
-## Limits
+<h2 noAnchor>Limits</h2>
 
 - **Stale or wrong articles still pass.** An answer can be faithful to an outdated or off-topic article. Support Analyst labels this **wrong article** (a retrieval or KB problem).
 - **Grounded answers can be incomplete.** An answer can cite the right article and still miss a step. Support Analyst labels this **incomplete**.
@@ -46,7 +46,7 @@ A good first AutoQA rule (category **Resolution Quality**):
 - **No always-on audit yet.** Auditing every AI answer automatically is on the roadmap. Use AutoQA and Support Analyst spot checks today.
 - **Agents can edit suggestions.** Copilot suggestions are starting points. Agents are accountable for what they send.
 
-## Related reading
+<h2 noAnchor>Related reading</h2>
 
 - [Understanding grounded answers](/configuring-ai-and-automation/Understanding-Grounded-Answers)
 - [Support Analyst: Answer Grounding QA](/support-analyst)

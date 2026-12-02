@@ -13,7 +13,7 @@ Add the IrisAgent AI Search widget to a Confluence page. Employees get the same 
 | HTML macro that allows JavaScript and external scripts | [Option 1](#option-1-use-the-existing-deployment-snippet): paste the existing widget snippet. No IrisAgent changes. |
 | iFrame macro that accepts a URL | [Option 2](#option-2-embed-a-hosted-page-with-the-iframe-macro): embed a hosted page that runs the snippet. |
 
-## Option 1: Use the existing deployment snippet
+<h2 noAnchor>Option 1: Use the existing deployment snippet</h2>
 
 1. Open [Website Search Widget settings](https://web.irisagent.com/manage-chatbot/search).
 2. Select **Basic usage**, **Public product mode**, or **Specific product ID** to match your AI Search deployment.
@@ -24,7 +24,7 @@ Add the IrisAgent AI Search widget to a Confluence page. Employees get the same 
 
 For example, the [HTML for Confluence Cloud macro](https://appfire.atlassian.net/wiki/spaces/HTML/pages/70617024/HTML%2Bmacro%2B-%2BCloud) supports JavaScript when enabled. For Data Center, see Atlassian's [JavaScript guidance](https://support.atlassian.com/confluence/kb/how-to-use-javascript-in-confluence/).
 
-## Option 2: Embed a hosted page with the iFrame macro
+<h2 noAnchor>Option 2: Embed a hosted page with the iFrame macro</h2>
 
 You can host a small HTML page with the same full snippet on a site that allows framing by your Confluence instance, then use its URL in the iFrame macro. Or use IrisAgent's optional hosted page. External framing is off by default, so IrisAgent must deploy it and allow your exact Confluence HTTPS origin first.
 
@@ -53,7 +53,7 @@ Keep the `#apiKey=...` fragment and URL-encode values with special characters. S
   ```
 </Accordion>
 
-## Access and limits
+<h2 noAnchor>Access and limits</h2>
 
 <Note>
   Anyone can copy the shared widget key from the embed. Confluence page restrictions do not add authentication to the widget's API. Neither method adds employee sign-in or per-user attribution.
@@ -64,7 +64,7 @@ Keep the `#apiKey=...` fragment and URL-encode values with special characters. S
 - Source links keep their normal access requirements.
 - The hosted page's `#apiKey=...` fragment keeps the key out of the page request and referrer, but the key is still not a secret.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 <AccordionGroup>
   <Accordion title="The snippet shows as text, or the HTML macro is blank">

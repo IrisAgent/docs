@@ -6,7 +6,7 @@ description: "Add the IrisAgent chatbot to your website and customize it"
 
 The IrisAgent chatbot answers support questions on any website. You can match it to your brand (colors, logo, welcome message) and see every conversation in IrisAgent.
 
-## Set up and deploy
+<h2 noAnchor>Set up and deploy</h2>
 
 1. Go to **AI Products → Chatbot** and click **Configure and deploy**. The default configuration opens. Use the configuration selector to switch, or **New configuration** to add one.
 
@@ -30,7 +30,7 @@ The IrisAgent chatbot answers support questions on any website. You can match it
 
 4. Conversations appear under **Activity → Conversations**.
 
-## Open the chatbot from a link or a mobile app
+<h2 noAnchor>Open the chatbot from a link or a mobile app</h2>
 
 IrisAgent hosts a full-screen chat page, so you can open the chatbot from a plain link without hosting a page yourself. Use your `data-token` from the snippet above:
 
@@ -57,14 +57,14 @@ Keep the token after `#`. Browsers do not send that part of the link to any serv
   - **Conversation history**: enable DOM storage (localStorage) so a visitor's conversation is kept between app sessions.
 </Accordion>
 
-## Configuration options
+<h2 noAnchor>Configuration options</h2>
 
 Configure the chatbot in two ways:
 
 - **Configuration editor** (recommended): no code needed.
 - **Embed snippet** (advanced): pass a full theme with `data-theme`. See [Advanced theming](#advanced-theming).
 
-### Settings in the configuration editor
+<h3 noAnchor>Settings in the configuration editor</h3>
 
 The editor has **Instructions**, **Behavior**, **Appearance**, **Handoff**, **Localization**, and **Advanced** tabs.
 
@@ -85,14 +85,14 @@ The editor has **Instructions**, **Behavior**, **Appearance**, **Handoff**, **Lo
 Only set a **Product** if your articles have a matching product ID (under **Settings → Article Product Classifier**). Otherwise chats may return no answer. See [Product Segmentation](/configuring-ai-and-automation/Product-Segmentation).
 </Warning>
 
-### Handoff options
+<h3 noAnchor>Handoff options</h3>
 
 - **Open a support ticket** needs a ticketing or CRM data source connected first. If you signed up with a website link only, connect one such as [Salesforce](/data-sources/Salesforce). The chatbot collects the customer's name and email, then creates the ticket with the full conversation in the description. If your site tells the chatbot who is logged in, it skips asking for them (see [Tell the chatbot who is logged in](#tell-the-chatbot-who-is-logged-in)). For Salesforce Experience Cloud portals and the Service Cloud case fields it sets, see [Chatbot on Salesforce Experience Cloud](/deploying-irisagent/Chatbot-on-Salesforce-Experience-Cloud).
 - **Start a live chat** with **Live chat destination** set to **IrisAgent inbox**: your team replies from the dashboard. Escalated chats appear in the **Waiting** queue in Conversations. See [Live chat](/helpdesk/Live-Chat).
 - **Start a live chat** to Salesforce: visitors stay in the widget while agents reply in Salesforce. First set up an Enhanced Chat custom client deployment. See [Salesforce Live Chat Handoff](/deploying-irisagent/Salesforce-Live-Chat).
 - **Start a live chat** for Zendesk Messaging webhook deployments: optionally enter Zendesk ticket tags. On escalation, IrisAgent adds the tags and passes Switchboard control to Zendesk Agent Workspace. See [Chatbot Automation on Zendesk Messaging](/deploying-irisagent/Chatbot-Automation-on-Zendesk-Messaging#step-5-configure-human-handoff-and-zendesk-routing).
 
-### Tell the chatbot who is logged in
+<h3 noAnchor>Tell the chatbot who is logged in</h3>
 
 If visitors sign in to your site, pass their name and email to the chatbot. When it opens a support ticket, it uses them instead of asking, and the ticket's requester is set from them.
 
@@ -133,7 +133,7 @@ document.addEventListener("irisagent:ready", sendUser);
 The chatbot treats this identity as information your page reported, not as proof of who the visitor is. It fills in the name and email the chatbot would otherwise ask for. Anything the visitor types in the chat takes priority, and an email address that is not valid is ignored. Do not use it to grant access to account data.
 </Note>
 
-### Advanced theming
+<h3 noAnchor>Advanced theming</h3>
 
 Pass a **Base64-encoded** theme JSON in the `data-theme` attribute. Encode it with `btoa(JSON.stringify(theme))` in a browser console. Omitted fields use IrisAgent defaults.
 

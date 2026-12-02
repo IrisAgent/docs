@@ -10,14 +10,14 @@ Your AI agent handles website chats until a visitor needs a person. Then a teamm
 Live chat in the IrisAgent inbox works with the [IrisAgent website chat widget](/deploying-irisagent/Chatbot-on-Website) and [WhatsApp](/helpdesk/WhatsApp). To route live chats to another tool instead, see [Salesforce](/deploying-irisagent/Salesforce-Live-Chat), [Zendesk Messaging](/deploying-irisagent/Chatbot-Automation-on-Zendesk-Messaging), [Intercom](/deploying-irisagent/Chatbot-Automation-on-Intercom), or [Freshchat](/deploying-irisagent/Chatbot-Automation-on-Freshchat).
 </Note>
 
-## How it works
+<h2 noAnchor>How it works</h2>
 
 1. A visitor chats with your AI agent on your website.
 2. The visitor asks for a person, or the AI escalates. The chat moves to the **Waiting** queue in Conversations. The bot keeps answering while the visitor waits.
 3. A teammate clicks **Join chat**. The bot pauses and the teammate replies in real time.
 4. The teammate clicks **End chat & return to bot**, and the AI takes over again.
 
-## Turn on live chat
+<h2 noAnchor>Turn on live chat</h2>
 
 You need IrisAgent admin access.
 
@@ -31,7 +31,7 @@ You need IrisAgent admin access.
 
 Repeat for each chatbot configuration that should offer live chat.
 
-## When chats are escalated
+<h2 noAnchor>When chats are escalated</h2>
 
 A chat moves to the **Waiting** queue when:
 
@@ -41,7 +41,7 @@ A chat moves to the **Waiting** queue when:
 
 Escalated conversations are marked **Agent requested**, set to **Open**, and given **High** priority.
 
-## Answer a live chat
+<h2 noAnchor>Answer a live chat</h2>
 
 The bar above the composer shows who is handling the chat:
 
@@ -52,7 +52,7 @@ The bar above the composer shows who is handling the chat:
 | "You're live with the visitor" | You own the chat and the bot is paused | **End chat & return to bot** |
 | "\<Teammate\> is chatting with the visitor" | A teammate owns the chat | **Take over** |
 
-### Join and reply
+<h3 noAnchor>Join and reply</h3>
 
 1. Open the **Waiting** queue in Conversations and select the chat.
 2. Read the conversation so far and any **Captured details**.
@@ -61,19 +61,19 @@ The bar above the composer shows who is handling the chat:
 
 If you reply without joining first, the button reads **Take over & send**, and sending takes over the chat.
 
-### Step in before the visitor asks
+<h3 noAnchor>Step in before the visitor asks</h3>
 
 Click **Take over from bot** on any website chat to pause the AI and reply yourself, for example for a frustrated customer.
 
-### Take over from a teammate
+<h3 noAnchor>Take over from a teammate</h3>
 
 Click **Take over** to reassign a teammate's chat to you. Only the owner can end a live chat, so take it over first if you need to end it.
 
-### End the chat
+<h3 noAnchor>End the chat</h3>
 
 Click **End chat & return to bot** to hand the visitor back to the AI. Click **Mark resolved** to close the conversation. Resolving also ends any open live chat.
 
-## What the visitor sees
+<h2 noAnchor>What the visitor sees</h2>
 
 - While waiting: "Connecting you to a support agent…". The AI keeps answering in the meantime.
 - After a teammate joins: "You're chatting with \<name\>."
@@ -81,28 +81,28 @@ Click **End chat & return to bot** to hand the visitor back to the AI. Click **M
 
 Chats stay connected if the visitor reloads the page.
 
-## Good to know
+<h2 noAnchor>Good to know</h2>
 
 - Live chat replies are text only.
 - There are no agent availability settings or business hours yet. Waiting chats stay queued until a teammate joins or resolves them. If your team isn't always online, ask for an email address in your handoff procedure so you can [follow up by email](/helpdesk/Email).
 - Conversations answered by a teammate are not counted as AI resolutions.
 - Website chats close automatically 4 days after they start. The visitor can still read the transcript and can start a new chat with the reset icon.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
-### The Chat tab says live chat is off for this chatbot
+<h3 noAnchor>The Chat tab says live chat is off for this chatbot</h3>
 
 The chatbot's live chat destination isn't the IrisAgent inbox. An admin can change it in the **Handoff** tab. See [Turn on live chat](#turn-on-live-chat). You can still send an email or add a note.
 
-### There is no chat reply option on a conversation
+<h3 noAnchor>There is no chat reply option on a conversation</h3>
 
 Live chat replies work only for the IrisAgent website chat widget and [WhatsApp](/helpdesk/WhatsApp). Voice and other chat tools (such as Intercom or Zendesk) can't receive replies from the IrisAgent inbox.
 
-### "Take over the conversation before replying"
+<h3 noAnchor>"Take over the conversation before replying"</h3>
 
 A teammate took over while you were typing. Click **Take over** to continue yourself.
 
-## Related pages
+<h2 noAnchor>Related pages</h2>
 
 - [Conversations inbox](/helpdesk/Conversations-Inbox)
 - [Chatbot on Website](/deploying-irisagent/Chatbot-on-Website)

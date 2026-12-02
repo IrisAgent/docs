@@ -10,7 +10,7 @@ Run the IrisAgent Sidebar (suggested resolutions, similar cases, sentiment, summ
 The sidebar is for people **working** cases. To deflect cases before they are created, use the [Case Deflector](/deploying-irisagent/Case-Deflector-on-Salesforce).
 </Note>
 
-## Prerequisites
+<h2 noAnchor>Prerequisites</h2>
 
 - Admin access to a Salesforce org with an Experience Cloud site
 - The IrisAgent Salesforce package (first install: see the [Salesforce data source guide](/data-sources/Salesforce))
@@ -18,7 +18,7 @@ The sidebar is for people **working** cases. To deflect cases before they are cr
 
 The sidebar needs a saved Case, so it only works on a **Case record page**. It does not work on a case creation, Contact Support or Home page.
 
-## 1. Install or upgrade the package
+<h2 noAnchor>1. Install or upgrade the package</h2>
 
 Experience Cloud support requires **IrisAgent Sidebar v1.4.0** or later. Log in to the target org and install **v1.6.0** over your current version:
 
@@ -27,7 +27,7 @@ Experience Cloud support requires **IrisAgent Sidebar v1.4.0** or later. Log in 
 
 Choose **Install for All Users**. This one package includes the sidebar, the Experience Cloud sidebar, the Case Deflector and IrisAgent Chat User.
 
-## 2. Grant member permissions
+<h2 noAnchor>2. Grant member permissions</h2>
 
 The sidebar runs as your site's **authenticated members**.
 
@@ -41,7 +41,7 @@ Members also need, through your own profile and sharing settings:
 
 Confirm the Remote Site Setting for `https://frontend-api-server-v2.api.irisagent.com` is active under **Setup → Remote Site Settings**. No browser CSP change is needed for the API.
 
-## 3. Check the site security level
+<h2 noAnchor>3. Check the site security level</h2>
 
 If the sidebar is missing from the Components panel, or you see "components are blocked due to the site's security level setting":
 
@@ -49,7 +49,7 @@ If the sidebar is missing from the Components panel, or you see "components are 
 2. Choose a level that allows custom components (usually **Relaxed CSP**).
 3. Publish the site.
 
-## 4. Add the sidebar to the Case record page
+<h2 noAnchor>4. Add the sidebar to the Case record page</h2>
 
 1. In **Setup**, go to **Digital Experiences → All Sites** and click **Builder** for your site.
 2. Open the **Case** record page.
@@ -57,7 +57,7 @@ If the sidebar is missing from the Components panel, or you see "components are 
 4. Keep **Record Id** set to `{!recordId}`. If it is blank, the sidebar shows "No record ID available."
 5. Click **Publish**.
 
-## 5. Verify
+<h2 noAnchor>5. Verify</h2>
 
 1. Open the live site as a member with the permission set (not as an admin previewing in Builder).
 2. Open a Case that IrisAgent has processed.
@@ -65,7 +65,7 @@ If the sidebar is missing from the Components panel, or you see "components are 
 
 Two differences from the internal console: links open in the same tab, and article previews may show only a title and link.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 **Not in the Components panel:** confirm package version 1.4.0 or later, check the site security level, and make sure you are on a Case record page.
 

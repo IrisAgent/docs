@@ -6,14 +6,14 @@ description: "Deploy IrisAgent AI answers to your Zendesk Messaging chatbot"
 
 Connect IrisAgent to Zendesk Messaging (Sunshine Conversations) so it answers your messaging conversations.
 
-## Prerequisites
+<h2 noAnchor>Prerequisites</h2>
 
 - **Messaging for Web** set up in Zendesk with a working Web Widget. See Zendesk's guide: [Getting started with messaging](https://support.zendesk.com/hc/en-us/articles/4408827701530-Getting-started-with-messaging-for-your-website-help-center-and-mobile-apps).
 - Zendesk Suite Professional plan or above.
 
 ![Messaging Setup](/images/messaging.png)
 
-## Step 1: Create a Conversations Integration
+<h2 noAnchor>Step 1: Create a Conversations Integration</h2>
 
 Zendesk guide: [Creating conversations integrations in Admin Center](https://support.zendesk.com/hc/en-us/articles/4576083789850-Creating-conversations-integrations-in-Admin-Center).
 
@@ -33,7 +33,7 @@ Zendesk guide: [Creating conversations integrations in Admin Center](https://sup
 
 If you already have an IrisAgent integration, edit its webhook in Zendesk and add `switchboard:releaseControl`. Saving in IrisAgent does not change Zendesk event subscriptions.
 
-## Step 2: Generate API Keys
+<h2 noAnchor>Step 2: Generate API Keys</h2>
 
 1. In your Conversations integration, open the **API Keys** tab.
 2. Click **Create API key** and name it.
@@ -41,7 +41,7 @@ If you already have an IrisAgent integration, edit its webhook in Zendesk and ad
 
 ![API Keys Configuration](/images/conversations_integrations_api_keys.png)
 
-## Step 3: Configure IrisAgent
+<h2 noAnchor>Step 3: Configure IrisAgent</h2>
 
 1. In IrisAgent, go to **Deploy** > **Chat channels**.
 2. On the **Zendesk Sunshine** card, click **Configure**.
@@ -50,7 +50,7 @@ If you already have an IrisAgent integration, edit its webhook in Zendesk and ad
 5. Under **API Key**, enter the **App ID**, **Key ID**, and **Key Secret** (the Zendesk secret key).
 6. Click **Save**.
 
-## Step 4: Limit IrisAgent to Specific Widgets or Brands (Optional)
+<h2 noAnchor>Step 4: Limit IrisAgent to Specific Widgets or Brands (Optional)</h2>
 
 By default IrisAgent answers in every Web Widget and brand on your Zendesk account. To limit it, use the **Chat Filter**. You do not need a second integration or API key.
 
@@ -84,7 +84,7 @@ The filter is an allow-list. When it is on, IrisAgent answers only matching conv
   **Messaging integration ID**: send a test message through each widget, then contact IrisAgent support. We can read the brand and integration ID each widget reports.
 </Accordion>
 
-## Step 5: Configure Human Handoff and Zendesk Routing
+<h2 noAnchor>Step 5: Configure Human Handoff and Zendesk Routing</h2>
 
 Zendesk webhook conversations use the chatbot configuration marked **Default**. Add these settings there.
 
@@ -102,7 +102,7 @@ When a procedure runs **Escalate to human**, IrisAgent:
 
 IrisAgent resumes only when Zendesk sends `switchboard:releaseControl` after the human session. A new ticket alone does not reset the handoff.
 
-### Route the tagged ticket in Zendesk
+<h3 noAnchor>Route the tagged ticket in Zendesk</h3>
 
 Create a Zendesk trigger on your tag (for example, `escalated_to_human`) that sets the group, priority, or skills. IrisAgent does not pick a Zendesk group.
 
@@ -110,7 +110,7 @@ Create a Zendesk trigger on your tag (for example, `escalated_to_human`) that se
   Tagging is best-effort. If IrisAgent cannot find or tag the ticket, it still hands control to Agent Workspace, and tag-based triggers will not fire. Add a fallback routing rule for untagged messaging handoffs if you need one.
 </Warning>
 
-## Verify
+<h2 noAnchor>Verify</h2>
 
 1. Send a test message through your Web Widget.
 2. Trigger **Escalate to human**.

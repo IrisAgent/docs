@@ -12,7 +12,7 @@ IrisAgent recommends which [Zendesk macro](https://support.zendesk.com/hc/en-us/
   alt="AI to recommend and apply the right Zendesk macro"
 />
 
-## How ranking works
+<h2 noAnchor>How ranking works</h2>
 
 1. **Audit events first.** IrisAgent reads Zendesk `MacroReference` and `AgentMacroReference` events on tickets it already pulls, and ranks macros that were actually applied on similar tickets.
 2. **Tags as fallback.** For older tickets without audit events, IrisAgent matches tags. Unique per-macro tags help but are not required.
@@ -20,7 +20,7 @@ IrisAgent recommends which [Zendesk macro](https://support.zendesk.com/hc/en-us/
 
 Only **active**, non-suppressed macros with enough content are candidates. On the tag fallback, a macro must have been used at least once in the last 30 days. Votes come from **solved or closed** similar cases.
 
-## Optional: add unique tags
+<h2 noAnchor>Optional: add unique tags</h2>
 
 To improve ranking on tickets from before audit capture, give each Zendesk macro an action that adds a **unique** tag, one tag per macro.
 
@@ -30,11 +30,11 @@ To improve ranking on tickets from before audit capture, give each Zendesk macro
   alt="Add a unique tag on a Zendesk macro"
 />
 
-## Turn off macro suggestions
+<h2 noAnchor>Turn off macro suggestions</h2>
 
 Suggestions are on by default. To turn them off, ask IrisAgent support.
 
-## Related
+<h2 noAnchor>Related</h2>
 
 - [Agent Assist / Copilot](/agent-copilot)
 - [Zendesk](/data-sources/Zendesk)

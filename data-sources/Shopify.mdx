@@ -14,14 +14,14 @@ The chatbot can:
 Data is read live from Shopify and is not synced into the IrisAgent knowledge base. Refunds, cancellations, returns and other write actions are not supported.
 </Note>
 
-## Before you begin
+<h2 noAnchor>Before you begin</h2>
 
 - IrisAgent administrator access
 - Shopify administrator access (or staff permission to install apps)
 - At least one chatbot in IrisAgent
 - Your store's permanent `*.myshopify.com` domain
 
-## Install with a private install link
+<h2 noAnchor>Install with a private install link</h2>
 
 1. Email [IrisAgent support](mailto:support@irisagent.com) with your permanent `*.myshopify.com` domain. Support sends you a private install link for your store.
 2. Sign in to IrisAgent, then open the link in the same browser.
@@ -35,11 +35,11 @@ The page now shows your store as connected.
 A private install link works only for its store and expires after about seven days. Ask support for a new one if it expires.
 </Note>
 
-### Start from Shopify
+<h3 noAnchor>Start from Shopify</h3>
 
 If you install IrisAgent from Shopify instead, approve the permissions, sign in to IrisAgent when redirected, choose the chatbot and click **Finish Shopify setup**. The result is the same.
 
-## Choose capabilities
+<h2 noAnchor>Choose capabilities</h2>
 
 On the Shopify page, under **Read-only commerce capabilities**, turn on or off:
 
@@ -50,7 +50,7 @@ Capabilities apply only to the chatbot selected under **Chatbot using this store
 
 Shopify's standard `read_orders` permission covers the last 60 days of orders. Older orders need Shopify's separately approved `read_all_orders` permission, which this integration does not request by default.
 
-## Add the chatbot to your storefront (optional)
+<h2 noAnchor>Add the chatbot to your storefront (optional)</h2>
 
 1. On the Shopify page in IrisAgent, click **Enable chatbot in Shopify** to open the theme editor.
 2. Under **App embeds**, turn on **IrisAgent Chatbot**.
@@ -58,11 +58,11 @@ Shopify's standard `read_orders` permission covers the last 60 days of orders. O
 
 The widget uses the chatbot selected in IrisAgent, with its existing appearance and behavior. If you switch chatbots, the storefront updates without theme changes.
 
-## Disconnect
+<h2 noAnchor>Disconnect</h2>
 
 On the Shopify page, click **Disconnect** and confirm. This removes IrisAgent's Shopify credentials and the storefront widget stops loading. Uninstall the IrisAgent app separately in Shopify Admin.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 **The chatbot cannot answer Shopify questions.**
 - Check the store shows as connected and the right capability is on.
@@ -83,6 +83,6 @@ On the Shopify page, click **Disconnect** and confirm. This removes IrisAgent's 
 
 **Shopify says the store is already connected.** A store can belong to only one IrisAgent account. Disconnect it from the other account or contact support.
 
-## Permissions and data
+<h2 noAnchor>Permissions and data</h2>
 
 IrisAgent requests the read-only permissions shown during authorization. It stores the shop connection, capability settings and encrypted Shopify credentials. Product and order data is fetched only when the chatbot needs it. Customer profiles and order history are not synced into IrisAgent.

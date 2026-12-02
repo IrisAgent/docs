@@ -6,13 +6,13 @@ description: "Add the IrisGPT chatbot to a Salesforce Experience Cloud site and 
 
 Add the IrisGPT chatbot to your Experience Cloud support portal so guests and logged-in customers get answers from your knowledge base. When a customer needs a person, the chatbot creates the Service Cloud case for them, with the full conversation attached. It asks guests for their name and email, and can take them from Salesforce for logged-in customers.
 
-## Before you begin
+<h2 noAnchor>Before you begin</h2>
 
 - Admin access to Salesforce, and to the Experience Cloud site in **Experience Builder**
 - Salesforce connected to IrisAgent as your ticketing system. See [Salesforce](/data-sources/Salesforce). The chatbot creates cases through this connection.
 - An IrisGPT chatbot configuration and its embed snippet. See [Chatbot on Website](/deploying-irisagent/Chatbot-on-Website).
 
-## 1. Allow the chatbot's script in the site
+<h2 noAnchor>1. Allow the chatbot's script in the site</h2>
 
 Experience Cloud blocks third-party scripts by default.
 
@@ -24,7 +24,7 @@ Experience Cloud blocks third-party scripts by default.
    - `https://api1.irisagent.com`
    - `https://cdn.jsdelivr.net` (chat sounds and fonts)
 
-## 2. Add the embed snippet
+<h2 noAnchor>2. Add the embed snippet</h2>
 
 1. In Experience Builder, go to **Settings → Advanced → Edit Head Markup**.
 2. Paste your chatbot's embed snippet and click **Save**:
@@ -40,14 +40,14 @@ Experience Cloud blocks third-party scripts by default.
    A warning asking you to confirm third-party hosts is expected after step 1.
 3. Click **Publish**.
 
-## 3. Let the chatbot open cases
+<h2 noAnchor>3. Let the chatbot open cases</h2>
 
 1. In the [IrisAgent dashboard](https://web.irisagent.com/), go to **AI Products → Chatbot → Configure and deploy** and open the configuration you embedded.
 2. Under **Handoff**, set **Method** to **Open a support ticket** and save.
 
 This creates an **Agent handoff** procedure for the chatbot that collects the customer's name and email, then creates the case. Open it under **Automate → Procedures** to adjust the wording or add training phrases such as "agent" or "human". Keep the procedure's channel set to **Chat**.
 
-### What the case contains
+<h3 noAnchor>What the case contains</h3>
 
 | Case field | Value |
 |---|---|
@@ -58,7 +58,7 @@ This creates an **Agent handoff** procedure for the chatbot that collects the cu
 
 The case is created as the Salesforce user who connected IrisAgent, so that user needs **Create** on Case. IrisAgent does not set Account, Contact, or custom fields directly. Use a Flow for those (next section) so your routing rules keep working from your own data.
 
-## 4. Optional: skip name and email for logged-in customers
+<h2 noAnchor>4. Optional: skip name and email for logged-in customers</h2>
 
 Head Markup is the same for every visitor, so on its own the chatbot cannot tell who is logged in and asks every customer for their name and email. The **IrisAgent Chat User** component from the IrisAgent Salesforce package reads the logged-in user's name and email from Salesforce and passes them to the chatbot. It shows nothing on the page and does nothing for guests.
 
@@ -73,7 +73,7 @@ When a logged-in customer asks for help, the chatbot opens the case without aski
 The chatbot uses this identity to fill in the name and email and the case's Web Email. It does not link the case to an Account or Contact by itself. Keep using the Flow for that.
 </Note>
 
-## 5. Optional: fill routing fields with a Flow
+<h2 noAnchor>5. Optional: fill routing fields with a Flow</h2>
 
 Most teams route on Account data such as support level or tier, and want to report on cases where the customer tried AI first. A record-triggered Flow handles both.
 
@@ -90,7 +90,7 @@ Most teams route on Account data such as support level or tier, and want to repo
 Use an after-save Flow. For cases that logged-in portal users create, Salesforce fills in Contact and Account only after before-save Flows have run, so a before-save Flow sees them empty.
 </Warning>
 
-## 6. Test it
+<h2 noAnchor>6. Test it</h2>
 
 1. Open the published site in a private browser window so you are a guest, not your admin session.
 2. Ask a question your help center answers and check that the reply cites sources.
@@ -98,7 +98,7 @@ Use an after-save Flow. For cases that logged-in portal users create, Salesforce
 4. The chatbot confirms the ticket was created. In Service Cloud, open the new case and check the Description, Contact, Account, and any fields your Flow sets.
 5. If you added **IrisAgent Chat User**, log in to the site as a customer user and repeat step 3. The chatbot should not ask for a name or email, and the case's Web Email should be that user's email.
 
-## Troubleshooting
+<h2 noAnchor>Troubleshooting</h2>
 
 <AccordionGroup>
   <Accordion title="The chat window does not appear">
