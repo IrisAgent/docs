@@ -22,8 +22,8 @@ Connect Salesforce Service Cloud so IrisAgent can learn from your cases and Know
 ## Install the IrisAgent app in Salesforce account
 
 1. While logged in to the target org, open the installation link:
-   - **Production or Developer org:** [Production installation link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tak000000pGfRAAU)
-   - **Sandbox org:** [Sandbox installation link](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tak000000pGfRAAU) (sandboxes must use `test.salesforce.com`)
+   - **Production or Developer org:** [Production installation link](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tak000000ylVVAAY)
+   - **Sandbox org:** [Sandbox installation link](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tak000000ylVVAAY) (sandboxes must use `test.salesforce.com`)
 2. Select **Install for All Users** (you can restrict profiles later), check the acknowledgment, click **Install**, then **Done**.
 
 <img
@@ -61,6 +61,9 @@ Your Lightning pages keep the component after an upgrade. If a page shows an old
   </Accordion>
   <Accordion title="Support Analyst says the case could not be found">
     IrisAgent answers about cases it has synced from Salesforce. New cases appear after the next sync. If no recent cases are syncing at all, reconnect Salesforce, then [email us](mailto:contact@irisagent.com) so we can check that case sync is turned on for your account.
+  </Accordion>
+  <Accordion title="Images in answers show as broken icons">
+    Salesforce blocks images from hosts that are not CSP Trusted Sites. In **Setup → Trusted URLs**, add `https://storage.googleapis.com` (where IrisAgent stores images from your help center articles) with the **img-src** directive, plus your help center's own image host if answers link images there directly. Reload the Case page.
   </Accordion>
   <Accordion title="The sidebar shows no data">
     The org must be the one connected to IrisAgent. IrisAgent identifies your account from the Salesforce organization, so a sandbox or scratch org that was never connected shows the sidebar without data.

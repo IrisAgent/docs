@@ -4,7 +4,7 @@ sidebarTitle: "Salesforce Experience Cloud portal"
 description: "Add the IrisGPT chatbot to a Salesforce Experience Cloud site and let it open Service Cloud cases from the conversation"
 ---
 
-Add the IrisGPT chatbot to your Experience Cloud support portal so guests and logged-in customers get answers from your knowledge base. When a customer needs a person, the chatbot collects their name and email and creates the Service Cloud case for them, with the full conversation attached.
+Add the IrisGPT chatbot to your Experience Cloud support portal so guests and logged-in customers get answers from your knowledge base. When a customer needs a person, the chatbot creates the Service Cloud case for them, with the full conversation attached. It asks guests for their name and email, and can take them from Salesforce for logged-in customers.
 
 ## Before you begin
 
@@ -58,7 +58,22 @@ This creates an **Agent handoff** procedure for the chatbot that collects the cu
 
 The case is created as the Salesforce user who connected IrisAgent, so that user needs **Create** on Case. IrisAgent does not set Account, Contact, or custom fields directly. Use a Flow for those (next section) so your routing rules keep working from your own data.
 
-## 4. Optional: fill routing fields with a Flow
+## 4. Optional: skip name and email for logged-in customers
+
+Head Markup is the same for every visitor, so on its own the chatbot cannot tell who is logged in and asks every customer for their name and email. The **IrisAgent Chat User** component from the IrisAgent Salesforce package reads the logged-in user's name and email from Salesforce and passes them to the chatbot. It shows nothing on the page and does nothing for guests.
+
+1. Install or upgrade the IrisAgent Salesforce package to **v1.6.0** or later while logged in to the org: [production or Developer org](https://login.salesforce.com/packaging/installPackage.apexp?p0=04tak000000ylVVAAY) or [sandbox](https://test.salesforce.com/packaging/installPackage.apexp?p0=04tak000000ylVVAAY). Choose **Install for All Users**.
+2. In Experience Builder, open the page where customers chat (for example **Home**), click **Components** (the lightning bolt icon) and drag **IrisAgent Chat User** from **Custom Components** into the page's content, for example below an existing component. It shows nothing on the page.
+3. Repeat step 2 for every other page where customers open the chat. The component only works on pages it is on, and template header regions are often locked, so it cannot always be placed once for the whole site.
+4. Open **Page Structure** (the list icon) and check that **IrisAgent Chat User** is listed, then click **Publish**. Until you publish, the component works only in **Preview**.
+
+When a logged-in customer asks for help, the chatbot opens the case without asking for their name and email. Web Email on the case is set to the user's email, so the Flow in the next section can match the Contact.
+
+<Note>
+The chatbot uses this identity to fill in the name and email and the case's Web Email. It does not link the case to an Account or Contact by itself. Keep using the Flow for that.
+</Note>
+
+## 5. Optional: fill routing fields with a Flow
 
 Most teams route on Account data such as support level or tier, and want to report on cases where the customer tried AI first. A record-triggered Flow handles both.
 
@@ -75,12 +90,13 @@ Most teams route on Account data such as support level or tier, and want to repo
 Use an after-save Flow. For cases that logged-in portal users create, Salesforce fills in Contact and Account only after before-save Flows have run, so a before-save Flow sees them empty.
 </Warning>
 
-## 5. Test it
+## 6. Test it
 
 1. Open the published site in a private browser window so you are a guest, not your admin session.
 2. Ask a question your help center answers and check that the reply cites sources.
 3. Type `I need to talk to someone about my billing`, then give a name and an email that matches a Contact.
 4. The chatbot confirms the ticket was created. In Service Cloud, open the new case and check the Description, Contact, Account, and any fields your Flow sets.
+5. If you added **IrisAgent Chat User**, log in to the site as a customer user and repeat step 3. The chatbot should not ask for a name or email, and the case's Web Email should be that user's email.
 
 ## Troubleshooting
 
@@ -94,6 +110,13 @@ Use an after-save Flow. For cases that logged-in portal users create, Salesforce
     - The Salesforce connection may have expired. Reconnect Salesforce in **Data Sources → Ticketing System**, signing in as the integration user.
     - Confirm the integration user has **Create** on Case and edit access to Web Email.
     - Confirm the chatbot's Handoff method is **Open a support ticket**.
+  </Accordion>
+  <Accordion title="The chatbot still asks a logged-in customer for their name and email">
+    - Open the page in Experience Builder, open **Page Structure** and confirm **IrisAgent Chat User** is listed. It must be on every page where the chat is used.
+    - Publish the site after adding it. Until then it works only in **Preview**.
+    - Start a new chat after logging in. The identity is sent with each message, so an old chat window may still be waiting for an answer it asked for earlier.
+    - Check that the user record has an email address.
+    - If **IrisAgent Chat User** is not in the Components list, upgrade the IrisAgent Salesforce package to v1.6.0 or later, then reopen Experience Builder.
   </Accordion>
   <Accordion title="Account, Contact, or routing fields are empty on the case">
     - Check that the Flow is active and runs **after save**.

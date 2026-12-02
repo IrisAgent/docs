@@ -87,10 +87,51 @@ Only set a **Product** if your articles have a matching product ID (under **Sett
 
 ### Handoff options
 
-- **Open a support ticket** needs a ticketing or CRM data source connected first. If you signed up with a website link only, connect one such as [Salesforce](/data-sources/Salesforce). The chatbot collects the customer's name and email, then creates the ticket with the full conversation in the description. For Salesforce Experience Cloud portals and the Service Cloud case fields it sets, see [Chatbot on Salesforce Experience Cloud](/deploying-irisagent/Chatbot-on-Salesforce-Experience-Cloud).
+- **Open a support ticket** needs a ticketing or CRM data source connected first. If you signed up with a website link only, connect one such as [Salesforce](/data-sources/Salesforce). The chatbot collects the customer's name and email, then creates the ticket with the full conversation in the description. If your site tells the chatbot who is logged in, it skips asking for them (see [Tell the chatbot who is logged in](#tell-the-chatbot-who-is-logged-in)). For Salesforce Experience Cloud portals and the Service Cloud case fields it sets, see [Chatbot on Salesforce Experience Cloud](/deploying-irisagent/Chatbot-on-Salesforce-Experience-Cloud).
 - **Start a live chat** with **Live chat destination** set to **IrisAgent inbox**: your team replies from the dashboard. Escalated chats appear in the **Waiting** queue in Conversations. See [Live chat](/helpdesk/Live-Chat).
 - **Start a live chat** to Salesforce: visitors stay in the widget while agents reply in Salesforce. First set up an Enhanced Chat custom client deployment. See [Salesforce Live Chat Handoff](/deploying-irisagent/Salesforce-Live-Chat).
 - **Start a live chat** for Zendesk Messaging webhook deployments: optionally enter Zendesk ticket tags. On escalation, IrisAgent adds the tags and passes Switchboard control to Zendesk Agent Workspace. See [Chatbot Automation on Zendesk Messaging](/deploying-irisagent/Chatbot-Automation-on-Zendesk-Messaging#step-5-configure-human-handoff-and-zendesk-routing).
+
+### Tell the chatbot who is logged in
+
+If visitors sign in to your site, pass their name and email to the chatbot. When it opens a support ticket, it uses them instead of asking, and the ticket's requester is set from them.
+
+On a Salesforce Experience Cloud portal, you don't need code: add the **IrisAgent Chat User** component instead. See [Chatbot on Salesforce Experience Cloud](/deploying-irisagent/Chatbot-on-Salesforce-Experience-Cloud#4-optional-skip-name-and-email-for-logged-in-customers).
+
+Add the attributes to the embed snippet when your page knows the user as it loads:
+
+```html
+<script async
+  src="https://chatbot.irisagent.com/web.iife.js"
+  data-token="UNIQUE_IDENTIFIER"
+  data-host="https://api1.irisagent.com"
+  data-user-name="Jane Doe"
+  data-user-email="jane@example.com">
+</script>
+```
+
+If your page learns who the user is after it loads, for example in a single-page app, call the JavaScript API instead. You can call it at any time, and again when the user changes:
+
+```js
+window.IrisAgentChat.setUser({ name: "Jane Doe", email: "jane@example.com" });
+// When the user signs out, so the chatbot forgets them:
+window.IrisAgentChat.clearUser();
+```
+
+Code that may run before the chatbot script has loaded can send the user as a browser event instead. The chatbot fires `irisagent:ready` when it loads, so send the user again on that event:
+
+```js
+const sendUser = () =>
+  document.dispatchEvent(new CustomEvent("irisagent:set-user", {
+    detail: { name: "Jane Doe", email: "jane@example.com" }
+  }));
+sendUser();
+document.addEventListener("irisagent:ready", sendUser);
+```
+
+<Note>
+The chatbot treats this identity as information your page reported, not as proof of who the visitor is. It fills in the name and email the chatbot would otherwise ask for. Anything the visitor types in the chat takes priority, and an email address that is not valid is ignored. Do not use it to grant access to account data.
+</Note>
 
 ### Advanced theming
 
