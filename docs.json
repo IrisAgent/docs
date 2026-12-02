@@ -160,7 +160,8 @@
             "pages": [
               "deploying-irisagent/Tickets",
               "configuring-ai-and-automation/Workflows",
-              "configuring-ai-and-automation/Ticket-Tagging"
+              "configuring-ai-and-automation/Ticket-Tagging",
+              "configuring-ai-and-automation/Close-Tickets-Automatically"
             ]
           },
           {
