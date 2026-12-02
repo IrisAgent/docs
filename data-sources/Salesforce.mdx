@@ -40,6 +40,33 @@ Connect Salesforce Service Cloud so IrisAgent can learn from your cases and Know
 4. Make sure the standard **Email** action is visible in the Case Feed publisher on load. Agents use it to insert Suggested and Dynamic Resolutions into the email composer.
 5. Click **Save**, then **Activate** if prompted.
 
+<Tip>
+Give the sidebar room. Use a two-column template such as **Header and Right Sidebar** and place IrisAgent at the top of the right sidebar. In a three-column template the sidebar gets about a quarter of the page, and the assistant's tabs and answers are cramped. Case details can move below the Feed and Details tabs in the main column.
+</Tip>
+
+## Upgrade the app
+
+1. Open the same installation link while logged in to the org. Salesforce shows **Upgrade IrisAgent Sidebar** with the installed and new versions.
+2. Keep your profile choice and click **Upgrade**.
+3. Check **Yes, grant access to these third-party web sites** and click **Continue**. The package uses `chatbot.irisagent.com`, `media-cdn.atlassian.com`, `frontend-api-server-v2.api.irisagent.com`, and `us.i.posthog.com`.
+4. Open a Case. If you still see the previous sidebar, hard-refresh the page (Cmd+Shift+R or Ctrl+Shift+R): Lightning caches page layouts in the browser.
+
+Your Lightning pages keep the component after an upgrade. If a page shows an older sidebar that does not change after upgrading, it may hold a copy of the component deployed from source rather than the installed package. In the Lightning App Builder, remove that copy and add the packaged component.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="The chatbot or sidebar stops creating or reading cases">
+    The Salesforce connection may have expired, for example after the integration user's password changed. Go to **Data Sources → Ticketing System** and reconnect Salesforce, signing in as the same integration user.
+  </Accordion>
+  <Accordion title="Support Analyst says the case could not be found">
+    IrisAgent answers about cases it has synced from Salesforce. New cases appear after the next sync. If no recent cases are syncing at all, reconnect Salesforce, then [email us](mailto:contact@irisagent.com) so we can check that case sync is turned on for your account.
+  </Accordion>
+  <Accordion title="The sidebar shows no data">
+    The org must be the one connected to IrisAgent. IrisAgent identifies your account from the Salesforce organization, so a sandbox or scratch org that was never connected shows the sidebar without data.
+  </Accordion>
+</AccordionGroup>
+
 ## Share your custom fields
 
 [Email us](mailto:contact@irisagent.com) the API field names for:

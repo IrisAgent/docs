@@ -79,6 +79,7 @@
                 "group": "Chat",
                 "pages": [
                   "deploying-irisagent/Chatbot-on-Website",
+                  "deploying-irisagent/Chatbot-on-Salesforce-Experience-Cloud",
                   "deploying-irisagent/Chatbot-on-Zendesk-Help-Center",
                   "deploying-irisagent/Salesforce-Live-Chat",
                   "deploying-irisagent/Chatbot-Automation-on-Zendesk-Messaging",

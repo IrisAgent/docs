@@ -10,7 +10,12 @@ The IrisAgent Case Deflector replaces the form on your Experience Cloud Help Cen
 
 - Admin access to a Salesforce org with an Experience Cloud Help Center site
 - The IrisAgent Salesforce package (first install: see the [Salesforce data source guide](/data-sources/Salesforce))
+- That same org connected to IrisAgent. The deflector answers from the knowledge in the IrisAgent account connected to this org, so add your help center there.
 - Access to the IrisAgent dashboard
+
+<Tip>
+For a conversational assistant that also opens cases, add the [IrisGPT chatbot to your Experience Cloud site](/deploying-irisagent/Chatbot-on-Salesforce-Experience-Cloud). You can use it alongside the deflector.
+</Tip>
 
 ## 1. Install or upgrade the package
 
@@ -68,5 +73,7 @@ Confirm the Remote Site Setting for `https://frontend-api-server-v2.api.irisagen
 **Deflector does not appear:** make sure you published (not just saved) in Experience Builder and the package is version 1.3.0 or later.
 
 **No results or API errors:** confirm the Remote Site Setting is active and the Guest User profile has Apex Class Access to `IrisAgentAPIClient`.
+
+**"No AI suggestion available" for every question:** the IrisAgent account connected to this org has no articles that match. Check **Data Sources** in that account and add your help center or knowledge base.
 
 Need help? [Email us](mailto:contact@irisagent.com).
