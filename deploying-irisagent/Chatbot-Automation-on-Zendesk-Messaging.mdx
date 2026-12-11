@@ -94,21 +94,28 @@ Zendesk webhook conversations use the chatbot configuration marked **Default**. 
 4. In **Zendesk ticket tags**, enter comma-separated tags (optional). Each tag can be up to 80 characters with no spaces. You can add up to 20 tags. Example: `escalated_to_human, priority_support`
 5. Click **Update Configuration**.
 
-When a procedure runs **Escalate to human**, IrisAgent:
+When IrisAgent hands a chat to your agents (for example, when a procedure runs **Escalate to human**), IrisAgent:
 
 1. Sends the procedure's handoff response.
-2. Adds your tags to the active Zendesk ticket.
-3. Passes Switchboard control to Zendesk Agent Workspace and stops replying.
+2. Passes Switchboard control to Zendesk Agent Workspace with your tags, and stops replying. Zendesk adds the tags when it creates the messaging ticket, so they are on the ticket before your triggers and routing run.
+3. If the conversation already has a ticket (for example, the customer came back after an earlier human session), also adds your tags to that ticket.
 
 IrisAgent resumes only when Zendesk sends `switchboard:releaseControl` after the human session. A new ticket alone does not reset the handoff.
 
 <h3 noAnchor>Route the tagged ticket in Zendesk</h3>
 
-Create a Zendesk trigger on your tag (for example, `escalated_to_human`) that sets the group, priority, or skills. IrisAgent does not pick a Zendesk group.
+IrisAgent does not pick a Zendesk group itself. Use your tag to route the ticket instead. For example, to send handed-off chats to an online agent with omnichannel routing:
 
-<Warning>
-  Tagging is best-effort. If IrisAgent cannot find or tag the ticket, it still hands control to Agent Workspace, and tag-based triggers will not fire. Add a fallback routing rule for untagged messaging handoffs if you need one.
-</Warning>
+1. In Zendesk Admin Center, go to **Objects and rules** > **Business rules** > **Triggers** and click **Create trigger**.
+2. Under **Conditions**, add **Ticket** is **Created** and **Tags** contains at least one of the following: your tag (for example, `escalated_to_human`).
+3. Under **Actions**, set **Group** to the group that should take these chats (for example, **Support**). You can also set priority or skills here.
+4. Save the trigger.
+
+Omnichannel routing then offers the ticket to an available agent in that group.
+
+<Note>
+  Chats that IrisAgent hands over while **Enable Chat Automation** is off (in **Manage Accounts** > **Zendesk Sunshine Configuration**) do not get these tags. Add a fallback routing rule for untagged messaging tickets if you turn automation off.
+</Note>
 
 <h2 noAnchor>Verify</h2>
 
@@ -124,7 +131,7 @@ Create a Zendesk trigger on your tag (for example, `escalated_to_human`) that se
   - The webhook subscribes to all three events. If IrisAgent stays silent after a human session, confirm Zendesk delivered the release event.
   - Your test widget matches the Chat Filter, if you set one. A filter that matches nothing stops all answers.
   - The **Default** chatbot configuration uses **Start a live chat** with valid tags.
-  - Zendesk is connected as a ticketing source (needed for tagging).
+  - Zendesk is connected as a ticketing source (needed to tag a ticket that already exists when a returning customer is handed off again).
   - Your trigger conditions match the exact tag.
 </Accordion>
 
