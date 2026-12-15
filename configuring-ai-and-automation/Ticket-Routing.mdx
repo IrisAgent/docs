@@ -9,7 +9,7 @@ Ticket routing assigns new tickets in your helpdesk to an agent automatically. I
 Only an IrisAgent **admin** can change routing settings and agents.
 
 <Note>
-If you don't see a **Routing** section in **Settings**, routing isn't turned on for your helpdesk yet. Contact IrisAgent support.
+Ticket routing works with Zendesk today. If you don't see a **Routing** section in **Settings**, routing isn't turned on for your helpdesk yet. Contact IrisAgent support.
 </Note>
 
 <h2 noAnchor>Open ticket routing</h2>
@@ -38,6 +38,8 @@ IrisAgent only routes tickets to agents who are set up for routing. An agent who
 4. For **Skills** and **Out of office**, choose **Add to each agent's** list or **Replace each agent's** list.
 5. Click **Save**.
 
+![Edit several agents at once: change working hours and add out of office periods for every selected agent](/images/ticket-routing-bulk-edit.png)
+
 Agents who weren't set up before are set up with the values you chose.
 
 <h2 noAnchor>Choose how tickets are assigned</h2>
@@ -55,6 +57,8 @@ Click **Routing settings**, then:
 | **Round robin** | Every ticket goes to the available agent with the fewest open tickets, so work is shared evenly. |
 | **Skills-based** | A ticket tagged with one of your routing skills goes only to agents with that skill. Other tickets go to any available agent. The agent with the fewest open tickets gets it. |
 | **Custom strategies** | You write the rules: which tickets each strategy handles, which skills an agent needs, and how to pick between agents. |
+
+![Routing settings with Skills-based routing on, routing skills english, spanish and urgent, and a limit of 10 open tickets per agent](/images/ticket-routing-settings.png)
 
 <h3 noAnchor>Skills-based routing</h3>
 

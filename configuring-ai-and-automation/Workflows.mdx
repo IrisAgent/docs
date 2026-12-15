@@ -61,7 +61,7 @@ For example, "When a customer asks about the status of their order, collect thei
 The built-in **Create Zendesk ticket** action creates a ticket in your connected Zendesk account from the information the procedure collected. It is available when Zendesk is your active ticketing provider. No Custom API or extra credentials are needed.
 
 1. Open or create a procedure under **Automate → Procedures**.
-2. In **Availability**, choose channels. For inbound calls, select **Voice** and **Inbound** under **Voice calls**.
+2. In **Availability**, choose channels. For inbound calls, select **Voice** and **Inbound** under **Voice calls**. If you run more than one voice line, choose the lines under **Voice lines** (for example only your support intake line).
 3. Under **Action**, choose **Instructions for AI Agent**.
 4. Add fields to **Information to collect** in the order the AI should ask, for example **Caller name**, **Caller email**, **Caller phone**, and **Issue summary**.
 5. Put the cursor at the right step and click **Actions → Connected actions → Create Zendesk ticket**. This inserts `{{Create Zendesk ticket}}`.

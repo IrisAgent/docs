@@ -1,7 +1,7 @@
 ---
 title: "Voice AI"
 sidebarTitle: "Voice AI overview"
-description: "Turn on IrisAgent Voice AI, test it, and control what it does with procedures"
+description: "Turn on IrisAgent Voice AI, test it, run multiple voice lines, and control what it does with procedures"
 ---
 
 IrisAgent Voice AI answers customer calls using your knowledge base, past tickets, and procedures.
@@ -19,11 +19,14 @@ Open the [Voice AI page](https://web.irisagent.com/voice-ai) and either:
 
 You can give this number to customers as is. No extra setup is needed.
 
+If you have more than one voice line, pick the line to test under **Voice line** before you start. The phone number shown changes to that line's number.
+
 <h2 noAnchor>Configure the voice assistant</h2>
 
 1. Go to **Deploy** > **Voice channels** ([open Voice channels](https://web.irisagent.com/manage-chatbot/voice)) and click **Configure** on the **Voice AI** card.
-2. On the **Inbound assistant** tab, update the settings below.
-3. Click **Save voice settings**. Changes apply to new calls.
+2. If you have more than one voice line, choose the line under **Voice line**.
+3. On the **Inbound assistant** tab, update the settings below.
+4. Click **Save voice settings**. Changes apply to new calls on that line.
 
 | Setting | What it does |
 | --- | --- |
@@ -41,6 +44,50 @@ If the assistant uses a custom or non-IrisAgent voice, it shows as unsupported. 
 
 If someone else changes the assistant while you edit, IrisAgent will not overwrite their change. Review the reloaded settings, reapply your edits, and save.
 
+<h2 noAnchor>Run multiple voice lines</h2>
+
+One account can run several inbound voice lines. Each line is its own assistant with its own phone number, so callers reach a different experience depending on the number they dial. For example:
+
+- A **sales** line that qualifies prospects and books demos.
+- A **support intake** line that collects the caller's details and creates a ticket.
+- An **after-hours** or **overflow** line that triages calls when your team is away.
+
+Your original line is the **Default** line. It works exactly as before, and you don't need to change anything to keep using it.
+
+<h3 noAnchor>What each line has</h3>
+
+Every line has its own:
+
+| Setting | Where to change it |
+| --- | --- |
+| Voice, language, greeting, timing, and recording | **Inbound assistant** tab |
+| Answer guidelines | **Answer guidelines** tab |
+| Call transfer number and message | **Call transfer** tab |
+| Product filter | **Product filter** tab |
+| Procedures | The **Voice lines** setting on each procedure |
+
+Your knowledge base, past tickets, and integrations are shared by all lines. Outbound calling is not affected by voice lines. Outbound campaigns keep using the outbound assistant and the Default line's product filter.
+
+<h3 noAnchor>Add a voice line</h3>
+
+1. Go to **Deploy** > **Voice channels** ([open Voice channels](https://web.irisagent.com/manage-chatbot/voice)) and click **Configure** on the **Voice AI** card.
+2. Open the **Voice lines** tab and click **Add voice line**.
+3. Enter a name (for example "Support intake") and click **Add voice line**.
+
+IrisAgent creates a new assistant for the line and opens its settings. You can test it right away with **Start Conversation** on the [Voice AI page](https://web.irisagent.com/voice-ai). To give the line its own phone number, contact your IrisAgent point of contact or [email us](mailto:contact@irisagent.com).
+
+<h3 noAnchor>Configure a line</h3>
+
+When your account has more than one line, a **Voice line** picker appears above the **Inbound assistant**, **Answer guidelines**, **Call transfer**, and **Product filter** tabs. Pick a line, then edit and save its settings. Changes apply only to calls on that line. Switching lines discards edits you haven't saved.
+
+<h3 noAnchor>Rename or remove a line</h3>
+
+On the **Voice lines** tab, click **Rename** or **Remove** next to the line. The Default line can't be renamed or removed.
+
+<Warning>
+  Removing a line stops IrisAgent from answering its calls. Procedures limited to only that line no longer run on voice calls. Its phone number is not released automatically, so contact IrisAgent if you want the number removed too.
+</Warning>
+
 <h2 noAnchor>Control what Voice AI does with procedures</h2>
 
 Voice AI answers from your knowledge base and past tickets by default. For specific scenarios (collect an order ID and look it up, check refund eligibility, hand off to a team), create a procedure:
@@ -50,8 +97,13 @@ Voice AI answers from your knowledge base and past tickets by default. For speci
 3. Enter a name, when to use it, and the actions to take.
 4. Choose **Instructions for AI Agent** to collect information or run actions. Add fields to **Information to collect**.
 5. Select **Inbound** under **Voice calls**, set **Status** to **Enabled**, and click **Save**.
+6. Optional: if you have more than one voice line, choose the lines this procedure runs on under **Voice lines**. **All lines** (the default) runs it on every line, including lines you add later.
 
-Procedures override knowledge base answers when the caller's request matches. See [Workflows](/configuring-ai-and-automation/Workflows) for writing procedures and calling your own APIs.
+Procedures override knowledge base answers when the caller's request matches.
+
+<Tip>
+  With several lines, give each line its own main procedure and limit it to that line. For example, limit a demo booking procedure to the sales line and a ticket intake procedure to the support line, so each line greets and guides callers differently.
+</Tip> See [Workflows](/configuring-ai-and-automation/Workflows) for writing procedures and calling your own APIs.
 
 <h2 noAnchor>Create tickets from calls</h2>
 
@@ -68,7 +120,7 @@ Call transfer sends the caller to your team only when IrisAgent requests escalat
 
 <h3 noAnchor>Enable call transfer</h3>
 
-1. In [Voice AI settings](https://web.irisagent.com/manage-chatbot/voice), open the **Call transfer** tab.
+1. In [Voice AI settings](https://web.irisagent.com/manage-chatbot/voice), open the **Call transfer** tab. If you have more than one voice line, choose the line under **Voice line** first.
 2. Turn on **Human handoff**.
 3. Enter the **Transfer phone number** in international format (for example `+14155550188`).
 4. Optional: enter an **Extension** (up to 10 digits), dialed after the destination answers.
@@ -76,10 +128,10 @@ Call transfer sends the caller to your team only when IrisAgent requests escalat
 6. Click **Save transfer settings**. New calls use the saved settings.
 
 <Warning>
-  Saving a number while **Human handoff** is off does not enable transfers. Use a direct agent, ring group, or contact-center number. Never use the Voice AI number or any number that routes back to it, or you will create a call loop.
+  Saving a number while **Human handoff** is off does not enable transfers. Use a direct agent, ring group, or contact-center number. Never use any of your Voice AI numbers or a number that routes back to one, or you will create a call loop.
 </Warning>
 
-These settings apply to the **inbound** assistant only.
+These settings apply to inbound calls on the selected line only. Each line can transfer to a different number.
 
 <h3 noAnchor>Request handoff in a procedure</h3>
 
@@ -92,7 +144,7 @@ In a procedure with **Instructions for AI Agent**, click **Actions > Agent actio
 4. If the issue is unresolved and the caller wants human help, [ESCALATE]
 ```
 
-The procedure must include **Voice** and **Inbound** and be **Enabled**. Writing "I'll transfer you" without the action does not transfer the call.
+The procedure must include **Voice** and **Inbound**, be **Enabled**, and (if you limited it to some lines) include the line the call came in on. Writing "I'll transfer you" without the action does not transfer the call.
 
 <h3 noAnchor>How transfer works</h3>
 
@@ -105,7 +157,7 @@ IrisAgent does an immediate (blind) transfer. It plays your message and connects
 <h3 noAnchor>Test it</h3>
 
 1. Confirm **Human handoff** is on and the number is correct.
-2. Place a real phone call to the Voice AI number. A browser test does not check the phone route.
+2. Place a real phone call to the Voice AI number of the line you configured. A browser test does not check the phone route.
 3. Trigger your handoff condition (for example, ask for a person).
 4. Confirm you hear the message and the destination rings (and the extension works, if set).
 5. Review the call in **Activity** > **Conversations**.
